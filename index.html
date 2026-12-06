@@ -2,172 +2,367 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0a0e14">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TeleNest Login Tutorial — get your API ID and API Hash</title>
+<meta name="description" content="Step-by-step TeleNest login tutorial with pictures: get your Telegram API ID and API Hash from my.telegram.org and log in to TeleNest. In 11 languages.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f9ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f16" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tutorial.hasibulla.live/">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TeleNest">
 <meta property="og:title" content="TeleNest Login Tutorial">
-<meta property="og:description" content="Step-by-step TeleNest login tutorial with pictures: get your Telegram API ID and API Hash and log in.">
-<meta property="og:image" content="https://tutorial.hasibulla.live/images/step01.jpg">
+<meta property="og:description" content="Get your Telegram API ID and API Hash and log in to TeleNest — 10 steps with pictures, in 11 languages.">
+<meta property="og:url" content="https://tutorial.hasibulla.live/">
+<meta property="og:image" content="https://tutorial.hasibulla.live/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter_regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jakarta_bold.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 (function(){
-  try{
-    var saved=localStorage.getItem("tn-theme");
-    if(saved==="light"||saved==="dark"){document.documentElement.dataset.theme=saved;return;}
-    if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light";
-    else document.documentElement.dataset.theme="dark";
-  }catch(e){}
+  var p="auto";try{p=localStorage.getItem("tn-theme")||"auto"}catch(e){}
+  var dark=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
 })();
 </script>
-<title>TeleNest Login Tutorial</title>
-<meta name="description" content="Step-by-step TeleNest login tutorial: how to get your Telegram API ID and API Hash from my.telegram.org and log in to TeleNest.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0e14;--card:#121826;--card2:#0f1622;--line:#1e293b;--text:#e6edf3;--muted:#94a3b8;--blue:#2aabee;--blue2:#5bc8f7;--amber:#fbbf24;--green:#34d399;--radius:20px}
-[data-theme="light"]{--bg:#eef2f7;--card:#ffffff;--card2:#f1f5f9;--line:#dde3ec;--text:#0f172a;--muted:#475569;--blue2:#0284c7}
-[data-theme="light"] header{background:rgba(238,242,247,.92)}
-[data-theme="light"] #langBar button{background:#fff}
-[data-theme="light"] .step p code{background:#f1f5f9}
-[data-theme="light"] .imgs img{border-color:#cbd5e1;box-shadow:0 18px 40px rgba(15,23,42,.15)}
-[data-theme="light"] .done{background:linear-gradient(135deg,#dbeafe,#dcfce7);border-color:#bfdbfe}
-[data-theme="light"] .done p{color:#334155}
-[data-theme="light"] .safe{background:#fef9e7;border-color:#e5c15c}
-[data-theme="light"] .safe h2{color:#92600a}
-[data-theme="light"] .safe ul{color:#6b5310}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
-a{color:var(--blue2)}
-header{position:sticky;top:0;z-index:50;background:rgba(10,14,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.head-in{max-width:900px;margin:0 auto;padding:14px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:22px;font-weight:800;letter-spacing:.2px}
-.logo span{color:var(--blue)}
-.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap}
-#langBar{max-width:900px;margin:0 auto;padding:0 18px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-#langBar::-webkit-scrollbar{display:none}
-#langBar button{flex:0 0 auto;background:#16202e;border:1px solid var(--line);color:var(--text);font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
-#langBar button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-main{max-width:900px;margin:0 auto;padding:28px 18px 60px}
-.hero{text-align:center;padding:26px 10px 30px}
-.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.2;font-weight:800}
-.hero h1 span{background:linear-gradient(90deg,var(--blue),#7b8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:clamp(15px,3.5vw,18px);max-width:640px;margin:14px auto 0}
-.need{margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.need h2{font-size:17px;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
-.chip b{color:var(--green);margin-inline-end:6px}
-h2.sec{font-size:clamp(22px,5vw,30px);margin:44px 0 18px;text-align:center}
-.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:20px;display:grid;gap:18px}
-.step-num{display:inline-flex;align-items:center;gap:10px;margin-bottom:10px}
-.step-num .n{background:var(--blue);color:#fff;font-weight:800;font-size:14px;padding:5px 13px;border-radius:999px}
-.step-num .cond{background:#3a2a08;color:var(--amber);border:1px solid #7a5b12;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
-.step h3{font-size:clamp(19px,4.5vw,24px);line-height:1.3;margin-bottom:8px}
-.step p{color:var(--muted);font-size:15.5px}
-.step p code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--blue2);font-size:14px;direction:ltr;display:inline-block}
-.imgs{display:grid;gap:14px;justify-items:center}
-.imgs img{width:100%;max-width:340px;border-radius:26px;border:1px solid #2a3648;box-shadow:0 18px 40px rgba(0,0,0,.5);background:#000}
-.done{background:linear-gradient(135deg,#0e2a3d,#122b22);border:1px solid #1d4a5e;border-radius:24px;padding:26px;text-align:center}
-.done h2{font-size:clamp(21px,5vw,28px);margin-bottom:8px}
-.done p{color:#cbd5e1}
-.safe{background:#1a1503;border:1px solid #7a5b12;border-radius:24px;padding:24px}
-.safe h2{font-size:20px;margin-bottom:12px;color:var(--amber)}
-.safe ul{list-style:none;display:grid;gap:10px;color:#e7d9a8;font-size:15px}
-.safe li::before{content:"⚠ ";margin-inline-end:4px}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
-details summary{cursor:pointer;font-weight:700;font-size:16px}
-details p{color:var(--muted);margin-top:8px;font-size:15px}
-footer{border-top:1px solid var(--line);margin-top:50px;padding-top:22px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9}
-footer a{color:var(--blue2);text-decoration:none}
-@media(min-width:820px){
-  .step{grid-template-columns:1fr 350px;align-items:center;padding:26px}
-  .imgs img{max-width:330px}
+@font-face{font-family:"Inter";src:url(fonts/inter_regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter_semibold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(fonts/jakarta_bold.woff2) format("woff2");font-weight:700 800;font-display:swap}
+:root{
+  --bg:#f6f9ff;--surface:#ffffff;--surface2:#eef4ff;--line:#dfe7f3;--text:#0f1a2e;--muted:#55657d;
+  --pri:#0a66f0;--pri2:#1e9bff;--pri-soft:#e4efff;--pri-text:#0a57cc;
+  --amber:#a35f00;--amber-soft:#fff5e3;--amber-line:#f3d29a;--green:#12a26a;--green-soft:#e2f7ee;
+  --frame:#0f1522;--glass:rgba(246,249,255,.82);
+  --shadow:0 1px 2px rgba(16,40,80,.05),0 10px 30px rgba(16,40,80,.08);
+  --shadow-lg:0 2px 6px rgba(16,40,80,.06),0 24px 60px rgba(10,60,160,.16);
+  --r:22px;--hh:60px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans Arabic","Noto Naskh Arabic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --head:"Jakarta","Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans Arabic","Noto Sans SC","PingFang SC",sans-serif;
 }
+[data-theme="dark"]{
+  --bg:#0b0f16;--surface:#141a24;--surface2:#1a2230;--line:#263143;--text:#e8eef8;--muted:#9fb0c8;
+  --pri:#3d8bff;--pri2:#5fb4ff;--pri-soft:#152540;--pri-text:#7fb6ff;
+  --amber:#ffc35a;--amber-soft:#2a2112;--amber-line:#5e4820;--green:#3ad39a;--green-soft:#12291f;
+  --frame:#05080d;--glass:rgba(11,15,22,.82);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.3),0 24px 60px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 14px)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .25s,color .25s}
+:lang(bn),:lang(hi),:lang(ur),:lang(ar){line-height:1.75}
+img{max-width:100%;display:block}
+a{color:var(--pri-text)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[dir="rtl"] .flip{transform:scaleX(-1)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;line-height:1.22}
+:lang(bn) h1,:lang(bn) h2,:lang(bn) h3,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3,:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(ur) h1,:lang(ur) h2,:lang(ur) h3{line-height:1.45;letter-spacing:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--pri2);outline-offset:2px;border-radius:10px}
 
-/* ---- 2026-12 polish ---- */
-#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),#7b8cff);z-index:100;transition:width .12s linear}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--text);background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:999px;direction:ltr;transition:transform .15s,border-color .15s}
-.links a:first-child{background:var(--blue);border-color:var(--blue);color:#fff}
-.links a:hover{transform:translateY(-1px);border-color:var(--blue)}
-#jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 6px;max-width:560px;padding:0 6px}
-#jump a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--text);font-weight:800;font-size:14.5px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
-#jump a:hover{border-color:var(--blue);transform:translateY(-1px)}
-#jump a.on{background:var(--blue);border-color:var(--blue);color:#fff}
-#jump a.cond{border-style:dashed;color:var(--amber)}
-.step{scroll-margin-top:120px;transition:border-color .2s,box-shadow .2s}
-.step:target,.step.cur{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
-.imgs img{cursor:zoom-in;transition:transform .2s}
-@media(hover:hover){.imgs img:hover{transform:scale(1.015)}}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.hd{height:var(--hh);display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);margin-inline-end:auto;min-width:0}
+.brand img{width:34px;height:34px}
+.brand b{font-family:var(--head);font-size:19px;font-weight:800;letter-spacing:-.02em}
+.brand span{font-size:11.5px;font-weight:700;color:var(--pri-text);background:var(--pri-soft);padding:3px 9px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.top{display:none;gap:4px}
+nav.top a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px;transition:color .15s,background .15s}
+nav.top a:hover,nav.top a.on{color:var(--text);background:var(--surface2)}
+.ib{height:40px;min-width:40px;padding:0 10px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:13.5px;transition:border-color .15s,background .15s}
+.ib:hover{border-color:var(--pri)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2))}
+[dir="rtl"] #prog{left:auto;right:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:34px 0 30px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 0%,rgba(30,155,255,.22),transparent 70%),radial-gradient(40% 40% at 90% 20%,rgba(10,102,240,.12),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;text-align:center}
+.hlogo{width:96px;height:96px;margin:0 auto 18px;border-radius:28px;background:var(--surface);box-shadow:var(--shadow-lg);display:grid;place-items:center}
+.hlogo img{width:70px;height:70px}
+.hero h1{font-size:clamp(30px,8.2vw,54px);font-weight:800;max-width:820px;margin:0 auto}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:clamp(16px,4.2vw,19px);max-width:640px;margin:14px auto 0}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.pill svg{width:15px;height:15px;color:var(--green)}
+.cta{display:flex;flex-direction:column;gap:10px;margin:24px auto 0;max-width:420px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:16px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.p{background:linear-gradient(135deg,var(--pri),#1f8bff);color:#fff;box-shadow:0 8px 22px rgba(10,102,240,.35)}
+.btn.p:hover{box-shadow:0 12px 28px rgba(10,102,240,.45)}
+.btn.s{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn.s:hover{border-color:var(--pri)}
+.goal{margin:28px auto 0;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;text-align:start}
+.goal h2{font-size:19px;display:flex;align-items:center;gap:10px}
+.goal h2 .k{width:34px;height:34px;border-radius:11px;background:var(--pri-soft);color:var(--pri-text);display:grid;place-items:center}
+.goal>p{color:var(--muted);font-size:14.5px;margin:6px 0 14px}
+.fld{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;background:var(--surface2);margin-top:10px}
+.fld svg{color:var(--muted)}
+.fld div{min-width:0;flex:1}
+.fld small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.fld code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15.5px;font-weight:600;direction:ltr;unicode-bidi:isolate;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld i{font-style:normal;font-size:12px;font-weight:600;color:var(--pri-text);background:var(--pri-soft);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.need{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.need h3{font-size:14px;color:var(--muted);font-family:var(--font);font-weight:700}
+.need li{list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.need li svg{color:var(--green);width:18px;height:18px}
+
+/* section heads */
+section.sec{padding:46px 0 10px}
+.sh{text-align:center;margin-bottom:22px}
+.sh .eb{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pri-text);background:var(--pri-soft);padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.sh h2{font-size:clamp(25px,6.4vw,38px);font-weight:800}
+.sh p{color:var(--muted);max-width:620px;margin:8px auto 0;font-size:15.5px}
+.hint{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:8px}
+.hint svg{width:16px;height:16px}
+
+/* steps */
+.layout{display:block}
+.toc{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 18px 14px;margin:0 -18px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;scroll-snap-align:center;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);transition:background .15s,color .15s,border-color .15s}
+.chips a.cond{border-style:dashed;color:var(--amber)}
+.chips a.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:20px 18px 22px;margin-bottom:18px;scroll-margin-top:calc(var(--hh) + 12px);transition:border-color .25s,box-shadow .25s}
+.step.on{border-color:color-mix(in srgb,var(--pri) 55%,var(--line))}
+.st-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-family:var(--head);font-weight:800;font-size:19px;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(10,102,240,.3)}
+.st-top .lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.badge{font-size:12px;font-weight:700;color:var(--amber);background:var(--amber-soft);border:1px solid var(--amber-line);padding:3px 10px;border-radius:999px}
+.step h3{font-size:clamp(20px,5.4vw,25px);font-weight:800;margin-bottom:8px}
+.step p{color:var(--muted);font-size:16px}
+.shots{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:18px}
+.shot{position:relative;width:min(100%,300px);border-radius:30px;padding:7px;background:var(--frame);box-shadow:var(--shadow-lg);cursor:zoom-in}
+.shot img{border-radius:24px;width:100%;height:auto;aspect-ratio:640/1458;background:#1a2130}
+.shot .zm{position:absolute;bottom:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:12px;background:rgba(10,15,25,.72);color:#fff;display:grid;place-items:center;opacity:.92}
+.shot .zm svg{width:18px;height:18px}
+
+/* done */
+.done{margin:8px 0 0;border-radius:26px;padding:28px 22px;text-align:center;background:linear-gradient(135deg,#0a66f0,#1e9bff);color:#fff;box-shadow:0 18px 46px rgba(10,102,240,.35);scroll-margin-top:calc(var(--hh) + 12px)}
+.done .ck{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 12px}
+.done .ck svg{width:30px;height:30px;stroke-width:3}
+.done h2{font-size:clamp(23px,6vw,32px);font-weight:800}
+.done p{opacity:.92;max-width:560px;margin:8px auto 0}
+
+/* features */
+.grid{display:grid;gap:12px}
+.feat{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--pri-soft);color:var(--pri-text)}
+.ic svg{width:22px;height:22px}
+.feat h3{font-size:17px;font-weight:800;margin-bottom:4px}
+.feat p{color:var(--muted);font-size:14.8px}
+
+/* accordions */
+.acc{display:grid;gap:10px;max-width:820px;margin:0 auto}
+details.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);transition:border-color .2s}
+details.q[open]{border-color:color-mix(in srgb,var(--pri) 50%,var(--line))}
+details.q summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 16px;cursor:pointer;font-weight:700;font-size:16px;line-height:1.4}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .ic{width:36px;height:36px;border-radius:11px}
+details.q summary .ic svg{width:18px;height:18px}
+details.q summary .ch{margin-inline-start:auto;color:var(--muted);transition:transform .2s}
+details.q[open] summary .ch{transform:rotate(180deg)}
+details.q .a{padding:0 16px 18px;color:var(--muted);font-size:15.2px}
+details.q.warn summary .ic{background:var(--amber-soft);color:var(--amber)}
+
+/* security */
+.secret{max-width:820px;margin:0 auto 14px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:20px;padding:18px 18px}
+.secret h3{display:flex;align-items:center;gap:10px;color:var(--amber);font-size:17px;font-weight:800;margin-bottom:10px}
+.secret ul{display:grid;gap:8px;list-style:none}
+.secret li{display:flex;gap:10px;font-size:15px}
+.secret li svg{color:var(--amber);width:18px;height:18px;margin-top:3px}
+.sgrid{display:grid;gap:12px;max-width:820px;margin:0 auto}
+.sgrid .feat .ic{background:var(--green-soft);color:var(--green)}
+
+/* footer */
+footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface);padding:30px 0 calc(30px + env(safe-area-inset-bottom))}
+.ft{display:grid;gap:16px;text-align:center;justify-items:center}
+.ft .brand{margin:0}
+.ft .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ft .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:14px;color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:12px;direction:ltr}
+.ft .links a:hover{border-color:var(--pri)}
+.ft .links svg{width:16px;height:16px}
+.ft p{color:var(--muted);font-size:13px;max-width:560px}
+
+/* mobile step bar */
+#bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:8px;display:flex;align-items:center;gap:8px;transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#bar.on{transform:none}
+#bar .nb{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line)}
+#bar .nb.p{background:var(--pri);border-color:var(--pri);color:#fff}
+#bar .nb:disabled{opacity:.4}
+#bar .mid{flex:1;min-width:0;text-align:center}
+#bar .mid b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .mid small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .track{height:4px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}
+#bar .track i{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:4px;transition:width .3s}
+#toTop{position:fixed;inset-inline-end:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:39;width:46px;height:46px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+#toTop.on{opacity:1;pointer-events:auto;transform:none}
+
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:90;display:none}
+#sheet.on{display:block}
+#sheet .bd{position:absolute;inset:0;background:rgba(5,10,20,.45);animation:fade .2s}
+#sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--surface);border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);animation:up .28s cubic-bezier(.2,.8,.2,1)}
+#sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
+#sheet h4{font-family:var(--head);font-size:15px;font-weight:800;margin:6px 0 10px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:18px}
+.seg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--pri-text);box-shadow:var(--shadow)}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.langs button{text-align:start;padding:13px 14px;border-radius:14px;border:1px solid var(--line);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.langs button.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri-text)}
+.langs button svg{width:18px;height:18px;opacity:0}
+.langs button.on svg{opacity:1}
+.xbtn{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface2)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.94);display:none;align-items:center;justify-content:center;padding:calc(56px + env(safe-area-inset-top)) 10px calc(64px + env(safe-area-inset-bottom));touch-action:pan-y pinch-zoom}
+#lb.on{display:flex;animation:fade .2s}
+#lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:18px;object-fit:contain;user-select:none}
+#lb .lc{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:10px;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+#lb .ln{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:14px}
+#lb .ln button{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#prog{transition:none}}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue2);outline-offset:2px;border-radius:8px}
-details{transition:border-color .15s}
-details[open]{border-color:var(--blue)}
-details summary{list-style-position:inside}
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
-#lb.on{display:flex}
-#lb img{max-width:100%;max-height:100%;border-radius:14px;object-fit:contain}
-#toTop{position:fixed;inset-inline-end:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
-#toTop.on{opacity:1;pointer-events:auto}
-@media print{header,#toTop,#prog,.links,#jump{display:none}body{background:#fff;color:#000}.step{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}#bar,#toTop{transition:none}#sheet .pn,#sheet .bd{animation:none}}
+
+/* larger screens */
+@media (min-width:560px){
+  .cta{flex-direction:row;justify-content:center;max-width:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .shots{flex-direction:row;justify-content:center;align-items:flex-start}
+  .shot{width:min(46%,280px)}
+  .shots.one .shot{width:min(100%,300px)}
+}
+@media (min-width:760px){
+  .hero{padding:56px 0 40px}
+  #sheet .pn{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:440px;border-radius:24px;animation:fade .2s}
+  #sheet .grab{display:none}
+  .step{padding:28px;display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:start}
+  .step .txt{padding-top:6px;position:sticky;top:calc(var(--hh) + 24px)}
+  .shots{margin-top:0}
+  .shot{width:250px}
+  .shots.one .shot{width:270px}
+  .shots:not(.one) .shot{width:220px}
+}
+@media (min-width:1024px){
+  nav.top{display:flex}
+  .layout{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+  .toc{display:block;position:sticky;top:calc(var(--hh) + 20px);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:var(--shadow)}
+  .toc a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;line-height:1.35;transition:background .15s,color .15s}
+  .toc a span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--surface2);font-weight:800;font-size:13px;color:var(--text)}
+  .toc a:hover{background:var(--surface2);color:var(--text)}
+  .toc a.on{background:var(--pri-soft);color:var(--pri-text)}
+  .toc a.on span{background:var(--pri);color:#fff}
+  .chips{display:none}
+  #bar{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .feat{flex-direction:column}
+  .sgrid .feat{flex-direction:row}
+  .shot{width:260px}
+}
+@media print{header,#bar,#toTop,.chips,.toc,.cta{display:none!important}.step{break-inside:avoid;box-shadow:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="prog" aria-hidden="true"></div>
 <header>
-  <div class="head-in">
-    <div class="logo">Tele<span>Nest</span></div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button id="themeBtn" aria-label="Toggle light and dark mode" style="background:var(--card);border:1px solid var(--line);color:var(--text);font-size:18px;line-height:1;padding:7px 11px;border-radius:999px;cursor:pointer">☀️</button>
-      <div class="tag" id="brandTag">Login Tutorial</div>
-    </div>
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="TeleNest"><img src="images/logo.png" alt="" width="34" height="34"><b>TeleNest</b><span id="brandTag">Login Tutorial</span></a>
+    <nav class="top" id="topNav" aria-label="Sections"></nav>
+    <button class="ib" id="langBtn" aria-label="Language"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langCode">EN</span></button>
+    <button class="ib" id="themeBtn" aria-label="Theme"></button>
   </div>
-  <nav id="langBar" aria-label="Language"></nav>
+  <div id="prog"></div>
 </header>
-<main>
+<main id="top">
   <section class="hero">
-    <h1 id="heroTitle"></h1>
-    <p id="heroSub"></p>
-    <div class="need">
-      <h2 id="needTitle"></h2>
-      <div class="chips" id="needChips"></div>
-    </div>
-    <div class="links">
-      <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org ↗</a>
-      <a href="https://telenest.hasibulla.live" target="_blank" rel="noopener">telenest.hasibulla.live ↗</a>
+    <div class="wrap">
+      <div class="hlogo"><img src="images/logo.png" alt="TeleNest logo" width="70" height="70"></div>
+      <h1 id="heroTitle"></h1>
+      <p class="sub" id="heroSub"></p>
+      <div class="pills" id="pills"></div>
+      <div class="cta">
+        <a class="btn p" href="#step-1" id="ctaStart"></a>
+        <a class="btn s" href="https://my.telegram.org" target="_blank" rel="noopener" id="ctaTg"></a>
+      </div>
+      <div class="goal">
+        <h2><span class="k" id="goalIcon"></span><span id="goalTitle"></span></h2>
+        <p id="goalText"></p>
+        <div class="fld"><span id="fIdIcon"></span><div><small>API ID</small><code>12345678</code></div><i id="idHint"></i></div>
+        <div class="fld"><span id="fHashIcon"></span><div><small>API Hash</small><code>3e9a41c7b25d0f68a1d7c9e4…</code></div><i id="hashHint"></i></div>
+        <div class="need"><h3 id="needTitle"></h3><ul id="needList"></ul></div>
+      </div>
     </div>
   </section>
-  <h2 class="sec" id="stepsTitle"></h2>
-  <nav id="jump" aria-label="Steps"></nav>
-  <div id="steps" style="margin-top:20px"></div>
-  <section class="done">
-    <h2 id="doneTitle"></h2>
-    <p id="doneText"></p>
+
+  <section class="sec" id="steps">
+    <div class="wrap">
+      <div class="sh"><h2 id="stepsTitle"></h2><div class="hint" id="zoomHint"></div></div>
+      <div class="layout">
+        <aside class="toc" id="toc" aria-label="Steps"></aside>
+        <div>
+          <nav class="chips" id="chips" aria-label="Steps"></nav>
+          <div id="stepList"></div>
+          <section class="done" id="done"><div class="ck" id="doneIcon"></div><h2 id="doneTitle"></h2><p id="doneText"></p></section>
+        </div>
+      </div>
+    </div>
   </section>
-  <h2 class="sec" id="safetyTitle" style="margin-top:44px"></h2>
-  <section class="safe"><ul id="safetyList"></ul></section>
-  <h2 class="sec" id="faqTitle"></h2>
-  <div id="faq"></div>
-  <footer id="foot"></footer>
+
+  <section class="sec" id="about"><div class="wrap"><div class="sh"><h2 id="aboutTitle"></h2><p id="aboutSub"></p></div><div class="grid" id="features"></div></div></section>
+  <section class="sec" id="help"><div class="wrap"><div class="sh"><h2 id="helpTitle"></h2><p id="helpSub"></p></div><div class="acc" id="helpList"></div></div></section>
+  <section class="sec" id="security"><div class="wrap"><div class="sh"><h2 id="secTitle"></h2><p id="secSub"></p></div><div class="secret"><h3 id="safetyTitle"></h3><ul id="safetyList"></ul></div><div class="sgrid" id="secList"></div></div></section>
+  <section class="sec" id="faq"><div class="wrap"><div class="sh"><h2 id="faqTitle"></h2></div><div class="acc" id="faqList"></div></div></section>
 </main>
-<button id="toTop" aria-label="Back to top">↑</button>
-<div id="lb" role="dialog" aria-modal="true"><img alt=""></div>
+<footer>
+  <div class="wrap ft">
+    <a class="brand" href="#top"><img src="images/logo.png" alt="" width="34" height="34"><b>TeleNest</b></a>
+    <div class="links" id="footLinks"></div>
+    <p id="foot"></p>
+    <p id="footNote"></p>
+  </div>
+</footer>
+
+<div id="bar" aria-hidden="true">
+  <button class="nb" id="barPrev"></button>
+  <div class="mid"><b id="barTitle"></b><small id="barCount"></small><div class="track"><i id="barFill"></i></div></div>
+  <button class="nb p" id="barNext"></button>
+</div>
+<button id="toTop"></button>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTheme">
+  <div class="bd"></div>
+  <div class="pn">
+    <div class="grab"></div>
+    <button class="xbtn" id="sheetClose"></button>
+    <h4 id="sheetTheme"></h4>
+    <div class="seg" id="seg"></div>
+    <h4 id="sheetLang"></h4>
+    <div class="langs" id="langList"></div>
+  </div>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true">
+  <img alt="">
+  <button class="lc" id="lbClose"></button>
+  <div class="ln"><button id="lbPrev"></button><span id="lbCount"></span><button id="lbNext"></button></div>
+</div>
 <script>
-var IMGS=[["images/step01.jpg"],["images/step02.jpg"],["images/step03.jpg"],["images/step04.jpg"],["images/step05.jpg"],["images/step06.jpg"],["images/step07a.jpg","images/step07b.jpg"],["images/step08.jpg"],["images/step09a.jpg","images/step09b.jpg"],["images/step10.jpg"]];
-var LANGS=[
-{code:"en",name:"English",dir:"ltr"},
-{code:"bn",name:"বাংলা",dir:"ltr"},
-{code:"hi",name:"हिन्दी",dir:"ltr"},
-{code:"es",name:"Español",dir:"ltr"},
-{code:"fr",name:"Français",dir:"ltr"},
-{code:"ar",name:"العربية",dir:"rtl"},
-{code:"pt",name:"Português",dir:"ltr"},
-{code:"ru",name:"Русский",dir:"ltr"},
-{code:"ur",name:"اردو",dir:"rtl"},
-{code:"de",name:"Deutsch",dir:"ltr"},
-{code:"zh",name:"中文",dir:"ltr"}
-];
 var T={};
 T.en={tag:"Login Tutorial",heroTitle:"Log in to TeleNest in a few minutes",heroSub:"TeleNest needs your own Telegram API credentials. It sounds technical, but it only takes about two minutes — follow the steps below.",needTitle:"What you need",need:["A Telegram account","Your phone, with Telegram installed","About 2 minutes"],stepsTitle:"Follow the steps",stepLabel:"Step {n}",condBadge:"Only if asked",steps:[{t:"Start in TeleNest — tap the button at the bottom",d:"Open TeleNest on the login page. Do not fill anything yet — scroll to the very bottom and tap “Open my.telegram.org” (red circle). That button takes you directly to Telegram’s official site, where the next steps happen."},
 {t:"Open my.telegram.org",d:"Open my.telegram.org in your browser and enter the phone number of your Telegram account, with the country code."},
@@ -387,126 +582,596 @@ doneTitle:"搞定，你的网盘已经就绪",doneText:"TeleNest 已经连上了
 {q:"我的文件存在哪里？",a:"存在你自己的 Telegram 云存储里。TeleNest 只是把它们像网盘一样整理显示的应用。"},
 {q:"换新手机要重新做一遍吗？",a:"在新手机上重新登录即可。可以继续使用同一组 API ID 和 API Hash，不用再新建应用。"}],
 foot:"为 TeleNest 用户制作 · Telegram 官网：my.telegram.org · TeleNest 下载：telenest.hasibulla.live"};
-function esc(s){return s}
+var X={};
+X.en={
+start:"Start with step 1",openTg:"Open my.telegram.org",download:"Download TeleNest",
+pills:["About 2 minutes","Free","10 steps with pictures"],
+goalTitle:"You need two codes",goalText:"You copy these two values from Telegram’s official website into TeleNest. The steps below show exactly where they are.",idHint:"digits only",hashHint:"32 letters and digits",
+prev:"Back",next:"Next",progress:"Step {n} of {total}",zoomHint:"Tap a picture to see it bigger",
+nav:["Steps","About","Help","Security","FAQ"],
+themeTitle:"Appearance",themes:["Auto","Light","Dark"],langTitle:"Language",close:"Close",
+aboutTitle:"What is TeleNest?",aboutSub:"TeleNest turns your Telegram account into a cloud drive. Your files go straight to your own Telegram account — not to a TeleNest server.",
+features:[
+{t:"Drive with folders",d:"Upload, sort into folders, star, search and share files, like a normal cloud drive."},
+{t:"Gallery backup",d:"Backs up the photos and videos on your phone in original quality. It never deletes anything from your phone."},
+{t:"Vault",d:"A password-protected place for private files. They are encrypted on your phone before upload, and a recovery code gets you back in."},
+{t:"Big files",d:"Files over 2 GB are split into parts automatically and joined again when you download them."},
+{t:"Several accounts",d:"Add more Telegram accounts and switch between their drives in a tap."},
+{t:"Same on every phone",d:"Trash, stars and folders follow your account. Deleted items wait 30 days in the trash."}],
+helpTitle:"Problems and fixes",helpSub:"Something not working? Most login problems have a simple fix.",
+help:[
+{q:"The code from my.telegram.org does not arrive",a:"It comes as a message in the Telegram app (chat “Telegram”), not by SMS. Check that the phone number has the right country code. Wait a minute, then tap “Resend”."},
+{q:"my.telegram.org says “too many tries”",a:"Telegram blocks new attempts for a while. Wait a few hours (sometimes until the next day), then try again once, slowly and carefully."},
+{q:"“ERROR” when creating the app",a:"A common my.telegram.org problem. Turn off any VPN or ad blocker, try another browser or mobile data instead of Wi-Fi, use a short App title and Short name with English letters only, and try again later."},
+{q:"TeleNest does not accept the API ID or API Hash",a:"Copy them again with the copy buttons. The API ID has only digits, the API Hash has 32 letters and digits. There must be no space before or after."},
+{q:"The phone number is not accepted",a:"Pick your country in the list, then type the number without the first 0. Example for Bangladesh: +880, then 17XXXXXXXX."},
+{q:"The login code for TeleNest does not arrive",a:"Look in the Telegram app on your other device, in the chat “Telegram”. If you are not logged in to Telegram anywhere, it may come by SMS. Wait before asking for a new code."},
+{q:"“Please wait” or “too many attempts”",a:"Telegram limits how often you can try. Wait the time shown, then try once more. Trying again and again makes the wait longer."},
+{q:"I forgot my Telegram password",a:"TeleNest cannot see or reset it. In the Telegram app open Settings › Privacy and Security › Two-Step Verification and tap “Forgot password”. Telegram sends a reset link to your recovery email."}],
+secTitle:"Security in detail",secSub:"What is safe, and what you must keep to yourself.",
+sec:[
+{t:"What the API ID and Hash are",d:"They tell Telegram which app is connecting. They are not your password, and on their own they cannot open your account: every login also needs a code from your Telegram app."},
+{t:"Keep the API Hash private",d:"Do not post it online or send it to anyone. Copy it only into TeleNest."},
+{t:"Login codes are only for you",d:"Telegram and TeleNest will never ask you for a login code. Anyone who has a fresh code can log in as you."},
+{t:"Your password stays with Telegram",d:"TeleNest sends your Two-Step Verification password only to Telegram to finish the login and never saves it."},
+{t:"See and end sessions",d:"In Telegram, Settings › Devices lists every login, TeleNest too. You can end any session there at any time."},
+{t:"Download only from the official site",d:"Get TeleNest only from telenest.hasibulla.live. Android refuses an update that was not signed with the same key as your installed app."}],
+footNote:"TeleNest is not made by Telegram. Telegram is a trademark of its owners.",top:"Back to top"};
+
+X.bn={
+start:"ধাপ ১ থেকে শুরু করুন",openTg:"my.telegram.org খুলুন",download:"TeleNest ডাউনলোড",
+pills:["মাত্র ২ মিনিট","ফ্রি","ছবিসহ ১০টি ধাপ"],
+goalTitle:"আপনার লাগবে দুটি কোড",goalText:"এই দুটি তথ্য Telegram-এর অফিসিয়াল ওয়েবসাইট থেকে কপি করে TeleNest-এ বসাবেন। কোথায় পাবেন, নিচের ধাপগুলোতে ঠিকঠাক দেখানো আছে।",idHint:"শুধু সংখ্যা",hashHint:"৩২টি অক্ষর ও সংখ্যা",
+prev:"আগে",next:"পরে",progress:"ধাপ {n} / {total}",zoomHint:"ছবিতে চাপ দিলে বড় করে দেখা যাবে",
+nav:["ধাপ","পরিচিতি","সমাধান","নিরাপত্তা","প্রশ্ন"],
+themeTitle:"থিম",themes:["অটো","লাইট","ডার্ক"],langTitle:"ভাষা",close:"বন্ধ",
+aboutTitle:"TeleNest কী?",aboutSub:"TeleNest আপনার Telegram অ্যাকাউন্টকে একটি ক্লাউড ড্রাইভ বানিয়ে দেয়। আপনার ফাইল সরাসরি আপনার নিজের Telegram অ্যাকাউন্টে যায় — কোনো TeleNest সার্ভারে নয়।",
+features:[
+{t:"ফোল্ডারসহ ড্রাইভ",d:"ফাইল আপলোড, ফোল্ডারে সাজানো, স্টার, খোঁজা আর শেয়ার — সাধারণ ক্লাউড ড্রাইভের মতোই।"},
+{t:"গ্যালারি ব্যাকআপ",d:"ফোনের ছবি আর ভিডিও আসল কোয়ালিটিতে ব্যাকআপ রাখে। ফোন থেকে কখনো কিছু মুছে না।"},
+{t:"ভল্ট",d:"গোপন ফাইলের জন্য পাসওয়ার্ড দেওয়া জায়গা। আপলোডের আগেই ফোনে এনক্রিপ্ট হয়, আর রিকভারি কোড দিয়ে আবার ঢোকা যায়।"},
+{t:"বড় ফাইল",d:"২ GB-এর বড় ফাইল নিজে থেকেই ভাগ হয়ে আপলোড হয়, ডাউনলোডের সময় আবার জোড়া লাগে।"},
+{t:"একাধিক অ্যাকাউন্ট",d:"আরও Telegram অ্যাকাউন্ট যোগ করে এক চাপেই এক ড্রাইভ থেকে আরেক ড্রাইভে যান।"},
+{t:"সব ফোনে একই রকম",d:"ট্র্যাশ, স্টার আর ফোল্ডার আপনার অ্যাকাউন্টের সাথে থাকে। মুছে ফেলা জিনিস ৩০ দিন ট্র্যাশে থাকে।"}],
+helpTitle:"সমস্যা ও সমাধান",helpSub:"কিছু কাজ করছে না? লগইনের বেশিরভাগ সমস্যার সহজ সমাধান আছে।",
+help:[
+{q:"my.telegram.org-এর কোড আসছে না",a:"কোডটি SMS-এ নয়, Telegram অ্যাপে মেসেজ হিসেবে আসে (“Telegram” নামের চ্যাটে)। ফোন নাম্বারে কান্ট্রি কোড ঠিক আছে কি না দেখুন। এক মিনিট অপেক্ষা করে “Resend” চাপুন।"},
+{q:"my.telegram.org বলছে “too many tries”",a:"Telegram কিছুক্ষণের জন্য নতুন চেষ্টা বন্ধ করে দিয়েছে। কয়েক ঘণ্টা (কখনো পরের দিন পর্যন্ত) অপেক্ষা করে আবার একবার ধীরে ধীরে চেষ্টা করুন।"},
+{q:"অ্যাপ বানানোর সময় “ERROR” আসছে",a:"এটা my.telegram.org-এর পরিচিত সমস্যা। VPN বা অ্যাড ব্লকার বন্ধ করুন, অন্য ব্রাউজার বা Wi-Fi-এর বদলে মোবাইল ডাটা দিয়ে চেষ্টা করুন, App title আর Short name ছোট করে শুধু ইংরেজি অক্ষরে দিন, আর কিছুক্ষণ পরে আবার চেষ্টা করুন।"},
+{q:"TeleNest API ID বা API Hash নিচ্ছে না",a:"কপি বাটন দিয়ে আবার কপি করুন। API ID-তে শুধু সংখ্যা থাকে, API Hash-এ ৩২টি অক্ষর ও সংখ্যা। আগে বা পরে কোনো ফাঁকা জায়গা থাকা যাবে না।"},
+{q:"ফোন নাম্বার নিচ্ছে না",a:"তালিকা থেকে দেশ বেছে নিন, তারপর নাম্বারের শুরুর 0 বাদ দিয়ে লিখুন। বাংলাদেশের উদাহরণ: +880, তারপর 17XXXXXXXX।"},
+{q:"TeleNest-এর লগইন কোড আসছে না",a:"আপনার অন্য ডিভাইসের Telegram অ্যাপে “Telegram” নামের চ্যাটে দেখুন। কোথাও Telegram লগইন করা না থাকলে কোড SMS-এ আসতে পারে। নতুন কোড চাওয়ার আগে একটু অপেক্ষা করুন।"},
+{q:"“Please wait” বা “too many attempts” দেখাচ্ছে",a:"Telegram একটানা চেষ্টা সীমিত করে। যত সময় দেখাচ্ছে তত সময় অপেক্ষা করে আবার একবার চেষ্টা করুন। বারবার চেষ্টা করলে অপেক্ষার সময় আরও বাড়ে।"},
+{q:"Telegram পাসওয়ার্ড ভুলে গেছি",a:"TeleNest এটা দেখতে বা রিসেট করতে পারে না। Telegram অ্যাপে Settings › Privacy and Security › Two-Step Verification খুলে “Forgot password” চাপুন। Telegram আপনার রিকভারি ইমেইলে রিসেট লিংক পাঠাবে।"}],
+secTitle:"নিরাপত্তা বিস্তারিত",secSub:"কোনটা নিরাপদ, আর কোনটা শুধু নিজের কাছে রাখতে হবে।",
+sec:[
+{t:"API ID আর Hash কী",d:"এগুলো Telegram-কে জানায় কোন অ্যাপ যুক্ত হচ্ছে। এগুলো আপনার পাসওয়ার্ড নয়, আর শুধু এগুলো দিয়ে আপনার অ্যাকাউন্টে ঢোকা যায় না: প্রতিবার লগইনে Telegram অ্যাপে আসা কোডও লাগে।"},
+{t:"API Hash গোপন রাখুন",d:"অনলাইনে পোস্ট করবেন না, কাউকে পাঠাবেন না। শুধু TeleNest-এ কপি করে বসান।"},
+{t:"লগইন কোড শুধু আপনার জন্য",d:"Telegram বা TeleNest কখনো আপনার কাছে লগইন কোড চাইবে না। নতুন কোড যার কাছে থাকবে, সে আপনার নামে লগইন করতে পারবে।"},
+{t:"পাসওয়ার্ড থাকে Telegram-এর কাছে",d:"TeleNest আপনার Two-Step Verification পাসওয়ার্ড শুধু লগইন শেষ করতে Telegram-এ পাঠায়, কোথাও সেভ করে না।"},
+{t:"সেশন দেখুন ও বন্ধ করুন",d:"Telegram-এ Settings › Devices-এ সব লগইন দেখা যায়, TeleNest-ও। সেখান থেকে যেকোনো সময় যেকোনো সেশন বন্ধ করতে পারবেন।"},
+{t:"শুধু অফিসিয়াল সাইট থেকে ডাউনলোড",d:"TeleNest শুধু telenest.hasibulla.live থেকে নিন। ইনস্টল করা অ্যাপের মতো একই key দিয়ে সাইন না করা আপডেট Android নিজেই নেয় না।"}],
+footNote:"TeleNest Telegram-এর তৈরি নয়। Telegram তার মালিকদের ট্রেডমার্ক।",top:"উপরে যান"};
+X.hi={
+start:"स्टेप 1 से शुरू करें",openTg:"my.telegram.org खोलें",download:"TeleNest डाउनलोड करें",
+pills:["लगभग 2 मिनट","मुफ़्त","तस्वीरों के साथ 10 स्टेप"],
+goalTitle:"आपको दो कोड चाहिए",goalText:"ये दो चीज़ें आप Telegram की आधिकारिक वेबसाइट से कॉपी करके TeleNest में डालेंगे। नीचे के स्टेप ठीक-ठीक दिखाते हैं कि ये कहाँ मिलेंगी।",idHint:"सिर्फ़ अंक",hashHint:"32 अक्षर और अंक",
+prev:"पीछे",next:"आगे",progress:"स्टेप {n} / {total}",zoomHint:"बड़ा देखने के लिए तस्वीर पर टैप करें",
+nav:["स्टेप","परिचय","मदद","सुरक्षा","सवाल"],
+themeTitle:"थीम",themes:["ऑटो","लाइट","डार्क"],langTitle:"भाषा",close:"बंद करें",
+aboutTitle:"TeleNest क्या है?",aboutSub:"TeleNest आपके Telegram अकाउंट को क्लाउड ड्राइव बना देता है। आपकी फ़ाइलें सीधे आपके अपने Telegram अकाउंट में जाती हैं — किसी TeleNest सर्वर पर नहीं।",
+features:[
+{t:"फ़ोल्डर वाली ड्राइव",d:"फ़ाइलें अपलोड करें, फ़ोल्डर में रखें, स्टार करें, खोजें और शेयर करें — आम क्लाउड ड्राइव की तरह।"},
+{t:"गैलरी बैकअप",d:"फ़ोन की फ़ोटो और वीडियो का ओरिजिनल क्वालिटी में बैकअप लेता है। फ़ोन से कभी कुछ नहीं मिटाता।"},
+{t:"वॉल्ट",d:"निजी फ़ाइलों के लिए पासवर्ड वाली जगह। अपलोड से पहले फ़ोन पर ही एन्क्रिप्ट होती हैं, और रिकवरी कोड से फिर अंदर आ सकते हैं।"},
+{t:"बड़ी फ़ाइलें",d:"2 GB से बड़ी फ़ाइलें अपने आप हिस्सों में बँटती हैं और डाउनलोड पर फिर जुड़ जाती हैं।"},
+{t:"कई अकाउंट",d:"और Telegram अकाउंट जोड़ें और एक टैप में उनकी ड्राइव बदलें।"},
+{t:"हर फ़ोन पर एक जैसा",d:"ट्रैश, स्टार और फ़ोल्डर आपके अकाउंट के साथ चलते हैं। मिटाई चीज़ें 30 दिन ट्रैश में रहती हैं।"}],
+helpTitle:"समस्याएँ और हल",helpSub:"कुछ काम नहीं कर रहा? लॉगिन की ज़्यादातर समस्याओं का आसान हल है।",
+help:[
+{q:"my.telegram.org का कोड नहीं आ रहा",a:"कोड SMS से नहीं, Telegram ऐप में मैसेज के रूप में आता है (“Telegram” चैट में)। देखें कि फ़ोन नंबर में सही कंट्री कोड है। एक मिनट रुककर “Resend” दबाएँ।"},
+{q:"my.telegram.org “too many tries” कह रहा है",a:"Telegram ने कुछ समय के लिए नई कोशिशें रोक दी हैं। कुछ घंटे (कभी-कभी अगले दिन तक) रुकें, फिर एक बार ध्यान से कोशिश करें।"},
+{q:"ऐप बनाते समय “ERROR”",a:"यह my.telegram.org की आम समस्या है। VPN या ऐड ब्लॉकर बंद करें, दूसरा ब्राउज़र या Wi-Fi की जगह मोबाइल डेटा आज़माएँ, App title और Short name छोटे और सिर्फ़ अंग्रेज़ी अक्षरों में रखें, और थोड़ी देर बाद फिर कोशिश करें।"},
+{q:"TeleNest API ID या API Hash नहीं ले रहा",a:"कॉपी बटन से दोबारा कॉपी करें। API ID में सिर्फ़ अंक होते हैं, API Hash में 32 अक्षर और अंक। आगे या पीछे कोई स्पेस नहीं होना चाहिए।"},
+{q:"फ़ोन नंबर नहीं ले रहा",a:"सूची से अपना देश चुनें, फिर नंबर शुरू का 0 हटाकर लिखें। भारत का उदाहरण: +91, फिर 98XXXXXXXX।"},
+{q:"TeleNest का लॉगिन कोड नहीं आ रहा",a:"अपने दूसरे डिवाइस के Telegram ऐप में “Telegram” चैट देखें। अगर Telegram कहीं लॉग इन नहीं है, तो कोड SMS से आ सकता है। नया कोड माँगने से पहले थोड़ा रुकें।"},
+{q:"“Please wait” या “too many attempts”",a:"Telegram कोशिशों की गिनती सीमित रखता है। दिखाया गया समय रुकें, फिर एक बार कोशिश करें। बार-बार कोशिश करने से इंतज़ार और बढ़ता है।"},
+{q:"मैं अपना Telegram पासवर्ड भूल गया",a:"TeleNest इसे न देख सकता है न रीसेट कर सकता है। Telegram ऐप में Settings › Privacy and Security › Two-Step Verification खोलकर “Forgot password” दबाएँ। Telegram आपके रिकवरी ईमेल पर रीसेट लिंक भेजेगा।"}],
+secTitle:"सुरक्षा विस्तार से",secSub:"क्या सुरक्षित है, और क्या सिर्फ़ अपने पास रखना है।",
+sec:[
+{t:"API ID और Hash क्या हैं",d:"ये Telegram को बताते हैं कि कौन-सा ऐप जुड़ रहा है। ये आपका पासवर्ड नहीं हैं, और अकेले इनसे आपका अकाउंट नहीं खुलता: हर लॉगिन में Telegram ऐप का कोड भी चाहिए।"},
+{t:"API Hash निजी रखें",d:"इसे ऑनलाइन पोस्ट न करें, किसी को न भेजें। सिर्फ़ TeleNest में कॉपी करें।"},
+{t:"लॉगिन कोड सिर्फ़ आपके लिए",d:"Telegram और TeleNest कभी आपसे लॉगिन कोड नहीं माँगेंगे। जिसके पास ताज़ा कोड है, वह आपके नाम से लॉग इन कर सकता है।"},
+{t:"पासवर्ड Telegram के पास रहता है",d:"TeleNest आपका Two-Step Verification पासवर्ड सिर्फ़ लॉगिन पूरा करने के लिए Telegram को भेजता है और कहीं सेव नहीं करता।"},
+{t:"सेशन देखें और बंद करें",d:"Telegram में Settings › Devices में हर लॉगिन दिखता है, TeleNest भी। वहाँ से कभी भी कोई भी सेशन बंद कर सकते हैं।"},
+{t:"सिर्फ़ आधिकारिक साइट से डाउनलोड करें",d:"TeleNest सिर्फ़ telenest.hasibulla.live से लें। जो अपडेट आपके इंस्टॉल ऐप वाली key से साइन न हो, उसे Android ख़ुद मना कर देता है।"}],
+footNote:"TeleNest को Telegram ने नहीं बनाया है। Telegram उसके मालिकों का ट्रेडमार्क है।",top:"ऊपर जाएँ"};
+
+X.es={
+start:"Empezar por el paso 1",openTg:"Abrir my.telegram.org",download:"Descargar TeleNest",
+pills:["Unos 2 minutos","Gratis","10 pasos con imágenes"],
+goalTitle:"Necesitas dos códigos",goalText:"Copiarás estos dos valores del sitio oficial de Telegram a TeleNest. Los pasos de abajo muestran exactamente dónde están.",idHint:"solo números",hashHint:"32 letras y números",
+prev:"Atrás",next:"Siguiente",progress:"Paso {n} de {total}",zoomHint:"Toca una imagen para verla más grande",
+nav:["Pasos","Qué es","Ayuda","Seguridad","Preguntas"],
+themeTitle:"Apariencia",themes:["Auto","Claro","Oscuro"],langTitle:"Idioma",close:"Cerrar",
+aboutTitle:"¿Qué es TeleNest?",aboutSub:"TeleNest convierte tu cuenta de Telegram en un drive en la nube. Tus archivos van directamente a tu propia cuenta de Telegram, no a un servidor de TeleNest.",
+features:[
+{t:"Drive con carpetas",d:"Sube, ordena en carpetas, marca con estrella, busca y comparte archivos, como en cualquier drive."},
+{t:"Copia de la galería",d:"Guarda las fotos y vídeos del teléfono en calidad original. Nunca borra nada de tu teléfono."},
+{t:"Bóveda",d:"Un lugar con contraseña para archivos privados. Se cifran en tu teléfono antes de subirse, y un código de recuperación te permite volver a entrar."},
+{t:"Archivos grandes",d:"Los archivos de más de 2 GB se dividen en partes automáticamente y se unen de nuevo al descargarlos."},
+{t:"Varias cuentas",d:"Añade más cuentas de Telegram y cambia entre sus drives con un toque."},
+{t:"Igual en cada teléfono",d:"La papelera, las estrellas y las carpetas van con tu cuenta. Lo borrado espera 30 días en la papelera."}],
+helpTitle:"Problemas y soluciones",helpSub:"¿Algo no funciona? La mayoría de los problemas de inicio de sesión tienen una solución sencilla.",
+help:[
+{q:"No llega el código de my.telegram.org",a:"Llega como mensaje en la app de Telegram (chat “Telegram”), no por SMS. Comprueba que el número tenga el prefijo de país correcto. Espera un minuto y toca “Resend”."},
+{q:"my.telegram.org dice “too many tries”",a:"Telegram bloquea nuevos intentos durante un tiempo. Espera unas horas (a veces hasta el día siguiente) y vuelve a intentarlo una sola vez, con calma."},
+{q:"“ERROR” al crear la app",a:"Es un problema habitual de my.telegram.org. Desactiva la VPN o el bloqueador de anuncios, prueba otro navegador o datos móviles en lugar de Wi-Fi, usa un App title y Short name cortos solo con letras inglesas y vuelve a intentarlo más tarde."},
+{q:"TeleNest no acepta el API ID o el API Hash",a:"Cópialos otra vez con los botones de copiar. El API ID tiene solo números; el API Hash, 32 letras y números. No debe haber espacios antes ni después."},
+{q:"No acepta el número de teléfono",a:"Elige tu país en la lista y escribe el número sin el 0 inicial. Ejemplo de España: +34 y después 6XXXXXXXX."},
+{q:"No llega el código de inicio de sesión de TeleNest",a:"Mira en la app de Telegram de tu otro dispositivo, en el chat “Telegram”. Si no tienes Telegram abierto en ningún sitio, puede llegar por SMS. Espera antes de pedir otro código."},
+{q:"“Please wait” o “too many attempts”",a:"Telegram limita cuántas veces puedes intentarlo. Espera el tiempo indicado y prueba una vez más. Insistir hace que la espera sea más larga."},
+{q:"Olvidé mi contraseña de Telegram",a:"TeleNest no puede verla ni restablecerla. En la app de Telegram abre Settings › Privacy and Security › Two-Step Verification y toca “Forgot password”. Telegram envía un enlace a tu correo de recuperación."}],
+secTitle:"Seguridad en detalle",secSub:"Qué es seguro y qué debes guardar solo para ti.",
+sec:[
+{t:"Qué son el API ID y el Hash",d:"Le dicen a Telegram qué app se conecta. No son tu contraseña y por sí solos no abren tu cuenta: cada inicio de sesión necesita además un código de tu app de Telegram."},
+{t:"Mantén privado el API Hash",d:"No lo publiques ni se lo envíes a nadie. Cópialo solo en TeleNest."},
+{t:"Los códigos son solo para ti",d:"Ni Telegram ni TeleNest te pedirán nunca un código de inicio de sesión. Quien tenga un código reciente puede entrar como tú."},
+{t:"Tu contraseña se queda en Telegram",d:"TeleNest envía tu contraseña de verificación en dos pasos solo a Telegram para terminar el inicio de sesión y nunca la guarda."},
+{t:"Ver y cerrar sesiones",d:"En Telegram, Settings › Devices muestra cada sesión, también TeleNest. Puedes cerrar cualquiera en cualquier momento."},
+{t:"Descarga solo del sitio oficial",d:"Consigue TeleNest solo en telenest.hasibulla.live. Android rechaza una actualización que no esté firmada con la misma clave que tu app instalada."}],
+footNote:"TeleNest no está hecho por Telegram. Telegram es una marca de sus propietarios.",top:"Volver arriba"};
+
+X.fr={
+start:"Commencer par l’étape 1",openTg:"Ouvrir my.telegram.org",download:"Télécharger TeleNest",
+pills:["Environ 2 minutes","Gratuit","10 étapes illustrées"],
+goalTitle:"Il vous faut deux codes",goalText:"Vous copiez ces deux valeurs du site officiel de Telegram dans TeleNest. Les étapes ci-dessous montrent exactement où les trouver.",idHint:"chiffres uniquement",hashHint:"32 lettres et chiffres",
+prev:"Retour",next:"Suivant",progress:"Étape {n} sur {total}",zoomHint:"Touchez une image pour l’agrandir",
+nav:["Étapes","À propos","Aide","Sécurité","FAQ"],
+themeTitle:"Apparence",themes:["Auto","Clair","Sombre"],langTitle:"Langue",close:"Fermer",
+aboutTitle:"Qu’est-ce que TeleNest ?",aboutSub:"TeleNest transforme votre compte Telegram en drive dans le cloud. Vos fichiers vont directement dans votre propre compte Telegram, pas sur un serveur TeleNest.",
+features:[
+{t:"Drive avec dossiers",d:"Envoyez, rangez dans des dossiers, ajoutez des étoiles, cherchez et partagez des fichiers, comme dans un drive classique."},
+{t:"Sauvegarde de la galerie",d:"Sauvegarde les photos et vidéos du téléphone en qualité d’origine. Ne supprime jamais rien du téléphone."},
+{t:"Coffre",d:"Un espace protégé par mot de passe pour les fichiers privés. Ils sont chiffrés sur le téléphone avant l’envoi, et un code de récupération permet de revenir."},
+{t:"Gros fichiers",d:"Les fichiers de plus de 2 Go sont découpés automatiquement et réassemblés au téléchargement."},
+{t:"Plusieurs comptes",d:"Ajoutez d’autres comptes Telegram et passez de l’un à l’autre en un geste."},
+{t:"Pareil sur chaque téléphone",d:"La corbeille, les étoiles et les dossiers suivent votre compte. Les éléments supprimés restent 30 jours dans la corbeille."}],
+helpTitle:"Problèmes et solutions",helpSub:"Quelque chose ne marche pas ? La plupart des problèmes de connexion se règlent simplement.",
+help:[
+{q:"Le code de my.telegram.org n’arrive pas",a:"Il arrive comme message dans l’application Telegram (discussion « Telegram »), pas par SMS. Vérifiez l’indicatif du pays. Attendez une minute puis touchez « Resend »."},
+{q:"my.telegram.org indique « too many tries »",a:"Telegram bloque les nouvelles tentatives pendant un moment. Attendez quelques heures (parfois jusqu’au lendemain), puis réessayez une seule fois, calmement."},
+{q:"« ERROR » en créant l’application",a:"Problème courant de my.telegram.org. Coupez le VPN ou le bloqueur de pubs, essayez un autre navigateur ou les données mobiles au lieu du Wi-Fi, utilisez un App title et un Short name courts en lettres latines seulement, et réessayez plus tard."},
+{q:"TeleNest refuse l’API ID ou l’API Hash",a:"Copiez-les à nouveau avec les boutons de copie. L’API ID ne contient que des chiffres, l’API Hash 32 lettres et chiffres. Aucun espace avant ni après."},
+{q:"Le numéro de téléphone est refusé",a:"Choisissez votre pays dans la liste, puis tapez le numéro sans le 0 du début. Exemple pour la France : +33, puis 6XXXXXXXX."},
+{q:"Le code de connexion de TeleNest n’arrive pas",a:"Regardez dans l’application Telegram de votre autre appareil, discussion « Telegram ». Si Telegram n’est connecté nulle part, il peut arriver par SMS. Attendez avant d’en demander un nouveau."},
+{q:"« Please wait » ou « too many attempts »",a:"Telegram limite le nombre d’essais. Attendez le temps affiché, puis réessayez une fois. Insister rallonge l’attente."},
+{q:"J’ai oublié mon mot de passe Telegram",a:"TeleNest ne peut ni le voir ni le réinitialiser. Dans l’application Telegram, ouvrez Settings › Privacy and Security › Two-Step Verification et touchez « Forgot password ». Telegram envoie un lien à votre e-mail de récupération."}],
+secTitle:"La sécurité en détail",secSub:"Ce qui est sûr, et ce que vous devez garder pour vous.",
+sec:[
+{t:"Ce que sont l’API ID et le Hash",d:"Ils indiquent à Telegram quelle application se connecte. Ce n’est pas votre mot de passe, et seuls ils n’ouvrent pas votre compte : chaque connexion demande aussi un code reçu dans Telegram."},
+{t:"Gardez l’API Hash privé",d:"Ne le publiez pas et ne l’envoyez à personne. Copiez-le uniquement dans TeleNest."},
+{t:"Les codes sont pour vous seul",d:"Ni Telegram ni TeleNest ne vous demanderont jamais un code de connexion. Quiconque a un code récent peut se connecter à votre place."},
+{t:"Votre mot de passe reste chez Telegram",d:"TeleNest envoie votre mot de passe de validation en deux étapes uniquement à Telegram pour terminer la connexion et ne l’enregistre jamais."},
+{t:"Voir et fermer les sessions",d:"Dans Telegram, Settings › Devices liste chaque connexion, TeleNest compris. Vous pouvez y fermer n’importe quelle session à tout moment."},
+{t:"Téléchargez seulement sur le site officiel",d:"Prenez TeleNest uniquement sur telenest.hasibulla.live. Android refuse une mise à jour qui n’est pas signée avec la même clé que l’application installée."}],
+footNote:"TeleNest n’est pas édité par Telegram. Telegram est une marque de ses propriétaires.",top:"Haut de page"};
+X.ar={
+start:"ابدأ بالخطوة 1",openTg:"فتح my.telegram.org",download:"تنزيل TeleNest",
+pills:["حوالي دقيقتين","مجاني","10 خطوات بالصور"],
+goalTitle:"تحتاج إلى رمزين",goalText:"ستنسخ هاتين القيمتين من موقع Telegram الرسمي إلى TeleNest. توضح الخطوات التالية مكانهما بالضبط.",idHint:"أرقام فقط",hashHint:"32 حرفًا ورقمًا",
+prev:"السابق",next:"التالي",progress:"الخطوة {n} من {total}",zoomHint:"اضغط على الصورة لتكبيرها",
+nav:["الخطوات","التعريف","المساعدة","الأمان","الأسئلة"],
+themeTitle:"المظهر",themes:["تلقائي","فاتح","داكن"],langTitle:"اللغة",close:"إغلاق",
+aboutTitle:"ما هو TeleNest؟",aboutSub:"يحوّل TeleNest حساب Telegram الخاص بك إلى مساحة تخزين سحابية. تذهب ملفاتك مباشرة إلى حسابك على Telegram — وليس إلى خادم TeleNest.",
+features:[
+{t:"درايف بمجلدات",d:"ارفع الملفات ورتّبها في مجلدات وميّزها بنجمة وابحث عنها وشاركها، مثل أي درايف سحابي."},
+{t:"نسخ احتياطي للمعرض",d:"ينسخ صور ومقاطع الهاتف بجودتها الأصلية. لا يحذف أي شيء من هاتفك أبدًا."},
+{t:"الخزنة",d:"مكان محمي بكلمة مرور للملفات الخاصة. تُشفَّر على هاتفك قبل الرفع، ويعيدك رمز الاسترداد إليها."},
+{t:"الملفات الكبيرة",d:"تُقسَّم الملفات الأكبر من 2 غيغابايت تلقائيًا إلى أجزاء وتُجمع من جديد عند التنزيل."},
+{t:"عدة حسابات",d:"أضف حسابات Telegram أخرى وتنقّل بين مساحاتها بلمسة واحدة."},
+{t:"الشيء نفسه على كل هاتف",d:"سلة المحذوفات والنجوم والمجلدات تتبع حسابك. تبقى العناصر المحذوفة 30 يومًا في السلة."}],
+helpTitle:"المشاكل والحلول",helpSub:"هل هناك شيء لا يعمل؟ لمعظم مشاكل تسجيل الدخول حل بسيط.",
+help:[
+{q:"رمز my.telegram.org لا يصل",a:"يصل كرسالة داخل تطبيق Telegram (محادثة “Telegram”) وليس عبر SMS. تأكد من رمز الدولة في رقم الهاتف. انتظر دقيقة ثم اضغط “Resend”."},
+{q:"يظهر “too many tries” في my.telegram.org",a:"أوقف Telegram المحاولات الجديدة لفترة. انتظر بضع ساعات (أحيانًا حتى اليوم التالي) ثم حاول مرة واحدة بهدوء."},
+{q:"يظهر “ERROR” عند إنشاء التطبيق",a:"مشكلة شائعة في my.telegram.org. أوقف VPN أو مانع الإعلانات، وجرّب متصفحًا آخر أو بيانات الهاتف بدل Wi-Fi، واكتب App title و Short name قصيرين بحروف إنجليزية فقط، ثم حاول لاحقًا."},
+{q:"TeleNest لا يقبل API ID أو API Hash",a:"انسخهما من جديد بأزرار النسخ. يتكون API ID من أرقام فقط، و API Hash من 32 حرفًا ورقمًا. يجب ألا توجد مسافة قبلهما أو بعدهما."},
+{q:"رقم الهاتف غير مقبول",a:"اختر دولتك من القائمة ثم اكتب الرقم بدون الصفر الأول. مثال من مصر: ‎+20 ثم 10XXXXXXXX."},
+{q:"رمز تسجيل الدخول إلى TeleNest لا يصل",a:"افتح تطبيق Telegram على جهازك الآخر وانظر في محادثة “Telegram”. إذا لم تكن مسجّلًا في Telegram في أي مكان، فقد يصل عبر SMS. انتظر قبل طلب رمز جديد."},
+{q:"يظهر “Please wait” أو “too many attempts”",a:"يحدّ Telegram من عدد المحاولات. انتظر المدة المعروضة ثم حاول مرة أخرى. تكرار المحاولة يطيل الانتظار."},
+{q:"نسيت كلمة مرور Telegram",a:"لا يستطيع TeleNest رؤيتها أو إعادة تعيينها. في تطبيق Telegram افتح Settings › Privacy and Security › Two-Step Verification واضغط “Forgot password”. سيرسل Telegram رابطًا إلى بريد الاسترداد."}],
+secTitle:"الأمان بالتفصيل",secSub:"ما هو آمن، وما يجب أن تحتفظ به لنفسك.",
+sec:[
+{t:"ما هما API ID و Hash",d:"يخبران Telegram بالتطبيق الذي يتصل. ليسا كلمة مرورك، ولا يفتحان حسابك وحدهما: كل تسجيل دخول يحتاج أيضًا إلى رمز يصل إلى تطبيق Telegram."},
+{t:"أبقِ API Hash سرًا",d:"لا تنشره على الإنترنت ولا ترسله لأحد. انسخه إلى TeleNest فقط."},
+{t:"رموز الدخول لك وحدك",d:"لن يطلب منك Telegram ولا TeleNest رمز دخول أبدًا. من يملك رمزًا جديدًا يستطيع الدخول باسمك."},
+{t:"كلمة المرور تبقى عند Telegram",d:"يرسل TeleNest كلمة مرور التحقق بخطوتين إلى Telegram فقط لإكمال تسجيل الدخول ولا يحفظها أبدًا."},
+{t:"اعرض الجلسات وأنهِها",d:"في Telegram تعرض Settings › Devices كل جلسة، بما فيها TeleNest. يمكنك إنهاء أي جلسة في أي وقت."},
+{t:"نزّل من الموقع الرسمي فقط",d:"احصل على TeleNest من telenest.hasibulla.live فقط. يرفض Android أي تحديث غير موقّع بالمفتاح نفسه الذي وُقّع به تطبيقك المثبّت."}],
+footNote:"TeleNest ليس من صنع Telegram. Telegram علامة تجارية لأصحابها.",top:"إلى الأعلى"};
+
+X.pt={
+start:"Começar pelo passo 1",openTg:"Abrir my.telegram.org",download:"Baixar o TeleNest",
+pills:["Uns 2 minutos","Grátis","10 passos com imagens"],
+goalTitle:"Você precisa de dois códigos",goalText:"Você copia estes dois valores do site oficial do Telegram para o TeleNest. Os passos abaixo mostram exatamente onde eles ficam.",idHint:"só números",hashHint:"32 letras e números",
+prev:"Voltar",next:"Próximo",progress:"Passo {n} de {total}",zoomHint:"Toque numa imagem para ampliar",
+nav:["Passos","Sobre","Ajuda","Segurança","Dúvidas"],
+themeTitle:"Aparência",themes:["Auto","Claro","Escuro"],langTitle:"Idioma",close:"Fechar",
+aboutTitle:"O que é o TeleNest?",aboutSub:"O TeleNest transforma sua conta do Telegram em um drive na nuvem. Seus arquivos vão direto para a sua própria conta do Telegram — não para um servidor do TeleNest.",
+features:[
+{t:"Drive com pastas",d:"Envie, organize em pastas, marque com estrela, pesquise e compartilhe arquivos, como em qualquer drive."},
+{t:"Backup da galeria",d:"Guarda as fotos e vídeos do celular na qualidade original. Nunca apaga nada do celular."},
+{t:"Cofre",d:"Um lugar com senha para arquivos privados. Eles são criptografados no celular antes do envio, e um código de recuperação deixa você entrar de novo."},
+{t:"Arquivos grandes",d:"Arquivos com mais de 2 GB são divididos em partes automaticamente e juntados de novo no download."},
+{t:"Várias contas",d:"Adicione outras contas do Telegram e troque de drive com um toque."},
+{t:"Igual em todo celular",d:"Lixeira, estrelas e pastas acompanham sua conta. Itens apagados ficam 30 dias na lixeira."}],
+helpTitle:"Problemas e soluções",helpSub:"Algo não funciona? A maioria dos problemas de login tem uma solução simples.",
+help:[
+{q:"O código do my.telegram.org não chega",a:"Ele chega como mensagem no app do Telegram (conversa “Telegram”), não por SMS. Confira o código do país no número. Espere um minuto e toque em “Resend”."},
+{q:"O my.telegram.org diz “too many tries”",a:"O Telegram bloqueia novas tentativas por um tempo. Espere algumas horas (às vezes até o dia seguinte) e tente de novo uma vez, com calma."},
+{q:"“ERROR” ao criar o app",a:"Problema comum do my.telegram.org. Desligue VPN ou bloqueador de anúncios, tente outro navegador ou dados móveis em vez de Wi-Fi, use App title e Short name curtos só com letras do inglês e tente mais tarde."},
+{q:"O TeleNest não aceita o API ID ou o API Hash",a:"Copie de novo com os botões de copiar. O API ID tem só números; o API Hash, 32 letras e números. Não pode haver espaço antes nem depois."},
+{q:"O número de telefone não é aceito",a:"Escolha seu país na lista e digite o número sem o 0 inicial. Exemplo do Brasil: +55 e depois 11XXXXXXXXX."},
+{q:"O código de login do TeleNest não chega",a:"Veja no app do Telegram do seu outro aparelho, na conversa “Telegram”. Se o Telegram não estiver conectado em lugar nenhum, ele pode chegar por SMS. Espere antes de pedir outro código."},
+{q:"“Please wait” ou “too many attempts”",a:"O Telegram limita quantas vezes você pode tentar. Espere o tempo indicado e tente mais uma vez. Insistir aumenta a espera."},
+{q:"Esqueci minha senha do Telegram",a:"O TeleNest não pode vê-la nem redefini-la. No app do Telegram abra Settings › Privacy and Security › Two-Step Verification e toque em “Forgot password”. O Telegram envia um link para o seu e-mail de recuperação."}],
+secTitle:"Segurança em detalhes",secSub:"O que é seguro e o que você deve guardar só para você.",
+sec:[
+{t:"O que são o API ID e o Hash",d:"Eles dizem ao Telegram qual app está se conectando. Não são sua senha e sozinhos não abrem sua conta: todo login também precisa de um código do app do Telegram."},
+{t:"Mantenha o API Hash privado",d:"Não publique nem envie para ninguém. Copie apenas para o TeleNest."},
+{t:"Códigos de login são só seus",d:"Nem o Telegram nem o TeleNest vão pedir um código de login. Quem tiver um código novo pode entrar como você."},
+{t:"Sua senha fica com o Telegram",d:"O TeleNest envia sua senha de verificação em duas etapas só ao Telegram para concluir o login e nunca a salva."},
+{t:"Ver e encerrar sessões",d:"No Telegram, Settings › Devices mostra cada login, inclusive o TeleNest. Você pode encerrar qualquer sessão quando quiser."},
+{t:"Baixe só do site oficial",d:"Pegue o TeleNest apenas em telenest.hasibulla.live. O Android recusa uma atualização que não foi assinada com a mesma chave do app instalado."}],
+footNote:"O TeleNest não é feito pelo Telegram. Telegram é uma marca de seus donos.",top:"Voltar ao topo"};
+
+X.ru={
+start:"Начать с шага 1",openTg:"Открыть my.telegram.org",download:"Скачать TeleNest",
+pills:["Около 2 минут","Бесплатно","10 шагов с картинками"],
+goalTitle:"Вам нужны два кода",goalText:"Эти два значения вы скопируете с официального сайта Telegram в TeleNest. Шаги ниже точно показывают, где они находятся.",idHint:"только цифры",hashHint:"32 буквы и цифры",
+prev:"Назад",next:"Далее",progress:"Шаг {n} из {total}",zoomHint:"Нажмите на картинку, чтобы увеличить",
+nav:["Шаги","О приложении","Помощь","Безопасность","Вопросы"],
+themeTitle:"Оформление",themes:["Авто","Светлая","Тёмная"],langTitle:"Язык",close:"Закрыть",
+aboutTitle:"Что такое TeleNest?",aboutSub:"TeleNest превращает ваш аккаунт Telegram в облачный диск. Файлы попадают прямо в ваш собственный аккаунт Telegram — не на сервер TeleNest.",
+features:[
+{t:"Диск с папками",d:"Загружайте, раскладывайте по папкам, отмечайте звёздочкой, ищите и делитесь файлами — как в обычном облаке."},
+{t:"Резервная копия галереи",d:"Сохраняет фото и видео с телефона в исходном качестве. Никогда ничего не удаляет с телефона."},
+{t:"Сейф",d:"Защищённое паролем место для личных файлов. Они шифруются на телефоне до загрузки, а код восстановления вернёт доступ."},
+{t:"Большие файлы",d:"Файлы больше 2 ГБ автоматически делятся на части и снова собираются при скачивании."},
+{t:"Несколько аккаунтов",d:"Добавьте другие аккаунты Telegram и переключайтесь между их дисками одним касанием."},
+{t:"Одинаково на любом телефоне",d:"Корзина, звёздочки и папки привязаны к аккаунту. Удалённое хранится в корзине 30 дней."}],
+helpTitle:"Проблемы и решения",helpSub:"Что-то не работает? У большинства проблем со входом есть простое решение.",
+help:[
+{q:"Не приходит код от my.telegram.org",a:"Он приходит сообщением в приложение Telegram (чат «Telegram»), а не по SMS. Проверьте код страны в номере. Подождите минуту и нажмите «Resend»."},
+{q:"my.telegram.org пишет «too many tries»",a:"Telegram на время блокирует новые попытки. Подождите несколько часов (иногда до следующего дня) и попробуйте ещё раз, спокойно и один раз."},
+{q:"«ERROR» при создании приложения",a:"Частая проблема my.telegram.org. Отключите VPN или блокировщик рекламы, попробуйте другой браузер или мобильный интернет вместо Wi-Fi, задайте короткие App title и Short name только латиницей и повторите позже."},
+{q:"TeleNest не принимает API ID или API Hash",a:"Скопируйте их заново кнопками копирования. API ID состоит только из цифр, API Hash — из 32 букв и цифр. Пробелов до и после быть не должно."},
+{q:"Не принимается номер телефона",a:"Выберите страну в списке и введите номер без начальной 8 или 0. Пример для России: +7, затем 9XXXXXXXXX."},
+{q:"Не приходит код входа в TeleNest",a:"Посмотрите в приложении Telegram на другом устройстве, в чате «Telegram». Если вы нигде не вошли в Telegram, код может прийти по SMS. Подождите, прежде чем просить новый код."},
+{q:"«Please wait» или «too many attempts»",a:"Telegram ограничивает число попыток. Подождите указанное время и попробуйте ещё раз. Частые попытки только увеличивают ожидание."},
+{q:"Я забыл пароль Telegram",a:"TeleNest не видит его и не может сбросить. В приложении Telegram откройте Settings › Privacy and Security › Two-Step Verification и нажмите «Forgot password». Telegram пришлёт ссылку на почту для восстановления."}],
+secTitle:"Безопасность подробно",secSub:"Что безопасно, а что нужно держать при себе.",
+sec:[
+{t:"Что такое API ID и Hash",d:"Они сообщают Telegram, какое приложение подключается. Это не ваш пароль, и сами по себе они не открывают аккаунт: для каждого входа нужен ещё код из приложения Telegram."},
+{t:"Держите API Hash в секрете",d:"Не публикуйте его и никому не отправляйте. Копируйте только в TeleNest."},
+{t:"Коды входа только для вас",d:"Ни Telegram, ни TeleNest никогда не попросят у вас код входа. Тот, у кого есть свежий код, может войти под вашим именем."},
+{t:"Пароль остаётся у Telegram",d:"TeleNest отправляет пароль двухэтапной проверки только в Telegram, чтобы завершить вход, и нигде его не сохраняет."},
+{t:"Смотрите и завершайте сеансы",d:"В Telegram раздел Settings › Devices показывает каждый вход, включая TeleNest. Любой сеанс можно завершить в любой момент."},
+{t:"Скачивайте только с официального сайта",d:"Берите TeleNest только на telenest.hasibulla.live. Android отклонит обновление, подписанное не тем ключом, что установленное приложение."}],
+footNote:"TeleNest не создан Telegram. Telegram — товарный знак его владельцев.",top:"Наверх"};
+X.ur={
+start:"مرحلہ 1 سے شروع کریں",openTg:"my.telegram.org کھولیں",download:"TeleNest ڈاؤن لوڈ کریں",
+pills:["تقریباً 2 منٹ","مفت","تصاویر کے ساتھ 10 مراحل"],
+goalTitle:"آپ کو دو کوڈ چاہییں",goalText:"یہ دو چیزیں آپ Telegram کی سرکاری ویب سائٹ سے کاپی کر کے TeleNest میں ڈالیں گے۔ نیچے کے مراحل بالکل دکھاتے ہیں کہ یہ کہاں ملیں گی۔",idHint:"صرف ہندسے",hashHint:"32 حروف اور ہندسے",
+prev:"پیچھے",next:"آگے",progress:"مرحلہ {n} از {total}",zoomHint:"بڑا دیکھنے کے لیے تصویر پر ٹیپ کریں",
+nav:["مراحل","تعارف","مدد","حفاظت","سوالات"],
+themeTitle:"تھیم",themes:["خودکار","لائٹ","ڈارک"],langTitle:"زبان",close:"بند کریں",
+aboutTitle:"TeleNest کیا ہے؟",aboutSub:"TeleNest آپ کے Telegram اکاؤنٹ کو کلاؤڈ ڈرائیو بنا دیتا ہے۔ آپ کی فائلیں سیدھی آپ کے اپنے Telegram اکاؤنٹ میں جاتی ہیں — کسی TeleNest سرور پر نہیں۔",
+features:[
+{t:"فولڈرز والی ڈرائیو",d:"فائلیں اپ لوڈ کریں، فولڈرز میں رکھیں، اسٹار کریں، تلاش اور شیئر کریں — عام کلاؤڈ ڈرائیو کی طرح۔"},
+{t:"گیلری بیک اپ",d:"فون کی تصاویر اور ویڈیوز کا اصل کوالٹی میں بیک اپ لیتا ہے۔ فون سے کبھی کچھ نہیں مٹاتا۔"},
+{t:"والٹ",d:"نجی فائلوں کے لیے پاس ورڈ والی جگہ۔ اپ لوڈ سے پہلے فون پر ہی انکرپٹ ہوتی ہیں، اور ریکوری کوڈ سے دوبارہ اندر آ سکتے ہیں۔"},
+{t:"بڑی فائلیں",d:"2 GB سے بڑی فائلیں خود حصوں میں بٹ جاتی ہیں اور ڈاؤن لوڈ پر پھر جڑ جاتی ہیں۔"},
+{t:"کئی اکاؤنٹس",d:"مزید Telegram اکاؤنٹس جوڑیں اور ایک ٹیپ میں ان کی ڈرائیو بدلیں۔"},
+{t:"ہر فون پر ایک جیسا",d:"ٹریش، اسٹار اور فولڈرز آپ کے اکاؤنٹ کے ساتھ رہتے ہیں۔ مٹائی گئی چیزیں 30 دن ٹریش میں رہتی ہیں۔"}],
+helpTitle:"مسائل اور حل",helpSub:"کچھ کام نہیں کر رہا؟ لاگ اِن کے زیادہ تر مسائل کا آسان حل ہے۔",
+help:[
+{q:"my.telegram.org کا کوڈ نہیں آ رہا",a:"کوڈ SMS سے نہیں، Telegram ایپ میں پیغام کی صورت آتا ہے (“Telegram” چیٹ میں)۔ دیکھیں کہ نمبر میں درست کنٹری کوڈ ہے۔ ایک منٹ رک کر “Resend” دبائیں۔"},
+{q:"my.telegram.org “too many tries” کہہ رہا ہے",a:"Telegram نے کچھ دیر کے لیے نئی کوششیں روک دی ہیں۔ چند گھنٹے (کبھی اگلے دن تک) انتظار کریں، پھر ایک بار احتیاط سے کوشش کریں۔"},
+{q:"ایپ بناتے وقت “ERROR”",a:"یہ my.telegram.org کا عام مسئلہ ہے۔ VPN یا ایڈ بلاکر بند کریں، دوسرا براؤزر یا Wi-Fi کی جگہ موبائل ڈیٹا آزمائیں، App title اور Short name مختصر اور صرف انگریزی حروف میں رکھیں، اور کچھ دیر بعد پھر کوشش کریں۔"},
+{q:"TeleNest API ID یا API Hash قبول نہیں کر رہا",a:"کاپی بٹن سے دوبارہ کاپی کریں۔ API ID میں صرف ہندسے ہوتے ہیں، API Hash میں 32 حروف اور ہندسے۔ آگے یا پیچھے کوئی خالی جگہ نہ ہو۔"},
+{q:"فون نمبر قبول نہیں ہو رہا",a:"فہرست سے اپنا ملک چنیں، پھر نمبر شروع کا 0 ہٹا کر لکھیں۔ پاکستان کی مثال: ‎+92 پھر 3XXXXXXXXX۔"},
+{q:"TeleNest کا لاگ اِن کوڈ نہیں آ رہا",a:"اپنے دوسرے ڈیوائس کی Telegram ایپ میں “Telegram” چیٹ دیکھیں۔ اگر Telegram کہیں لاگ اِن نہیں ہے تو کوڈ SMS سے آ سکتا ہے۔ نیا کوڈ مانگنے سے پہلے تھوڑا انتظار کریں۔"},
+{q:"“Please wait” یا “too many attempts”",a:"Telegram کوششوں کی تعداد محدود رکھتا ہے۔ دکھایا گیا وقت انتظار کریں، پھر ایک بار کوشش کریں۔ بار بار کوشش سے انتظار بڑھتا ہے۔"},
+{q:"میں اپنا Telegram پاس ورڈ بھول گیا",a:"TeleNest اسے نہ دیکھ سکتا ہے نہ ری سیٹ کر سکتا ہے۔ Telegram ایپ میں Settings › Privacy and Security › Two-Step Verification کھول کر “Forgot password” دبائیں۔ Telegram آپ کی ریکوری ای میل پر لنک بھیجے گا۔"}],
+secTitle:"حفاظت تفصیل سے",secSub:"کیا محفوظ ہے، اور کیا صرف اپنے پاس رکھنا ہے۔",
+sec:[
+{t:"API ID اور Hash کیا ہیں",d:"یہ Telegram کو بتاتے ہیں کہ کون سی ایپ جڑ رہی ہے۔ یہ آپ کا پاس ورڈ نہیں، اور اکیلے ان سے اکاؤنٹ نہیں کھلتا: ہر لاگ اِن میں Telegram ایپ کا کوڈ بھی چاہیے۔"},
+{t:"API Hash نجی رکھیں",d:"اسے آن لائن پوسٹ نہ کریں، کسی کو نہ بھیجیں۔ صرف TeleNest میں کاپی کریں۔"},
+{t:"لاگ اِن کوڈ صرف آپ کے لیے",d:"Telegram یا TeleNest کبھی آپ سے لاگ اِن کوڈ نہیں مانگیں گے۔ جس کے پاس تازہ کوڈ ہو وہ آپ کے نام سے لاگ اِن کر سکتا ہے۔"},
+{t:"پاس ورڈ Telegram کے پاس رہتا ہے",d:"TeleNest آپ کا Two-Step Verification پاس ورڈ صرف لاگ اِن مکمل کرنے کے لیے Telegram کو بھیجتا ہے اور کہیں محفوظ نہیں کرتا۔"},
+{t:"سیشن دیکھیں اور بند کریں",d:"Telegram میں Settings › Devices میں ہر لاگ اِن نظر آتا ہے، TeleNest بھی۔ وہاں سے کسی بھی وقت کوئی بھی سیشن بند کر سکتے ہیں۔"},
+{t:"صرف سرکاری سائٹ سے ڈاؤن لوڈ کریں",d:"TeleNest صرف telenest.hasibulla.live سے لیں۔ جو اپ ڈیٹ انسٹال شدہ ایپ والی key سے سائن نہ ہو، Android اسے خود رد کر دیتا ہے۔"}],
+footNote:"TeleNest کو Telegram نے نہیں بنایا۔ Telegram اپنے مالکان کا ٹریڈ مارک ہے۔",top:"اوپر جائیں"};
+
+X.de={
+start:"Mit Schritt 1 beginnen",openTg:"my.telegram.org öffnen",download:"TeleNest herunterladen",
+pills:["Etwa 2 Minuten","Kostenlos","10 Schritte mit Bildern"],
+goalTitle:"Sie brauchen zwei Codes",goalText:"Diese zwei Werte kopieren Sie von der offiziellen Telegram-Website in TeleNest. Die Schritte unten zeigen genau, wo sie stehen.",idHint:"nur Ziffern",hashHint:"32 Buchstaben und Ziffern",
+prev:"Zurück",next:"Weiter",progress:"Schritt {n} von {total}",zoomHint:"Tippen Sie auf ein Bild, um es zu vergrößern",
+nav:["Schritte","Über","Hilfe","Sicherheit","FAQ"],
+themeTitle:"Darstellung",themes:["Auto","Hell","Dunkel"],langTitle:"Sprache",close:"Schließen",
+aboutTitle:"Was ist TeleNest?",aboutSub:"TeleNest macht Ihr Telegram-Konto zu einem Cloud-Speicher. Ihre Dateien gehen direkt in Ihr eigenes Telegram-Konto — nicht auf einen TeleNest-Server.",
+features:[
+{t:"Drive mit Ordnern",d:"Hochladen, in Ordner sortieren, markieren, suchen und teilen — wie bei einem normalen Cloud-Speicher."},
+{t:"Galerie-Backup",d:"Sichert Fotos und Videos vom Handy in Originalqualität. Löscht nie etwas vom Handy."},
+{t:"Tresor",d:"Ein passwortgeschützter Ort für private Dateien. Sie werden vor dem Hochladen auf dem Handy verschlüsselt, ein Wiederherstellungscode bringt Sie wieder hinein."},
+{t:"Große Dateien",d:"Dateien über 2 GB werden automatisch in Teile zerlegt und beim Herunterladen wieder zusammengesetzt."},
+{t:"Mehrere Konten",d:"Fügen Sie weitere Telegram-Konten hinzu und wechseln Sie mit einem Tippen zwischen ihren Drives."},
+{t:"Gleich auf jedem Handy",d:"Papierkorb, Sterne und Ordner gehören zu Ihrem Konto. Gelöschtes bleibt 30 Tage im Papierkorb."}],
+helpTitle:"Probleme und Lösungen",helpSub:"Etwas klappt nicht? Die meisten Anmeldeprobleme lassen sich leicht lösen.",
+help:[
+{q:"Der Code von my.telegram.org kommt nicht an",a:"Er kommt als Nachricht in der Telegram-App (Chat „Telegram“), nicht per SMS. Prüfen Sie die Ländervorwahl der Nummer. Warten Sie eine Minute und tippen Sie auf „Resend“."},
+{q:"my.telegram.org meldet „too many tries“",a:"Telegram sperrt neue Versuche für eine Weile. Warten Sie ein paar Stunden (manchmal bis zum nächsten Tag) und versuchen Sie es dann einmal in Ruhe."},
+{q:"„ERROR“ beim Erstellen der App",a:"Ein bekanntes Problem von my.telegram.org. Schalten Sie VPN oder Werbeblocker aus, versuchen Sie einen anderen Browser oder mobile Daten statt WLAN, nehmen Sie einen kurzen App title und Short name nur mit lateinischen Buchstaben und versuchen Sie es später erneut."},
+{q:"TeleNest nimmt API ID oder API Hash nicht an",a:"Kopieren Sie beides erneut mit den Kopier-Buttons. Die API ID hat nur Ziffern, der API Hash 32 Buchstaben und Ziffern. Davor und danach darf kein Leerzeichen stehen."},
+{q:"Die Telefonnummer wird nicht angenommen",a:"Wählen Sie Ihr Land in der Liste und geben Sie die Nummer ohne die führende 0 ein. Beispiel Deutschland: +49, dann 15XXXXXXXXX."},
+{q:"Der Anmeldecode für TeleNest kommt nicht an",a:"Schauen Sie in der Telegram-App auf Ihrem anderen Gerät im Chat „Telegram“. Sind Sie nirgends bei Telegram angemeldet, kann er per SMS kommen. Warten Sie, bevor Sie einen neuen Code anfordern."},
+{q:"„Please wait“ oder „too many attempts“",a:"Telegram begrenzt die Zahl der Versuche. Warten Sie die angezeigte Zeit und versuchen Sie es dann einmal. Häufiges Wiederholen verlängert die Wartezeit."},
+{q:"Ich habe mein Telegram-Passwort vergessen",a:"TeleNest kann es weder sehen noch zurücksetzen. Öffnen Sie in der Telegram-App Settings › Privacy and Security › Two-Step Verification und tippen Sie auf „Forgot password“. Telegram schickt einen Link an Ihre Wiederherstellungs-E-Mail."}],
+secTitle:"Sicherheit im Detail",secSub:"Was sicher ist und was Sie für sich behalten müssen.",
+sec:[
+{t:"Was API ID und Hash sind",d:"Sie sagen Telegram, welche App sich verbindet. Sie sind nicht Ihr Passwort und öffnen allein nicht Ihr Konto: Jede Anmeldung braucht zusätzlich einen Code aus Ihrer Telegram-App."},
+{t:"API Hash geheim halten",d:"Nicht online posten und niemandem schicken. Nur in TeleNest kopieren."},
+{t:"Anmeldecodes nur für Sie",d:"Weder Telegram noch TeleNest fragen Sie je nach einem Anmeldecode. Wer einen frischen Code hat, kann sich als Sie anmelden."},
+{t:"Ihr Passwort bleibt bei Telegram",d:"TeleNest sendet Ihr Passwort der zweistufigen Bestätigung nur an Telegram, um die Anmeldung abzuschließen, und speichert es nie."},
+{t:"Sitzungen ansehen und beenden",d:"In Telegram zeigt Settings › Devices jede Anmeldung, auch TeleNest. Dort können Sie jede Sitzung jederzeit beenden."},
+{t:"Nur von der offiziellen Seite laden",d:"Laden Sie TeleNest nur von telenest.hasibulla.live. Android lehnt ein Update ab, das nicht mit demselben Schlüssel signiert ist wie die installierte App."}],
+footNote:"TeleNest stammt nicht von Telegram. Telegram ist eine Marke ihrer Inhaber.",top:"Nach oben"};
+
+X.zh={
+start:"从第 1 步开始",openTg:"打开 my.telegram.org",download:"下载 TeleNest",
+pills:["大约 2 分钟","免费","10 步图文教程"],
+goalTitle:"你需要两个代码",goalText:"你要把这两个值从 Telegram 官方网站复制到 TeleNest。下面的步骤会准确告诉你它们在哪里。",idHint:"只有数字",hashHint:"32 位字母和数字",
+prev:"上一步",next:"下一步",progress:"第 {n} 步，共 {total} 步",zoomHint:"点图片可以放大查看",
+nav:["步骤","介绍","帮助","安全","问答"],
+themeTitle:"外观",themes:["自动","浅色","深色"],langTitle:"语言",close:"关闭",
+aboutTitle:"TeleNest 是什么？",aboutSub:"TeleNest 把你的 Telegram 账号变成云盘。你的文件直接存进你自己的 Telegram 账号，而不是 TeleNest 的服务器。",
+features:[
+{t:"带文件夹的网盘",d:"上传、分文件夹、加星标、搜索和分享文件，和普通云盘一样。"},
+{t:"相册备份",d:"以原画质备份手机里的照片和视频，从不删除手机上的任何东西。"},
+{t:"保险箱",d:"用密码保护的私密空间。文件在上传前就在手机上加密，用恢复码可以重新进入。"},
+{t:"大文件",d:"超过 2 GB 的文件会自动分段上传，下载时再自动合并。"},
+{t:"多个账号",d:"添加更多 Telegram 账号，一点就能切换各自的网盘。"},
+{t:"每部手机都一样",d:"回收站、星标和文件夹跟着账号走。删除的内容会在回收站保留 30 天。"}],
+helpTitle:"问题和解决办法",helpSub:"遇到问题了？大多数登录问题都有简单的办法。",
+help:[
+{q:"收不到 my.telegram.org 的验证码",a:"验证码是以消息形式发到 Telegram 应用里（“Telegram” 对话），不是短信。检查号码的国家代码是否正确。等一分钟再点 “Resend”。"},
+{q:"my.telegram.org 提示 “too many tries”",a:"Telegram 暂时禁止了新的尝试。等几个小时（有时要到第二天），然后慢慢再试一次。"},
+{q:"创建应用时出现 “ERROR”",a:"这是 my.telegram.org 的常见问题。关掉 VPN 或广告拦截，换个浏览器或用移动数据代替 Wi-Fi，App title 和 Short name 用简短的纯英文字母，过一会儿再试。"},
+{q:"TeleNest 不接受 API ID 或 API Hash",a:"用复制按钮重新复制一次。API ID 只有数字，API Hash 是 32 位字母和数字。前后都不能有空格。"},
+{q:"手机号码不被接受",a:"在列表里选择你的国家，然后输入号码，不要带开头的 0。中国示例：+86，然后 13XXXXXXXXX。"},
+{q:"收不到 TeleNest 的登录码",a:"在你另一台设备的 Telegram 应用里查看 “Telegram” 对话。如果你哪里都没登录 Telegram，验证码可能会通过短信发来。重新获取之前先等一等。"},
+{q:"提示 “Please wait” 或 “too many attempts”",a:"Telegram 会限制尝试次数。等提示的时间过去，再试一次。反复尝试只会让等待更久。"},
+{q:"我忘了 Telegram 密码",a:"TeleNest 看不到也无法重置它。在 Telegram 应用里打开 Settings › Privacy and Security › Two-Step Verification，点 “Forgot password”。Telegram 会把重置链接发到你的恢复邮箱。"}],
+secTitle:"安全说明",secSub:"哪些是安全的，哪些只能自己保管。",
+sec:[
+{t:"API ID 和 Hash 是什么",d:"它们告诉 Telegram 是哪个应用在连接。它们不是你的密码，单靠它们打不开你的账号：每次登录还需要 Telegram 应用里收到的验证码。"},
+{t:"API Hash 要保密",d:"不要发到网上，也不要发给别人。只复制到 TeleNest 里。"},
+{t:"登录码只给你自己用",d:"Telegram 和 TeleNest 都不会向你索要登录码。谁拿到新的登录码，谁就能登录你的账号。"},
+{t:"密码留在 Telegram",d:"TeleNest 只把你的两步验证密码发给 Telegram 来完成登录，从不保存。"},
+{t:"查看并结束会话",d:"在 Telegram 的 Settings › Devices 里可以看到所有登录，包括 TeleNest，随时都能结束任意会话。"},
+{t:"只从官网下载",d:"只从 telenest.hasibulla.live 获取 TeleNest。如果更新不是用和已安装应用相同的密钥签名，Android 会直接拒绝安装。"}],
+footNote:"TeleNest 不是 Telegram 官方出品。Telegram 是其所有者的商标。",top:"回到顶部"};
+var IMGS=[["step01"],["step02"],["step03"],["step04"],["step05"],["step06"],["step07a","step07b"],["step08"],["step09a","step09b"],["step10"]];
+var LANGS=[
+{code:"en",name:"English",dir:"ltr"},
+{code:"bn",name:"বাংলা",dir:"ltr"},
+{code:"hi",name:"हिन्दी",dir:"ltr"},
+{code:"es",name:"Español",dir:"ltr"},
+{code:"fr",name:"Français",dir:"ltr"},
+{code:"ar",name:"العربية",dir:"rtl"},
+{code:"pt",name:"Português",dir:"ltr"},
+{code:"ru",name:"Русский",dir:"ltr"},
+{code:"ur",name:"اردو",dir:"rtl"},
+{code:"de",name:"Deutsch",dir:"ltr"},
+{code:"zh",name:"中文",dir:"ltr"}
+];
+var P={
+folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+layers:'<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+sync:'<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+hash:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
+sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',
+moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+chev:'<path d="m6 9 6 6 6-6"/>',
+right:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+left:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>',
+alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
+up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+zoom:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+};
+function I(n,cls){return '<svg class="i'+(cls?" "+cls:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+"</svg>"}
+var FEAT_IC=["folder","image","lock","layers","users","sync"];
+var SEC_IC=["key","shield","msg","lock","monitor","download"];
+var SECTIONS=["steps","about","help","security","faq"];
+function $(id){return document.getElementById(id)}
+function x(t,k){var v=t[k];return v!=null?v:X.en[k]}
+
+var cur=-1,total=IMGS.length,lbList=[],lbIdx=0,obs=null,secObs=null,revObs=null,lang="en";
+
 function render(code){
   var meta=LANGS.find(function(l){return l.code===code})||LANGS[0];
-  var t=T[code]||T.en;
-  document.documentElement.lang=code;
-  document.documentElement.dir=meta.dir;
+  lang=meta.code;
+  var t=Object.assign({},X.en,T.en,X[lang]||{},T[lang]||{});
+  var h=document.documentElement;h.lang=lang;h.dir=meta.dir;
   document.title=t.heroTitle+" — TeleNest";
-  document.getElementById("brandTag").textContent=t.tag;
-  document.getElementById("heroTitle").innerHTML=t.heroTitle.replace("TeleNest","<span>TeleNest</span>");
-  document.getElementById("heroSub").textContent=t.heroSub;
-  document.getElementById("needTitle").textContent=t.needTitle;
-  document.getElementById("needChips").innerHTML=t.need.map(function(n){return "<span class=chip><b>✓</b>"+n+"</span>"}).join("");
-  document.getElementById("stepsTitle").textContent=t.stepsTitle;
-  var html="";
+  $("brandTag").textContent=t.tag;
+  $("langCode").textContent=lang.toUpperCase();
+  $("heroTitle").innerHTML=t.heroTitle.replace("TeleNest","<em>TeleNest</em>");
+  $("heroSub").textContent=t.heroSub;
+  $("pills").innerHTML=t.pills.map(function(p,i){return '<span class="pill">'+I(i===0?"clock":"check")+p+"</span>"}).join("");
+  $("ctaStart").innerHTML=t.start+I("right","flip");
+  $("ctaTg").innerHTML=t.openTg+I("ext");
+  $("goalIcon").innerHTML=I("key");
+  $("goalTitle").textContent=t.goalTitle;
+  $("goalText").textContent=t.goalText;
+  $("fIdIcon").innerHTML=I("key");$("fHashIcon").innerHTML=I("hash");
+  $("idHint").textContent=t.idHint;$("hashHint").textContent=t.hashHint;
+  $("needTitle").textContent=t.needTitle;
+  $("needList").innerHTML=t.need.map(function(n){return "<li>"+I("check")+n+"</li>"}).join("");
+  $("topNav").innerHTML=SECTIONS.map(function(s,i){return '<a href="#'+s+'" data-s="'+s+'">'+t.nav[i]+"</a>"}).join("");
+  $("stepsTitle").textContent=t.stepsTitle;
+  $("zoomHint").innerHTML=I("zoom")+t.zoomHint;
+
+  var html="",toc="",chips="";lbList=[];
   t.steps.forEach(function(s,i){
-    var imgs=IMGS[i];
-    var cls="imgs"; // two-image steps stack vertically, full width, like single-image steps
-    var imgHtml=imgs.map(function(src,j){return "<img src=\""+src+"\" alt=\"\" loading=\""+(i===0&&j===0?"eager":"lazy")+"\">"}).join("");
-    html+="<article class=step id=\"step-"+(i+1)+"\"><div><div class=step-num><span class=n>"+t.stepLabel.replace("{n}",i+1)+"</span>"+(s.cond?"<span class=cond>"+t.condBadge+"</span>":"")+"</div><h3>"+s.t+"</h3><p>"+s.d+"</p></div><div class=\""+cls+"\">"+imgHtml+"</div></article>";
+    var n=i+1,lbl=t.stepLabel.replace("{n}",n);
+    var shots=IMGS[i].map(function(name,j){
+      var k=lbList.length;lbList.push("images/"+name+".jpg");
+      return '<button class="shot" data-k="'+k+'" aria-label="'+lbl+'"><img src="images/sm/'+name+'.webp" width="640" height="1458" alt="'+lbl+'" loading="'+(i<1?"eager":"lazy")+'" decoding="async"><span class="zm">'+I("zoom")+"</span></button>";
+    }).join("");
+    html+='<article class="step" id="step-'+n+'" data-i="'+i+'"><div class="txt"><div class="st-top"><span class="num">'+n+'</span><span class="lbl">'+lbl+"</span>"+(s.cond?'<span class="badge">'+t.condBadge+"</span>":"")+"</div><h3>"+s.t+"</h3><p>"+s.d+'</p></div><div class="shots'+(IMGS[i].length===1?" one":"")+'">'+shots+"</div></article>";
+    toc+='<a href="#step-'+n+'" data-i="'+i+'"><span>'+n+"</span>"+s.t+"</a>";
+    chips+='<a href="#step-'+n+'" data-i="'+i+'"'+(s.cond?' class="cond"':"")+' aria-label="'+lbl+'">'+n+"</a>";
   });
-  document.getElementById("steps").innerHTML=html;
-  document.getElementById("doneTitle").textContent=t.doneTitle;
-  document.getElementById("doneText").textContent=t.doneText;
-  document.getElementById("safetyTitle").textContent=t.safetyTitle;
-  document.getElementById("safetyList").innerHTML=t.safety.map(function(s){return "<li>"+s+"</li>"}).join("");
-  document.getElementById("faqTitle").textContent=t.faqTitle;
-  document.getElementById("faq").innerHTML=t.faq.map(function(f){return "<details><summary>"+f.q+"</summary><p>"+f.a+"</p></details>"}).join("");
-  document.getElementById("foot").innerHTML=t.foot.replace(/(my\.telegram\.org|telenest\.hasibulla\.live)/g,function(d){return "<a href=\"https://"+d+"\" target=\"_blank\" rel=\"noopener\">"+d+"</a>"});
-  buildExtras(t);
-  document.querySelectorAll("#langBar button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===code)});
-  try{localStorage.setItem("tn-lang",code)}catch(e){}
-  var u=new URL(location.href);u.searchParams.set("lang",code);history.replaceState(null,"",u);
+  $("stepList").innerHTML=html;$("toc").innerHTML=toc;$("chips").innerHTML=chips;
+  $("doneIcon").innerHTML=I("check");
+  $("doneTitle").textContent=t.doneTitle;$("doneText").textContent=t.doneText;
+
+  $("aboutTitle").textContent=t.aboutTitle;$("aboutSub").textContent=t.aboutSub;
+  $("features").innerHTML=t.features.map(function(f,i){return '<div class="feat"><span class="ic">'+I(FEAT_IC[i])+"</span><div><h3>"+f.t+"</h3><p>"+f.d+"</p></div></div>"}).join("");
+  $("helpTitle").textContent=t.helpTitle;$("helpSub").textContent=t.helpSub;
+  $("helpList").innerHTML=t.help.map(function(f){return '<details class="q warn"><summary><span class="ic">'+I("alert")+"</span><span>"+f.q+"</span>"+I("chev","ch")+'</summary><div class="a">'+f.a+"</div></details>"}).join("");
+  $("secTitle").textContent=t.secTitle;$("secSub").textContent=t.secSub;
+  $("safetyTitle").innerHTML=I("alert")+t.safetyTitle;
+  $("safetyList").innerHTML=t.safety.map(function(s){return "<li>"+I("check")+"<span>"+s+"</span></li>"}).join("");
+  $("secList").innerHTML=t.sec.map(function(f,i){return '<div class="feat"><span class="ic">'+I(SEC_IC[i])+"</span><div><h3>"+f.t+"</h3><p>"+f.d+"</p></div></div>"}).join("");
+  $("faqTitle").textContent=t.faqTitle;
+  $("faqList").innerHTML=t.faq.map(function(f){return '<details class="q"><summary><span class="ic">'+I("help")+"</span><span>"+f.q+"</span>"+I("chev","ch")+'</summary><div class="a">'+f.a+"</div></details>"}).join("");
+
+  $("footLinks").innerHTML='<a href="https://telenest.hasibulla.live" target="_blank" rel="noopener">'+I("download")+t.download+'</a><a href="https://my.telegram.org" target="_blank" rel="noopener">'+I("ext")+"my.telegram.org</a>";
+  $("foot").textContent=t.foot;$("footNote").textContent=t.footNote;
+
+  $("barPrev").innerHTML=I("left","flip");$("barPrev").setAttribute("aria-label",t.prev);
+  $("barNext").innerHTML=I("right","flip");$("barNext").setAttribute("aria-label",t.next);
+  $("toTop").innerHTML=I("up");$("toTop").setAttribute("aria-label",t.top);
+  $("sheetClose").innerHTML=I("x");$("sheetClose").setAttribute("aria-label",t.close);
+  $("lbClose").innerHTML=I("x");$("lbClose").setAttribute("aria-label",t.close);
+  $("lbPrev").innerHTML=I("left","flip");$("lbPrev").setAttribute("aria-label",t.prev);
+  $("lbNext").innerHTML=I("right","flip");$("lbNext").setAttribute("aria-label",t.next);
+  $("sheetTheme").textContent=t.themeTitle;$("sheetLang").textContent=t.langTitle;
+  $("langBtn").setAttribute("aria-label",t.langTitle);$("themeBtn").setAttribute("aria-label",t.themeTitle);
+  window._t=t;
+  buildSheet();wire();setCur(Math.max(cur,0),true);
+  try{localStorage.setItem("tn-lang",lang)}catch(e){}
+  try{var u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u)}catch(e){}
 }
 
-var obs=null;
-function buildExtras(t){
-  var steps=document.querySelectorAll(".step");
-  var jump=document.getElementById("jump");
-  jump.innerHTML=t.steps.map(function(s,i){return "<a href=\"#step-"+(i+1)+"\""+(s.cond?" class=\"cond\"":"")+" data-i=\""+(i+1)+"\" aria-label=\""+t.stepLabel.replace("{n}",i+1)+"\">"+(i+1)+"</a>"}).join("");
-  if(obs)obs.disconnect();
+function setCur(i,force){
+  if(i===cur&&!force)return;cur=i;var t=window._t;
+  document.querySelectorAll("#toc a,#chips a").forEach(function(a){a.classList.toggle("on",+a.dataset.i===i)});
+  document.querySelectorAll(".step").forEach(function(s){s.classList.toggle("on",+s.dataset.i===i)});
+  $("barTitle").textContent=t.steps[i].t;
+  $("barCount").textContent=t.progress.replace("{n}",i+1).replace("{total}",total);
+  $("barFill").style.width=((i+1)/total*100)+"%";
+  $("barPrev").disabled=i===0;
+  var c=document.querySelector('#chips a[data-i="'+i+'"]');
+  if(c&&!force){var box=$("chips");var l=c.offsetLeft-box.clientWidth/2+c.clientWidth/2;box.scrollTo({left:l,behavior:"smooth"})}
+}
+
+function wire(){
+  if(obs)obs.disconnect();if(revObs)revObs.disconnect();
   if("IntersectionObserver" in window){
-    obs=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){
-          e.target.classList.add("in");
-          var n=e.target.id.replace("step-","");
-          document.querySelectorAll("#jump a").forEach(function(a){a.classList.toggle("on",a.dataset.i===n)});
-        }
-      });
-    },{rootMargin:"-30% 0px -50% 0px",threshold:0});
-    steps.forEach(function(el){el.classList.add("rv");obs.observe(el)});
+    obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setCur(+e.target.dataset.i)})},{rootMargin:"-45% 0px -50% 0px"});
+    document.querySelectorAll(".step").forEach(function(s){obs.observe(s)});
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!reduce){
+      revObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");revObs.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+      document.querySelectorAll(".step,.feat,details.q,.done,.secret").forEach(function(el){el.classList.add("rv");revObs.observe(el)});
+    }
   }
-  document.querySelectorAll(".imgs img").forEach(function(img){
-    img.onclick=function(){var lb=document.getElementById("lb");lb.querySelector("img").src=img.src;lb.classList.add("on")};
-  });
+  document.querySelectorAll(".shot").forEach(function(b){b.onclick=function(){openLb(+b.dataset.k)}});
 }
-(function(){
-  var lb=document.getElementById("lb");
-  lb.onclick=function(){lb.classList.remove("on")};
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
-  var prog=document.getElementById("prog"),top=document.getElementById("toTop");
+
+/* lightbox */
+function openLb(k){lbIdx=k;showLb();$("lb").classList.add("on");document.body.style.overflow="hidden"}
+function showLb(){var lb=$("lb");lb.querySelector("img").src=lbList[lbIdx];$("lbCount").textContent=(lbIdx+1)+" / "+lbList.length;$("lbPrev").disabled=lbIdx===0;$("lbNext").disabled=lbIdx===lbList.length-1}
+function closeLb(){$("lb").classList.remove("on");document.body.style.overflow=""}
+function stepLb(d){var n=lbIdx+d;if(n>=0&&n<lbList.length){lbIdx=n;showLb()}}
+
+/* theme */
+var THEMES=["auto","light","dark"];
+function pref(){try{return localStorage.getItem("tn-theme")||"auto"}catch(e){return "auto"}}
+function applyTheme(){
+  var p=pref(),dark=p==="dark"||(p!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  $("themeBtn").innerHTML=I(p==="auto"?"auto":(p==="dark"?"moon":"sun"));
+  document.querySelectorAll("#seg button").forEach(function(b){b.classList.toggle("on",b.dataset.v===p)});
+}
+function buildSheet(){
+  var t=window._t,ic={auto:"auto",light:"sun",dark:"moon"};
+  $("seg").innerHTML=THEMES.map(function(v,i){return '<button data-v="'+v+'">'+I(ic[v])+t.themes[i]+"</button>"}).join("");
+  document.querySelectorAll("#seg button").forEach(function(b){b.onclick=function(){try{localStorage.setItem("tn-theme",b.dataset.v)}catch(e){}applyTheme()}});
+  $("langList").innerHTML=LANGS.map(function(l){return '<button data-l="'+l.code+'" lang="'+l.code+'" dir="'+l.dir+'" class="'+(l.code===lang?"on":"")+'"><span>'+l.name+"</span>"+I("check")+"</button>"}).join("");
+  document.querySelectorAll("#langList button").forEach(function(b){b.onclick=function(){closeSheet();if(b.dataset.l!==lang)render(b.dataset.l)}});
+  applyTheme();
+}
+var lastFocus=null;
+function openSheet(){lastFocus=document.activeElement;$("sheet").classList.add("on");document.body.style.overflow="hidden";setTimeout(function(){var b=document.querySelector("#seg button.on")||$("sheetClose");b.focus()},50)}
+function closeSheet(){$("sheet").classList.remove("on");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+
+(function init(){
+  $("langBtn").onclick=openSheet;$("themeBtn").onclick=openSheet;
+  $("sheetClose").onclick=closeSheet;document.querySelector("#sheet .bd").onclick=closeSheet;
+  $("lbClose").onclick=closeLb;$("lbPrev").onclick=function(e){e.stopPropagation();stepLb(-1)};$("lbNext").onclick=function(e){e.stopPropagation();stepLb(1)};
+  $("lb").onclick=function(e){if(e.target===this)closeLb()};
+  var sx=null;$("lb").addEventListener("touchstart",function(e){if(e.touches.length===1)sx=e.touches[0].clientX},{passive:true});
+  $("lb").addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60){var rtl=document.documentElement.dir==="rtl";stepLb((dx<0)!==rtl?1:-1)}},{passive:true});
+  document.addEventListener("keydown",function(e){
+    if($("lb").classList.contains("on")){var rtl=document.documentElement.dir==="rtl";if(e.key==="Escape")closeLb();else if(e.key==="ArrowRight")stepLb(rtl?-1:1);else if(e.key==="ArrowLeft")stepLb(rtl?1:-1)}
+    else if($("sheet").classList.contains("on")&&e.key==="Escape")closeSheet();
+  });
+  function go(i){var el=i>=total?$("done"):$("step-"+(i+1));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+  $("barPrev").onclick=function(){go(Math.max(0,cur-1))};$("barNext").onclick=function(){go(cur+1)};
+  $("toTop").onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
+  var ticking=false;
   function onScroll(){
-    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-    prog.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+"%";
-    top.classList.toggle("on",h.scrollTop>700);
+    ticking=false;var de=document.documentElement,y=de.scrollTop||document.body.scrollTop,max=de.scrollHeight-de.clientHeight;
+    $("prog").style.width=(max>0?Math.min(100,y/max*100):0)+"%";
+    var s=$("steps").getBoundingClientRect(),d=$("done").getBoundingClientRect(),vh=window.innerHeight;
+    var inSteps=s.top<vh*0.55&&d.top>vh*0.6;
+    $("bar").classList.toggle("on",inSteps);$("bar").setAttribute("aria-hidden",inSteps?"false":"true");
+    $("toTop").classList.toggle("on",y>900&&!(inSteps&&window.innerWidth<1024));
+    var active=null;SECTIONS.forEach(function(id){var r=$(id).getBoundingClientRect();if(r.top<vh*0.4)active=id});
+    document.querySelectorAll("#topNav a").forEach(function(a){a.classList.toggle("on",a.dataset.s===active)});
   }
-  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
-  top.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
-})();
-function applyTheme(th){
-  document.documentElement.dataset.theme=th;
-  var btn=document.getElementById("themeBtn");
-  if(btn)btn.textContent=(th==="dark")?"☀️":"🌙";
-}
-function systemTheme(){
-  try{
-    if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)return "light";
-  }catch(e){}
-  return "dark";
-}
-function setTheme(th){
-  applyTheme(th);
-  try{localStorage.setItem("tn-theme",th)}catch(e){}
-}
-(function(){
-  var saved=null;try{saved=localStorage.getItem("tn-theme")}catch(e){}
-  if(saved==="light"||saved==="dark"){
-    applyTheme(saved);
-  }else{
-    applyTheme(systemTheme());
-    try{
-      var mq=window.matchMedia("(prefers-color-scheme: dark)");
-      if(mq&&mq.addEventListener){
-        mq.addEventListener("change",function(){
-          var s2=null;try{s2=localStorage.getItem("tn-theme")}catch(e){}
-          if(s2!=="light"&&s2!=="dark")applyTheme(systemTheme());
-        });
-      }
-    }catch(e){}
-  }
-  document.getElementById("themeBtn").onclick=function(){
-    setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-  };
-})();
-(function(){
-  var bar=document.getElementById("langBar");
-  LANGS.forEach(function(l){
-    var b=document.createElement("button");
-    b.textContent=l.name;b.dataset.lang=l.code;
-    b.onclick=function(){render(l.code)};
-    bar.appendChild(b);
-  });
+  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  window.addEventListener("resize",onScroll);
+  try{var mq=matchMedia("(prefers-color-scheme: dark)");(mq.addEventListener?mq.addEventListener("change",applyTheme):mq.addListener(applyTheme))}catch(e){}
   var start="en";
   try{
-    var q=new URLSearchParams(location.search).get("lang");
-    var saved=null;try{saved=localStorage.getItem("tn-lang")}catch(e){}
+    var q=new URLSearchParams(location.search).get("lang"),saved=null;
+    try{saved=localStorage.getItem("tn-lang")}catch(e){}
     var nav=((navigator.language||"en").split("-")[0]||"en").toLowerCase();
     if(q&&T[q])start=q;else if(saved&&T[saved])start=saved;else if(T[nav])start=nav;
   }catch(e){}
-  render(start);
+  render(start);onScroll();
 })();
 </script>
 </body>
