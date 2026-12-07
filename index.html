@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TeleNest Login Tutorial — get your API ID and API Hash</title>
-<meta name="description" content="Step-by-step TeleNest login tutorial with pictures: get your Telegram API ID and API Hash from my.telegram.org and log in to TeleNest. In 11 languages.">
+<title>TeleEndless Login Tutorial — get your API ID and API Hash</title>
+<meta name="description" content="Step-by-step TeleEndless login tutorial with pictures: get your Telegram API ID and API Hash from my.telegram.org and log in to TeleEndless. In 11 languages.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f9ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f16" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://tutorial.telenest.cloud/">
+<link rel="canonical" href="https://tutorial.teleendless.com/">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="TeleNest">
-<meta property="og:title" content="TeleNest Login Tutorial">
-<meta property="og:description" content="Get your Telegram API ID and API Hash and log in to TeleNest — 10 steps with pictures, in 11 languages.">
-<meta property="og:url" content="https://tutorial.telenest.cloud/">
-<meta property="og:image" content="https://tutorial.telenest.cloud/images/og.png">
+<meta property="og:site_name" content="TeleEndless">
+<meta property="og:title" content="TeleEndless Login Tutorial">
+<meta property="og:description" content="Get your Telegram API ID and API Hash and log in to TeleEndless — 10 steps with pictures, in 11 languages.">
+<meta property="og:url" content="https://tutorial.teleendless.com/">
+<meta property="og:image" content="https://tutorial.teleendless.com/images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,6 +74,9 @@ header{position:sticky;top:0;z-index:50;background:var(--glass);-webkit-backdrop
 .brand img{width:34px;height:34px}
 .brand b{font-family:var(--head);font-size:19px;font-weight:800;letter-spacing:-.02em}
 .brand span{font-size:11.5px;font-weight:700;color:var(--pri-text);background:var(--pri-soft);padding:3px 9px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{white-space:nowrap}
+@media(max-width:429px){.brand b{font-size:17.5px}.brand span{font-size:11px;padding:3px 8px}}
+@media(max-width:413px){.brand span{display:none}}
 nav.top{display:none;gap:4px}
 nav.top a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px;transition:color .15s,background .15s}
 nav.top a:hover,nav.top a.on{color:var(--text);background:var(--surface2)}
@@ -282,7 +285,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
 <body>
 <header>
   <div class="wrap hd">
-    <a class="brand" href="#top" aria-label="TeleNest"><img src="images/logo.png" alt="" width="34" height="34"><b>TeleNest</b><span id="brandTag">Login Tutorial</span></a>
+    <a class="brand" href="#top" aria-label="TeleEndless"><img src="images/logo.png" alt="" width="34" height="34"><b>TeleEndless</b><span id="brandTag">Login Tutorial</span></a>
     <nav class="top" id="topNav" aria-label="Sections"></nav>
     <button class="ib" id="langBtn" aria-label="Language"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langCode">EN</span></button>
     <button class="ib" id="themeBtn" aria-label="Theme"></button>
@@ -292,7 +295,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="hlogo"><img src="images/logo.png" alt="TeleNest logo" width="70" height="70"></div>
+      <div class="hlogo"><img src="images/logo.png" alt="TeleEndless logo" width="70" height="70"></div>
       <h1 id="heroTitle"></h1>
       <p class="sub" id="heroSub"></p>
       <div class="pills" id="pills"></div>
@@ -331,7 +334,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
 </main>
 <footer>
   <div class="wrap ft">
-    <a class="brand" href="#top"><img src="images/logo.png" alt="" width="34" height="34"><b>TeleNest</b></a>
+    <a class="brand" href="#top"><img src="images/logo.png" alt="" width="34" height="34"><b>TeleEndless</b></a>
     <div class="links" id="footLinks"></div>
     <p id="foot"></p>
     <p id="footNote"></p>
@@ -364,233 +367,233 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
 </div>
 <script>
 var T={};
-T.en={tag:"Login Tutorial",heroTitle:"Log in to TeleNest in a few minutes",heroSub:"TeleNest needs your own Telegram API credentials. It sounds technical, but it only takes about two minutes — follow the steps below.",needTitle:"What you need",need:["A Telegram account","Your phone, with Telegram installed","About 2 minutes"],stepsTitle:"Follow the steps",stepLabel:"Step {n}",condBadge:"Only if asked",steps:[{t:"Start in TeleNest — tap the button at the bottom",d:"Open TeleNest on the login page. Do not fill anything yet — scroll to the very bottom and tap “Open my.telegram.org” (red circle). That button takes you directly to Telegram’s official site, where the next steps happen."},
+T.en={tag:"Login Tutorial",heroTitle:"Log in to TeleEndless in a few minutes",heroSub:"TeleEndless needs your own Telegram API credentials. It sounds technical, but it only takes about two minutes — follow the steps below.",needTitle:"What you need",need:["A Telegram account","Your phone, with Telegram installed","About 2 minutes"],stepsTitle:"Follow the steps",stepLabel:"Step {n}",condBadge:"Only if asked",steps:[{t:"Start in TeleEndless — tap the button at the bottom",d:"Open TeleEndless on the login page. Do not fill anything yet — scroll to the very bottom and tap “Open my.telegram.org” (red circle). That button takes you directly to Telegram’s official site, where the next steps happen."},
 {t:"Open my.telegram.org",d:"Open my.telegram.org in your browser and enter the phone number of your Telegram account, with the country code."},
 {t:"Get the code from Telegram",d:"Telegram sends the confirmation code to your Telegram app — not by SMS. Open Telegram and look for the Service notification."},
 {t:"Find the web login code",d:"The message is called “Web login code”. The red circle shows exactly where the code is. Never share this code with anyone."},
 {t:"Enter the code and sign in",d:"Type the code into the website and tap “Sign in”. If the code expired, tap “Resend” and use the new one."},
 {t:"Open API development tools",d:"After signing in you see the page “Your Telegram Core”. Next to “API development tools”, tap “Open” (red circle)."},
 {t:"Copy your api_id and api_hash",d:"Copy your App api_id and App api_hash from your app page. No app yet? Create one first — any App title and Short name will do, the rest is optional."},
-{t:"Paste them into TeleNest",d:"On the TeleNest login page, paste your API ID, API Hash and the same phone number, then tap “Next”."},
-{t:"Enter the app login code",d:"Telegram now sends a numeric code to your app. Enter it in TeleNest and confirm. The red circle shows where the code arrives."},
-{t:"Only if asked: your Telegram password",d:"If your Telegram account has a password, this screen appears. Enter your own Telegram password — not a new one, and TeleNest has no password of its own. If you never set one, you skip this step.",cond:true}],
-doneTitle:"Done — your drive is ready",doneText:"TeleNest is now connected to your Telegram account. Your files, photos and videos will live in your own Telegram storage.",safetyTitle:"Keep these secret",safety:["Your api_hash is a secret key. Never send it to anyone, and never post it publicly.","Login codes expire in a few minutes and work only once. Nobody from Telegram will ever ask you for one.","The codes and values in these screenshots are edited examples, not real credentials."],faqTitle:"Common questions",faq:[
+{t:"Paste them into TeleEndless",d:"On the TeleEndless login page, paste your API ID, API Hash and the same phone number, then tap “Next”."},
+{t:"Enter the app login code",d:"Telegram now sends a numeric code to your app. Enter it in TeleEndless and confirm. The red circle shows where the code arrives."},
+{t:"Only if asked: your Telegram password",d:"If your Telegram account has a password, this screen appears. Enter your own Telegram password — not a new one, and TeleEndless has no password of its own. If you never set one, you skip this step.",cond:true}],
+doneTitle:"Done — your drive is ready",doneText:"TeleEndless is now connected to your Telegram account. Your files, photos and videos will live in your own Telegram storage.",safetyTitle:"Keep these secret",safety:["Your api_hash is a secret key. Never send it to anyone, and never post it publicly.","Login codes expire in a few minutes and work only once. Nobody from Telegram will ever ask you for one.","The codes and values in these screenshots are edited examples, not real credentials."],faqTitle:"Common questions",faq:[
 {q:"Why does the code come to Telegram, not SMS?",a:"Because you are signing in to Telegram’s own developer site, it sends the code as a Telegram message. Open the Telegram app and check Service notifications."},
 {q:"I have no app on my.telegram.org. What do I do?",a:"Create a new application. Any App title and Short name will do — for example “My Drive” and “mydrive”. The other fields are optional."},
 {q:"A password screen appeared. Did I do something wrong?",a:"No. That is Telegram’s Two-Step Verification. It only appears if you set a password on your Telegram account before. Enter that same password."},
 {q:"I see a login I did not make. What now?",a:"Open Telegram, go to Settings → Devices, and terminate the session you do not recognise. Then change your password."},
-{q:"Does TeleNest see or save my Telegram password?",a:"No. It sends the password only to Telegram to finish the login and never saves it."},
-{q:"Where are my files stored?",a:"In your own Telegram cloud storage. TeleNest is only the app that organises them like a drive."},
+{q:"Does TeleEndless see or save my Telegram password?",a:"No. It sends the password only to Telegram to finish the login and never saves it."},
+{q:"Where are my files stored?",a:"In your own Telegram cloud storage. TeleEndless is only the app that organises them like a drive."},
 {q:"Do I have to do this again on a new phone?",a:"You sign in again on the new phone. You can use the same API ID and API Hash, so there is no need to create a new app."}],
-foot:"Made for TeleNest users · Official Telegram site: my.telegram.org · TeleNest download: telenest.cloud"};
+foot:"Made for TeleEndless users · Official Telegram site: my.telegram.org · TeleEndless download: teleendless.com"};
 
-T.bn={tag:"লগইন টিউটোরিয়াল",heroTitle:"কয়েক মিনিটেই TeleNest-এ লগইন করুন",heroSub:"TeleNest-এর জন্য আপনার নিজের Telegram API তথ্য লাগে। শুনতে কঠিন লাগলেও মাত্র দুই মিনিটের কাজ — নিচের ধাপগুলো অনুসরণ করুন।",needTitle:"যা যা লাগবে",need:["একটি Telegram অ্যাকাউন্ট","আপনার ফোন, যেখানে Telegram ইনস্টল করা আছে","মাত্র ২ মিনিট সময়"],stepsTitle:"ধাপগুলো অনুসরণ করুন",stepLabel:"ধাপ {n}",condBadge:"শুধু চাওয়া হলে",steps:[{t:"TeleNest থেকে শুরু করুন — নিচের বাটনে চাপ দিন",d:"TeleNest খুলে লগইন পেজে যান। এখনো কিছু লিখবেন না — একদম নিচে গিয়ে “my.telegram.org খুলুন” বাটনে (লাল গোল চিহ্ন) চাপ দিন। এই বাটন আপনাকে সরাসরি Telegram-এর অফিসিয়াল সাইটে নিয়ে যাবে, পরের ধাপগুলো সেখানেই হবে।"},
+T.bn={tag:"লগইন টিউটোরিয়াল",heroTitle:"কয়েক মিনিটেই TeleEndless-এ লগইন করুন",heroSub:"TeleEndless-এর জন্য আপনার নিজের Telegram API তথ্য লাগে। শুনতে কঠিন লাগলেও মাত্র দুই মিনিটের কাজ — নিচের ধাপগুলো অনুসরণ করুন।",needTitle:"যা যা লাগবে",need:["একটি Telegram অ্যাকাউন্ট","আপনার ফোন, যেখানে Telegram ইনস্টল করা আছে","মাত্র ২ মিনিট সময়"],stepsTitle:"ধাপগুলো অনুসরণ করুন",stepLabel:"ধাপ {n}",condBadge:"শুধু চাওয়া হলে",steps:[{t:"TeleEndless থেকে শুরু করুন — নিচের বাটনে চাপ দিন",d:"TeleEndless খুলে লগইন পেজে যান। এখনো কিছু লিখবেন না — একদম নিচে গিয়ে “my.telegram.org খুলুন” বাটনে (লাল গোল চিহ্ন) চাপ দিন। এই বাটন আপনাকে সরাসরি Telegram-এর অফিসিয়াল সাইটে নিয়ে যাবে, পরের ধাপগুলো সেখানেই হবে।"},
 {t:"my.telegram.org খুলুন",d:"ব্রাউজারে my.telegram.org খুলে আপনার Telegram অ্যাকাউন্টের ফোন নাম্বারটি দিন, কান্ট্রি কোডসহ।"},
 {t:"Telegram থেকে কোড নিন",d:"কোডটি SMS-এ আসবে না, আপনার Telegram অ্যাপেই আসবে। Telegram খুলে Service notification দেখুন।"},
 {t:"ওয়েব লগইন কোডটি খুঁজুন",d:"মেসেজটির নাম “Web login code”। লাল গোল চিহ্ন দিয়ে দেখানো হয়েছে কোডটি ঠিক কোথায় আছে। এই কোড কাউকে দেবেন না।"},
 {t:"কোড দিয়ে সাইন ইন করুন",d:"ওয়েবসাইটে কোডটি লিখে “Sign in”-এ চাপ দিন। কোডের মেয়াদ শেষ হয়ে গেলে “Resend”-এ চাপ দিয়ে নতুন কোড ব্যবহার করুন।"},
 {t:"API development tools খুলুন",d:"সাইন ইন করার পর “Your Telegram Core” পেজটি আসবে। “API development tools”-এর পাশে “Open”-এ (লাল গোল চিহ্ন) চাপ দিন।"},
 {t:"api_id আর api_hash কপি করুন",d:"অ্যাপের পেজ থেকে আপনার App api_id আর App api_hash কপি করুন। অ্যাপ না থাকলে আগে একটা বানান — যেকোনো App title আর Short name দিলেই হবে, বাকিগুলো ঐচ্ছিক।"},
-{t:"TeleNest-এ বসান",d:"TeleNest-এর লগইন পেজে API ID, API Hash আর একই ফোন নাম্বারটি বসিয়ে “Next”-এ চাপ দিন।"},
-{t:"অ্যাপের লগইন কোড দিন",d:"এবার Telegram আপনার অ্যাপে একটি সংখ্যার কোড পাঠাবে। TeleNest-এ সেটি লিখে কনফার্ম করুন। লাল গোল চিহ্নে দেখুন কোডটি কোথায় আসে।"},
-{t:"শুধু চাওয়া হলে: আপনার Telegram পাসওয়ার্ড",d:"আপনার Telegram অ্যাকাউন্টে পাসওয়ার্ড সেট করা থাকলে এই স্ক্রিন আসবে। এখানে আপনার নিজের Telegram পাসওয়ার্ডটিই দিতে হবে — এটা নতুন কোনো পাসওয়ার্ড নয়, আর TeleNest-এর আলাদা কোনো পাসওয়ার্ড নেই। পাসওয়ার্ড সেট না থাকলে এই ধাপ আসবেই না।",cond:true}],
-doneTitle:"হয়ে গেছে — আপনার ড্রাইভ তৈরি",doneText:"TeleNest এখন আপনার Telegram অ্যাকাউন্টের সাথে যুক্ত। আপনার ফাইল, ছবি আর ভিডিও থাকবে আপনার নিজের Telegram স্টোরেজে।",safetyTitle:"এগুলো গোপন রাখুন",safety:["আপনার api_hash একটি গোপন চাবি। এটা কাউকে পাঠাবেন না, কোথাও পাবলিকলি পোস্ট করবেন না।","লগইন কোড কয়েক মিনিট পর নষ্ট হয়ে যায় আর একবারই ব্যবহার করা যায়। Telegram-এর কেউ কখনো আপনার কাছে কোড চাইবে না।","স্ক্রিনশটের কোড আর ভ্যালুগুলো এডিট করা উদাহরণ, আসল তথ্য নয়।"],faqTitle:"সাধারণ প্রশ্ন",faq:[
+{t:"TeleEndless-এ বসান",d:"TeleEndless-এর লগইন পেজে API ID, API Hash আর একই ফোন নাম্বারটি বসিয়ে “Next”-এ চাপ দিন।"},
+{t:"অ্যাপের লগইন কোড দিন",d:"এবার Telegram আপনার অ্যাপে একটি সংখ্যার কোড পাঠাবে। TeleEndless-এ সেটি লিখে কনফার্ম করুন। লাল গোল চিহ্নে দেখুন কোডটি কোথায় আসে।"},
+{t:"শুধু চাওয়া হলে: আপনার Telegram পাসওয়ার্ড",d:"আপনার Telegram অ্যাকাউন্টে পাসওয়ার্ড সেট করা থাকলে এই স্ক্রিন আসবে। এখানে আপনার নিজের Telegram পাসওয়ার্ডটিই দিতে হবে — এটা নতুন কোনো পাসওয়ার্ড নয়, আর TeleEndless-এর আলাদা কোনো পাসওয়ার্ড নেই। পাসওয়ার্ড সেট না থাকলে এই ধাপ আসবেই না।",cond:true}],
+doneTitle:"হয়ে গেছে — আপনার ড্রাইভ তৈরি",doneText:"TeleEndless এখন আপনার Telegram অ্যাকাউন্টের সাথে যুক্ত। আপনার ফাইল, ছবি আর ভিডিও থাকবে আপনার নিজের Telegram স্টোরেজে।",safetyTitle:"এগুলো গোপন রাখুন",safety:["আপনার api_hash একটি গোপন চাবি। এটা কাউকে পাঠাবেন না, কোথাও পাবলিকলি পোস্ট করবেন না।","লগইন কোড কয়েক মিনিট পর নষ্ট হয়ে যায় আর একবারই ব্যবহার করা যায়। Telegram-এর কেউ কখনো আপনার কাছে কোড চাইবে না।","স্ক্রিনশটের কোড আর ভ্যালুগুলো এডিট করা উদাহরণ, আসল তথ্য নয়।"],faqTitle:"সাধারণ প্রশ্ন",faq:[
 {q:"কোড SMS-এ না এসে Telegram-এ কেন আসে?",a:"কারণ আপনি Telegram-এর নিজের ডেভেলপার সাইটে সাইন ইন করছেন, তাই কোডটি Telegram মেসেজ হিসেবে আসে। Telegram অ্যাপ খুলে Service notification দেখুন।"},
 {q:"my.telegram.org-এ আমার কোনো অ্যাপ নেই, কী করবো?",a:"নতুন একটা অ্যাপ্লিকেশন বানান। যেকোনো App title আর Short name দিলেই হবে — যেমন “My Drive” আর “mydrive”। বাকি ঘরগুলো ঐচ্ছিক।"},
 {q:"পাসওয়ার্ডের স্ক্রিন আসছে, আমি কি ভুল করেছি?",a:"না। এটা Telegram-এর Two-Step Verification। আগে থেকে আপনার Telegram অ্যাকাউন্টে পাসওয়ার্ড সেট করা থাকলেই শুধু এটা আসে। সেই একই পাসওয়ার্ড দিন।"},
 {q:"আমার অজান্তে একটা লগইন দেখতে পাচ্ছি, এখন কী করবো?",a:"Telegram খুলে Settings → Devices-এ যান, অচেনা সেশনটি বন্ধ করুন। তারপর পাসওয়ার্ড বদলে ফেলুন।"},
-{q:"TeleNest কি আমার Telegram পাসওয়ার্ড দেখে বা সেভ করে?",a:"না। পাসওয়ার্ড শুধু লগইন শেষ করার জন্য Telegram-এর কাছে পাঠানো হয়, কোথাও সেভ করা হয় না।"},
-{q:"আমার ফাইল কোথায় থাকে?",a:"আপনার নিজের Telegram ক্লাউড স্টোরেজে। TeleNest শুধু সেগুলোকে ড্রাইভের মতো সাজিয়ে দেখায়।"},
+{q:"TeleEndless কি আমার Telegram পাসওয়ার্ড দেখে বা সেভ করে?",a:"না। পাসওয়ার্ড শুধু লগইন শেষ করার জন্য Telegram-এর কাছে পাঠানো হয়, কোথাও সেভ করা হয় না।"},
+{q:"আমার ফাইল কোথায় থাকে?",a:"আপনার নিজের Telegram ক্লাউড স্টোরেজে। TeleEndless শুধু সেগুলোকে ড্রাইভের মতো সাজিয়ে দেখায়।"},
 {q:"নতুন ফোনে কি আবার এসব করতে হবে?",a:"নতুন ফোনে আবার লগইন করতে হবে। একই API ID আর API Hash ব্যবহার করা যাবে, নতুন অ্যাপ বানাতে হবে না।"}],
-foot:"TeleNest ব্যবহারকারীদের জন্য তৈরি · Telegram-এর অফিসিয়াল সাইট: my.telegram.org · TeleNest ডাউনলোড: telenest.cloud"};
+foot:"TeleEndless ব্যবহারকারীদের জন্য তৈরি · Telegram-এর অফিসিয়াল সাইট: my.telegram.org · TeleEndless ডাউনলোড: teleendless.com"};
 
-T.hi={tag:"लॉगिन ट्यूटोरियल",heroTitle:"कुछ ही मिनटों में TeleNest में लॉग इन करें",heroSub:"TeleNest के लिए आपके अपने Telegram API क्रेडेंशियल चाहिए। सुनने में मुश्किल लगता है, लेकिन यह सिर्फ दो मिनट का काम है — नीचे दिए स्टेप्स को फॉलो करें।",needTitle:"आपको क्या चाहिए",need:["एक Telegram अकाउंट","आपका फ़ोन, जिसमें Telegram इंस्टॉल हो","लगभग 2 मिनट"],stepsTitle:"स्टेप्स फॉलो करें",stepLabel:"स्टेप {n}",condBadge:"सिर्फ पूछे जाने पर",steps:[{t:"TeleNest से शुरू करें — नीचे दिए बटन पर टैप करें",d:"TeleNest खोलकर लॉगिन पेज पर जाएँ। अभी कुछ न भरें — सबसे नीचे जाकर “my.telegram.org खोलें” बटन (लाल घेरा) पर टैप करें। यह बटन आपको सीधे Telegram की आधिकारिक साइट पर ले जाएगा, अगले स्टेप वहीं होंगे।"},
+T.hi={tag:"लॉगिन ट्यूटोरियल",heroTitle:"कुछ ही मिनटों में TeleEndless में लॉग इन करें",heroSub:"TeleEndless के लिए आपके अपने Telegram API क्रेडेंशियल चाहिए। सुनने में मुश्किल लगता है, लेकिन यह सिर्फ दो मिनट का काम है — नीचे दिए स्टेप्स को फॉलो करें।",needTitle:"आपको क्या चाहिए",need:["एक Telegram अकाउंट","आपका फ़ोन, जिसमें Telegram इंस्टॉल हो","लगभग 2 मिनट"],stepsTitle:"स्टेप्स फॉलो करें",stepLabel:"स्टेप {n}",condBadge:"सिर्फ पूछे जाने पर",steps:[{t:"TeleEndless से शुरू करें — नीचे दिए बटन पर टैप करें",d:"TeleEndless खोलकर लॉगिन पेज पर जाएँ। अभी कुछ न भरें — सबसे नीचे जाकर “my.telegram.org खोलें” बटन (लाल घेरा) पर टैप करें। यह बटन आपको सीधे Telegram की आधिकारिक साइट पर ले जाएगा, अगले स्टेप वहीं होंगे।"},
 {t:"my.telegram.org खोलें",d:"ब्राउज़र में my.telegram.org खोलें और अपने Telegram अकाउंट का फ़ोन नंबर कंट्री कोड के साथ डालें।"},
 {t:"Telegram से कोड लें",d:"कन्फर्मेशन कोड SMS से नहीं, बल्कि आपके Telegram ऐप में आएगा। Telegram खोलें और Service notification देखें।"},
 {t:"वेब लॉगिन कोड ढूंढें",d:"मैसेज का नाम “Web login code” है। लाल गोले में दिखाया गया है कि कोड ठीक कहाँ है। यह कोड किसी के साथ शेयर न करें।"},
 {t:"कोड डालकर साइन इन करें",d:"वेबसाइट में कोड डालें और “Sign in” पर टैप करें। कोड एक्सपायर हो जाए तो “Resend” से नया कोड मँगवाएँ।"},
 {t:"API development tools खोलें",d:"साइन इन के बाद “Your Telegram Core” पेज खुलेगा। “API development tools” के पास “Open” (लाल घेरा) पर टैप करें।"},
 {t:"api_id और api_hash कॉपी करें",d:"अपने ऐप के पेज से App api_id और App api_hash कॉपी करें। कोई ऐप नहीं है? पहले एक बनाएँ — कोई भी App title और Short name चलेगा, बाकी वैकल्पिक हैं।"},
-{t:"TeleNest में डालें",d:"TeleNest के लॉगिन पेज पर API ID, API Hash और वही फ़ोन नंबर डालकर “Next” पर टैप करें।"},
-{t:"ऐप का लॉगिन कोड डालें",d:"अब Telegram आपके ऐप में अंकों वाला कोड भेजेगा। उसे TeleNest में डालकर कन्फर्म करें। लाल गोले में देखें कि कोड कहाँ आता है।"},
-{t:"सिर्फ पूछे जाने पर: आपका Telegram पासवर्ड",d:"अगर आपके Telegram अकाउंट पर पासवर्ड सेट है तो यह स्क्रीन आएगी। यहाँ अपना वही Telegram पासवर्ड डालें — यह कोई नया पासवर्ड नहीं है, और TeleNest का अपना कोई अलग पासवर्ड नहीं होता। पासवर्ड सेट नहीं है तो यह स्टेप आएगा ही नहीं।",cond:true}],
-doneTitle:"हो गया — आपकी ड्राइव तैयार है",doneText:"TeleNest अब आपके Telegram अकाउंट से जुड़ गया है। आपकी फ़ाइलें, फ़ोटो और वीडियो आपके अपने Telegram स्टोरेज में रहेंगे।",safetyTitle:"इन्हें गुप्त रखें",safety:["आपका api_hash एक गुप्त चाबी है। इसे किसी को न भेजें और कहीं पब्लिक में पोस्ट न करें।","लॉगिन कोड कुछ ही मिनटों में एक्सपायर हो जाते हैं और सिर्फ एक बार काम करते हैं। Telegram का कोई भी व्यक्ति आपसे कभी कोड नहीं माँगेगा।","स्क्रीनशॉट में दिखाए गए कोड और वैल्यू एडिट किए हुए उदाहरण हैं, असली क्रेडेंशियल नहीं।"],faqTitle:"आम सवाल",faq:[
+{t:"TeleEndless में डालें",d:"TeleEndless के लॉगिन पेज पर API ID, API Hash और वही फ़ोन नंबर डालकर “Next” पर टैप करें।"},
+{t:"ऐप का लॉगिन कोड डालें",d:"अब Telegram आपके ऐप में अंकों वाला कोड भेजेगा। उसे TeleEndless में डालकर कन्फर्म करें। लाल गोले में देखें कि कोड कहाँ आता है।"},
+{t:"सिर्फ पूछे जाने पर: आपका Telegram पासवर्ड",d:"अगर आपके Telegram अकाउंट पर पासवर्ड सेट है तो यह स्क्रीन आएगी। यहाँ अपना वही Telegram पासवर्ड डालें — यह कोई नया पासवर्ड नहीं है, और TeleEndless का अपना कोई अलग पासवर्ड नहीं होता। पासवर्ड सेट नहीं है तो यह स्टेप आएगा ही नहीं।",cond:true}],
+doneTitle:"हो गया — आपकी ड्राइव तैयार है",doneText:"TeleEndless अब आपके Telegram अकाउंट से जुड़ गया है। आपकी फ़ाइलें, फ़ोटो और वीडियो आपके अपने Telegram स्टोरेज में रहेंगे।",safetyTitle:"इन्हें गुप्त रखें",safety:["आपका api_hash एक गुप्त चाबी है। इसे किसी को न भेजें और कहीं पब्लिक में पोस्ट न करें।","लॉगिन कोड कुछ ही मिनटों में एक्सपायर हो जाते हैं और सिर्फ एक बार काम करते हैं। Telegram का कोई भी व्यक्ति आपसे कभी कोड नहीं माँगेगा।","स्क्रीनशॉट में दिखाए गए कोड और वैल्यू एडिट किए हुए उदाहरण हैं, असली क्रेडेंशियल नहीं।"],faqTitle:"आम सवाल",faq:[
 {q:"कोड SMS में न आकर Telegram में क्यों आता है?",a:"क्योंकि आप Telegram की अपनी डेवलपर साइट पर साइन इन कर रहे हैं, इसलिए कोड Telegram मैसेज के रूप में आता है। Telegram ऐप खोलें और Service notification देखें।"},
 {q:"my.telegram.org पर मेरा कोई ऐप नहीं है, क्या करूँ?",a:"नया एप्लिकेशन बनाएँ। कोई भी App title और Short name चलेगा — जैसे “My Drive” और “mydrive”। बाकी फ़ील्ड वैकल्पिक हैं।"},
 {q:"पासवर्ड वाली स्क्रीन आ गई, क्या मैंने कुछ गलत किया?",a:"नहीं। यह Telegram का Two-Step Verification है। यह तभी आता है जब आपने पहले अपने Telegram अकाउंट पर पासवर्ड सेट किया हो। वही पासवर्ड डालें।"},
 {q:"मुझे एक ऐसा लॉगिन दिख रहा है जो मैंने नहीं किया, अब क्या करूँ?",a:"Telegram खोलें, Settings → Devices में जाएँ और अनजान सेशन को खत्म करें। फिर अपना पासवर्ड बदल लें।"},
-{q:"क्या TeleNest मेरा Telegram पासवर्ड देखता या सेव करता है?",a:"नहीं। पासवर्ड सिर्फ़ लॉगिन पूरा करने के लिए Telegram को भेजा जाता है, कहीं सेव नहीं किया जाता।"},
-{q:"मेरी फ़ाइलें कहाँ रहती हैं?",a:"आपके अपने Telegram क्लाउड स्टोरेज में। TeleNest बस उन्हें ड्राइव की तरह सजाकर दिखाता है।"},
+{q:"क्या TeleEndless मेरा Telegram पासवर्ड देखता या सेव करता है?",a:"नहीं। पासवर्ड सिर्फ़ लॉगिन पूरा करने के लिए Telegram को भेजा जाता है, कहीं सेव नहीं किया जाता।"},
+{q:"मेरी फ़ाइलें कहाँ रहती हैं?",a:"आपके अपने Telegram क्लाउड स्टोरेज में। TeleEndless बस उन्हें ड्राइव की तरह सजाकर दिखाता है।"},
 {q:"क्या नए फ़ोन पर यह सब दोबारा करना होगा?",a:"नए फ़ोन पर दोबारा लॉगिन करना होगा। वही API ID और API Hash इस्तेमाल हो सकते हैं, नया ऐप बनाने की ज़रूरत नहीं।"}],
-foot:"TeleNest यूज़र्स के लिए बनाया गया · Telegram की आधिकारिक साइट: my.telegram.org · TeleNest डाउनलोड: telenest.cloud"};
+foot:"TeleEndless यूज़र्स के लिए बनाया गया · Telegram की आधिकारिक साइट: my.telegram.org · TeleEndless डाउनलोड: teleendless.com"};
 
-T.es={tag:"Tutorial de inicio de sesión",heroTitle:"Entra en TeleNest en pocos minutos",heroSub:"TeleNest necesita tus propias credenciales de la API de Telegram. Suena técnico, pero solo te llevará unos dos minutos: sigue los pasos.",needTitle:"Qué necesitas",need:["Una cuenta de Telegram","Tu teléfono, con Telegram instalado","Unos 2 minutos"],stepsTitle:"Sigue los pasos",stepLabel:"Paso {n}",condBadge:"Solo si se te pide",steps:[{t:"Empieza en TeleNest: toca el botón de abajo",d:"Abre TeleNest en la página de inicio de sesión. No rellenes nada todavía: baja hasta el final y toca “Abrir my.telegram.org” (círculo rojo). Ese botón te lleva directamente al sitio oficial de Telegram, donde continúan los siguientes pasos."},
+T.es={tag:"Tutorial de inicio de sesión",heroTitle:"Entra en TeleEndless en pocos minutos",heroSub:"TeleEndless necesita tus propias credenciales de la API de Telegram. Suena técnico, pero solo te llevará unos dos minutos: sigue los pasos.",needTitle:"Qué necesitas",need:["Una cuenta de Telegram","Tu teléfono, con Telegram instalado","Unos 2 minutos"],stepsTitle:"Sigue los pasos",stepLabel:"Paso {n}",condBadge:"Solo si se te pide",steps:[{t:"Empieza en TeleEndless: toca el botón de abajo",d:"Abre TeleEndless en la página de inicio de sesión. No rellenes nada todavía: baja hasta el final y toca “Abrir my.telegram.org” (círculo rojo). Ese botón te lleva directamente al sitio oficial de Telegram, donde continúan los siguientes pasos."},
 {t:"Abre my.telegram.org",d:"Abre my.telegram.org en tu navegador y escribe el número de teléfono de tu cuenta de Telegram, con el código de país."},
 {t:"Recibe el código en Telegram",d:"El código de confirmación no llega por SMS: llega a tu aplicación de Telegram. Ábrela y busca la notificación de servicio."},
 {t:"Encuentra el código de acceso web",d:"El mensaje se llama “Web login code”. El círculo rojo te muestra exactamente dónde está el código. No lo compartas con nadie."},
 {t:"Escribe el código e inicia sesión",d:"Escribe el código en la web y pulsa “Sign in”. Si caducó, pulsa “Resend” y usa el nuevo."},
 {t:"Abre las herramientas de desarrollo de API",d:"Al iniciar sesión verás la página “Your Telegram Core”. Junto a “API development tools”, toca “Open” (círculo rojo)."},
 {t:"Copia tu api_id y tu api_hash",d:"Copia tu App api_id y tu App api_hash de la página de tu aplicación. ¿No tienes ninguna? Crea una primero: cualquier App title y Short name sirve, el resto es opcional."},
-{t:"Pégalos en TeleNest",d:"En la página de inicio de sesión de TeleNest, pega tu API ID, tu API Hash y el mismo número de teléfono. Luego pulsa “Next”."},
-{t:"Escribe el código de la aplicación",d:"Ahora Telegram enviará un código numérico a tu aplicación. Escríbelo en TeleNest y confírmalo. El círculo rojo muestra dónde llega el código."},
-{t:"Solo si te lo pide: tu contraseña de Telegram",d:"Si tu cuenta de Telegram tiene contraseña, aparecerá esta pantalla. Escribe tu propia contraseña de Telegram: no es una contraseña nueva, y TeleNest no tiene una contraseña propia. Si nunca pusiste una, este paso no aparecerá.",cond:true}],
-doneTitle:"Listo, tu nube está preparada",doneText:"TeleNest ya está conectado a tu cuenta de Telegram. Tus archivos, fotos y vídeos quedarán en tu propio almacenamiento de Telegram.",safetyTitle:"Mantén esto en secreto",safety:["Tu api_hash es una clave secreta. No se la envíes a nadie ni la publiques en ningún sitio.","Los códigos de acceso caducan en pocos minutos y solo sirven una vez. Nadie de Telegram te pedirá nunca uno.","Los códigos y valores de las capturas son ejemplos editados, no credenciales reales."],faqTitle:"Preguntas frecuentes",faq:[
+{t:"Pégalos en TeleEndless",d:"En la página de inicio de sesión de TeleEndless, pega tu API ID, tu API Hash y el mismo número de teléfono. Luego pulsa “Next”."},
+{t:"Escribe el código de la aplicación",d:"Ahora Telegram enviará un código numérico a tu aplicación. Escríbelo en TeleEndless y confírmalo. El círculo rojo muestra dónde llega el código."},
+{t:"Solo si te lo pide: tu contraseña de Telegram",d:"Si tu cuenta de Telegram tiene contraseña, aparecerá esta pantalla. Escribe tu propia contraseña de Telegram: no es una contraseña nueva, y TeleEndless no tiene una contraseña propia. Si nunca pusiste una, este paso no aparecerá.",cond:true}],
+doneTitle:"Listo, tu nube está preparada",doneText:"TeleEndless ya está conectado a tu cuenta de Telegram. Tus archivos, fotos y vídeos quedarán en tu propio almacenamiento de Telegram.",safetyTitle:"Mantén esto en secreto",safety:["Tu api_hash es una clave secreta. No se la envíes a nadie ni la publiques en ningún sitio.","Los códigos de acceso caducan en pocos minutos y solo sirven una vez. Nadie de Telegram te pedirá nunca uno.","Los códigos y valores de las capturas son ejemplos editados, no credenciales reales."],faqTitle:"Preguntas frecuentes",faq:[
 {q:"¿Por qué el código llega a Telegram y no por SMS?",a:"Porque estás entrando en la propia web de desarrolladores de Telegram, así que el código llega como mensaje de Telegram. Abre la aplicación y revisa las notificaciones de servicio."},
 {q:"No tengo ninguna aplicación en my.telegram.org, ¿qué hago?",a:"Crea una aplicación nueva. Cualquier App title y Short name sirve, por ejemplo “My Drive” y “mydrive”. El resto es opcional."},
 {q:"Me apareció una pantalla de contraseña, ¿hice algo mal?",a:"No. Es la verificación en dos pasos de Telegram. Solo aparece si antes pusiste una contraseña en tu cuenta de Telegram. Escribe esa misma contraseña."},
 {q:"Veo un inicio de sesión que no hice yo, ¿qué hago?",a:"Abre Telegram, ve a Ajustes → Dispositivos y cierra la sesión que no reconozcas. Después, cambia tu contraseña."},
-{q:"¿TeleNest ve o guarda mi contraseña de Telegram?",a:"No. La envía solo a Telegram para terminar el inicio de sesión y nunca la guarda."},
-{q:"¿Dónde se guardan mis archivos?",a:"En tu propio almacenamiento en la nube de Telegram. TeleNest es solo la app que los organiza como un drive."},
+{q:"¿TeleEndless ve o guarda mi contraseña de Telegram?",a:"No. La envía solo a Telegram para terminar el inicio de sesión y nunca la guarda."},
+{q:"¿Dónde se guardan mis archivos?",a:"En tu propio almacenamiento en la nube de Telegram. TeleEndless es solo la app que los organiza como un drive."},
 {q:"¿Tengo que repetir esto en un teléfono nuevo?",a:"Debes iniciar sesión de nuevo en el teléfono nuevo. Puedes usar el mismo API ID y API Hash, no hace falta crear otra app."}],
-foot:"Hecho para usuarios de TeleNest · Web oficial de Telegram: my.telegram.org · Descarga de TeleNest: telenest.cloud"};
+foot:"Hecho para usuarios de TeleEndless · Web oficial de Telegram: my.telegram.org · Descarga de TeleEndless: teleendless.com"};
 
-T.fr={tag:"Tutoriel de connexion",heroTitle:"Connectez-vous à TeleNest en quelques minutes",heroSub:"TeleNest a besoin de vos propres identifiants de l’API Telegram. Cela semble technique, mais cela ne prend que deux minutes : suivez les étapes.",needTitle:"Ce qu’il vous faut",need:["Un compte Telegram","Votre téléphone, avec Telegram installé","Environ 2 minutes"],stepsTitle:"Suivez les étapes",stepLabel:"Étape {n}",condBadge:"Seulement si demandé",steps:[{t:"Commencez dans TeleNest : touchez le bouton en bas",d:"Ouvrez TeleNest sur la page de connexion. Ne remplissez rien pour l’instant : descendez tout en bas et touchez “Ouvrir my.telegram.org” (cercle rouge). Ce bouton vous mène directement sur le site officiel de Telegram, où se déroulent les étapes suivantes."},
+T.fr={tag:"Tutoriel de connexion",heroTitle:"Connectez-vous à TeleEndless en quelques minutes",heroSub:"TeleEndless a besoin de vos propres identifiants de l’API Telegram. Cela semble technique, mais cela ne prend que deux minutes : suivez les étapes.",needTitle:"Ce qu’il vous faut",need:["Un compte Telegram","Votre téléphone, avec Telegram installé","Environ 2 minutes"],stepsTitle:"Suivez les étapes",stepLabel:"Étape {n}",condBadge:"Seulement si demandé",steps:[{t:"Commencez dans TeleEndless : touchez le bouton en bas",d:"Ouvrez TeleEndless sur la page de connexion. Ne remplissez rien pour l’instant : descendez tout en bas et touchez “Ouvrir my.telegram.org” (cercle rouge). Ce bouton vous mène directement sur le site officiel de Telegram, où se déroulent les étapes suivantes."},
 {t:"Ouvrez my.telegram.org",d:"Ouvrez my.telegram.org dans votre navigateur et saisissez le numéro de téléphone de votre compte Telegram, avec l’indicatif du pays."},
 {t:"Recevez le code dans Telegram",d:"Le code de confirmation n’arrive pas par SMS : il arrive dans votre application Telegram. Ouvrez-la et cherchez la notification de service."},
 {t:"Trouvez le code de connexion web",d:"Le message s’appelle « Web login code ». Le cercle rouge vous montre exactement où se trouve le code. Ne le partagez avec personne."},
 {t:"Saisissez le code et connectez-vous",d:"Saisissez le code sur le site puis appuyez sur « Sign in ». Si le code a expiré, appuyez sur « Resend » et utilisez le nouveau."},
 {t:"Ouvrez les outils de développement de l’API",d:"Une fois connecté, la page « Your Telegram Core » s’affiche. À côté de « API development tools », touchez « Open » (cercle rouge)."},
 {t:"Copiez votre api_id et votre api_hash",d:"Copiez votre App api_id et votre App api_hash depuis la page de votre application. Aucune application ? Créez-en une d’abord : n’importe quel App title et Short name suffit, le reste est facultatif."},
-{t:"Collez-les dans TeleNest",d:"Sur la page de connexion de TeleNest, collez votre API ID, votre API Hash et le même numéro de téléphone, et appuyez sur « Next »."},
-{t:"Saisissez le code de l’application",d:"Telegram envoie alors un code numérique dans votre application. Saisissez-le dans TeleNest et confirmez. Le cercle rouge montre où le code arrive."},
-{t:"Seulement si on vous le demande : votre mot de passe Telegram",d:"Si votre compte Telegram a un mot de passe, cet écran apparaît. Saisissez votre propre mot de passe Telegram : ce n’est pas un nouveau mot de passe, et TeleNest n’a pas de mot de passe à lui. Si vous n’en avez jamais défini, cette étape n’apparaîtra pas.",cond:true}],
-doneTitle:"C’est fait, votre espace est prêt",doneText:"TeleNest est maintenant relié à votre compte Telegram. Vos fichiers, photos et vidéos resteront dans votre propre stockage Telegram.",safetyTitle:"Gardez ceci secret",safety:["Votre api_hash est une clé secrète. Ne l’envoyez à personne et ne la publiez nulle part.","Les codes de connexion expirent au bout de quelques minutes et ne servent qu’une fois. Personne chez Telegram ne vous en demandera jamais un.","Les codes et les valeurs des captures sont des exemples modifiés, pas de vrais identifiants."],faqTitle:"Questions fréquentes",faq:[
+{t:"Collez-les dans TeleEndless",d:"Sur la page de connexion de TeleEndless, collez votre API ID, votre API Hash et le même numéro de téléphone, et appuyez sur « Next »."},
+{t:"Saisissez le code de l’application",d:"Telegram envoie alors un code numérique dans votre application. Saisissez-le dans TeleEndless et confirmez. Le cercle rouge montre où le code arrive."},
+{t:"Seulement si on vous le demande : votre mot de passe Telegram",d:"Si votre compte Telegram a un mot de passe, cet écran apparaît. Saisissez votre propre mot de passe Telegram : ce n’est pas un nouveau mot de passe, et TeleEndless n’a pas de mot de passe à lui. Si vous n’en avez jamais défini, cette étape n’apparaîtra pas.",cond:true}],
+doneTitle:"C’est fait, votre espace est prêt",doneText:"TeleEndless est maintenant relié à votre compte Telegram. Vos fichiers, photos et vidéos resteront dans votre propre stockage Telegram.",safetyTitle:"Gardez ceci secret",safety:["Votre api_hash est une clé secrète. Ne l’envoyez à personne et ne la publiez nulle part.","Les codes de connexion expirent au bout de quelques minutes et ne servent qu’une fois. Personne chez Telegram ne vous en demandera jamais un.","Les codes et les valeurs des captures sont des exemples modifiés, pas de vrais identifiants."],faqTitle:"Questions fréquentes",faq:[
 {q:"Pourquoi le code arrive-t-il dans Telegram et pas par SMS ?",a:"Parce que vous vous connectez au propre site développeurs de Telegram : le code arrive donc comme un message Telegram. Ouvrez l’application et vérifiez les notifications de service."},
 {q:"Je n’ai aucune application sur my.telegram.org, que faire ?",a:"Créez une nouvelle application. N’importe quel App title et Short name convient, par exemple « My Drive » et « mydrive ». Le reste est facultatif."},
 {q:"Un écran de mot de passe est apparu, ai-je fait une erreur ?",a:"Non. C’est la vérification en deux étapes de Telegram. Elle n’apparaît que si vous avez déjà défini un mot de passe sur votre compte Telegram. Saisissez ce même mot de passe."},
 {q:"Je vois une connexion que je n’ai pas faite, que faire ?",a:"Ouvrez Telegram, allez dans Réglages → Appareils, et mettez fin à la session que vous ne reconnaissez pas. Changez ensuite votre mot de passe."},
-{q:"TeleNest voit-il ou enregistre-t-il mon mot de passe Telegram ?",a:"Non. Il l’envoie uniquement à Telegram pour terminer la connexion et ne l’enregistre jamais."},
-{q:"Où sont stockés mes fichiers ?",a:"Dans votre propre stockage cloud Telegram. TeleNest n’est que l’application qui les organise comme un drive."},
+{q:"TeleEndless voit-il ou enregistre-t-il mon mot de passe Telegram ?",a:"Non. Il l’envoie uniquement à Telegram pour terminer la connexion et ne l’enregistre jamais."},
+{q:"Où sont stockés mes fichiers ?",a:"Dans votre propre stockage cloud Telegram. TeleEndless n’est que l’application qui les organise comme un drive."},
 {q:"Dois-je refaire tout cela sur un nouveau téléphone ?",a:"Vous vous reconnectez sur le nouveau téléphone. Vous pouvez réutiliser les mêmes API ID et API Hash, inutile de créer une nouvelle application."}],
-foot:"Fait pour les utilisateurs de TeleNest · Site officiel de Telegram : my.telegram.org · Téléchargement de TeleNest : telenest.cloud"};
-T.ar={tag:"دليل تسجيل الدخول",heroTitle:"سجّل الدخول إلى TeleNest في بضع دقائق",heroSub:"يحتاج TeleNest إلى بيانات واجهة Telegram الخاصة بك. قد يبدو الأمر تقنيًا، لكنه لن يستغرق أكثر من دقيقتين — اتبع الخطوات التالية.",needTitle:"ما تحتاج إليه",need:["حساب Telegram","هاتفك، وتطبيق Telegram مثبّت عليه","حوالي دقيقتين"],stepsTitle:"اتبع الخطوات",stepLabel:"الخطوة {n}",condBadge:"فقط عند الطلب",steps:[{t:"ابدأ من TeleNest — اضغط على الزر في الأسفل",d:"افتح TeleNest على صفحة تسجيل الدخول. لا تملأ أي شيء بعد — انزل إلى الأسفل تمامًا واضغط على “فتح my.telegram.org” (الدائرة الحمراء). سينقلك هذا الزر مباشرة إلى موقع Telegram الرسمي، حيث ستتم الخطوات التالية."},
+foot:"Fait pour les utilisateurs de TeleEndless · Site officiel de Telegram : my.telegram.org · Téléchargement de TeleEndless : teleendless.com"};
+T.ar={tag:"دليل تسجيل الدخول",heroTitle:"سجّل الدخول إلى TeleEndless في بضع دقائق",heroSub:"يحتاج TeleEndless إلى بيانات واجهة Telegram الخاصة بك. قد يبدو الأمر تقنيًا، لكنه لن يستغرق أكثر من دقيقتين — اتبع الخطوات التالية.",needTitle:"ما تحتاج إليه",need:["حساب Telegram","هاتفك، وتطبيق Telegram مثبّت عليه","حوالي دقيقتين"],stepsTitle:"اتبع الخطوات",stepLabel:"الخطوة {n}",condBadge:"فقط عند الطلب",steps:[{t:"ابدأ من TeleEndless — اضغط على الزر في الأسفل",d:"افتح TeleEndless على صفحة تسجيل الدخول. لا تملأ أي شيء بعد — انزل إلى الأسفل تمامًا واضغط على “فتح my.telegram.org” (الدائرة الحمراء). سينقلك هذا الزر مباشرة إلى موقع Telegram الرسمي، حيث ستتم الخطوات التالية."},
 {t:"افتح my.telegram.org",d:"افتح my.telegram.org في المتصفح وأدخل رقم هاتف حسابك في Telegram مع رمز الدولة."},
 {t:"احصل على الرمز من Telegram",d:"لن يصلك رمز التأكيد برسالة SMS، بل داخل تطبيق Telegram نفسه. افتح التطبيق وابحث عن إشعار الخدمة."},
 {t:"اعثر على رمز تسجيل الدخول للويب",d:"اسم الرسالة هو “Web login code”. الدائرة الحمراء توضح لك بالضبط أين يوجد الرمز. لا تشارك هذا الرمز مع أي أحد."},
 {t:"أدخل الرمز وسجّل الدخول",d:"اكتب الرمز في الموقع واضغط “Sign in”. إذا انتهت صلاحية الرمز، اضغط “Resend” واستخدم الرمز الجديد."},
 {t:"افتح أدوات تطوير الواجهة",d:"بعد تسجيل الدخول ستظهر صفحة “Your Telegram Core”. بجانب “API development tools” اضغط على “Open” (الدائرة الحمراء)."},
 {t:"انسخ api_id و api_hash",d:"انسخ App api_id و App api_hash من صفحة تطبيقك. لا يوجد تطبيق بعد؟ أنشئ واحدًا أولًا — أي App title و Short name يكفيان، وباقي الحقول اختيارية."},
-{t:"ألصقهما في TeleNest",d:"في صفحة تسجيل الدخول في TeleNest، ألصق API ID و API Hash ونفس رقم الهاتف، ثم اضغط “Next”."},
-{t:"أدخل رمز تسجيل الدخول للتطبيق",d:"سيرسل Telegram الآن رمزًا رقميًا إلى تطبيقك. أدخله في TeleNest وأكّد. الدائرة الحمراء توضح أين يصل الرمز."},
-{t:"فقط عند الطلب: كلمة مرور Telegram الخاصة بك",d:"إذا كان حسابك في Telegram محميًا بكلمة مرور، ستظهر هذه الشاشة. أدخل كلمة مرور Telegram الخاصة بك هنا — فهي ليست كلمة مرور جديدة، وليس لدى TeleNest كلمة مرور خاصة به. وإذا لم تضع كلمة مرور من قبل، فلن تظهر هذه الخطوة أصلًا.",cond:true}],
-doneTitle:"تم — مساحتك جاهزة",doneText:"أصبح TeleNest الآن متصلًا بحسابك في Telegram. ستبقى ملفاتك وصورك وفيديوهاتك في مساحة Telegram الخاصة بك.",safetyTitle:"حافظ على سرية هذه البيانات",safety:["api_hash مفتاح سري. لا ترسله لأي أحد ولا تنشره في أي مكان عام.","رموز تسجيل الدخول تنتهي صلاحيتها خلال دقائق وتعمل لمرة واحدة فقط. لن يطلب منك أحد من Telegram أي رمز أبدًا.","الرموز والقيم الظاهرة في لقطات الشاشة أمثلة معدّلة، وليست بيانات حقيقية."],faqTitle:"أسئلة شائعة",faq:[
+{t:"ألصقهما في TeleEndless",d:"في صفحة تسجيل الدخول في TeleEndless، ألصق API ID و API Hash ونفس رقم الهاتف، ثم اضغط “Next”."},
+{t:"أدخل رمز تسجيل الدخول للتطبيق",d:"سيرسل Telegram الآن رمزًا رقميًا إلى تطبيقك. أدخله في TeleEndless وأكّد. الدائرة الحمراء توضح أين يصل الرمز."},
+{t:"فقط عند الطلب: كلمة مرور Telegram الخاصة بك",d:"إذا كان حسابك في Telegram محميًا بكلمة مرور، ستظهر هذه الشاشة. أدخل كلمة مرور Telegram الخاصة بك هنا — فهي ليست كلمة مرور جديدة، وليس لدى TeleEndless كلمة مرور خاصة به. وإذا لم تضع كلمة مرور من قبل، فلن تظهر هذه الخطوة أصلًا.",cond:true}],
+doneTitle:"تم — مساحتك جاهزة",doneText:"أصبح TeleEndless الآن متصلًا بحسابك في Telegram. ستبقى ملفاتك وصورك وفيديوهاتك في مساحة Telegram الخاصة بك.",safetyTitle:"حافظ على سرية هذه البيانات",safety:["api_hash مفتاح سري. لا ترسله لأي أحد ولا تنشره في أي مكان عام.","رموز تسجيل الدخول تنتهي صلاحيتها خلال دقائق وتعمل لمرة واحدة فقط. لن يطلب منك أحد من Telegram أي رمز أبدًا.","الرموز والقيم الظاهرة في لقطات الشاشة أمثلة معدّلة، وليست بيانات حقيقية."],faqTitle:"أسئلة شائعة",faq:[
 {q:"لماذا يصل الرمز إلى Telegram وليس برسالة SMS؟",a:"لأنك تسجّل الدخول إلى موقع مطوري Telegram نفسه، لذلك يصل الرمز كرسالة Telegram. افتح التطبيق وتحقق من إشعارات الخدمة."},
 {q:"ليس لدي أي تطبيق في my.telegram.org، ماذا أفعل؟",a:"أنشئ تطبيقًا جديدًا. أي App title و Short name يكفيان، مثل “My Drive” و “mydrive”. باقي الحقول اختيارية."},
 {q:"ظهرت شاشة كلمة المرور، هل أخطأت في شيء؟",a:"لا. هذا هو التحقق بخطوتين من Telegram. يظهر فقط إذا كنت قد وضعت كلمة مرور على حسابك من قبل. أدخل كلمة المرور نفسها."},
 {q:"أرى تسجيل دخول لم أقم به، ماذا أفعل؟",a:"افتح Telegram، ثم اذهب إلى الإعدادات ← الأجهزة، وأنهِ الجلسة التي لا تعرفها. ثم غيّر كلمة المرور."},
-{q:"هل يرى TeleNest كلمة مرور Telegram أو يحفظها؟",a:"لا. يرسلها إلى Telegram فقط لإكمال تسجيل الدخول ولا يحفظها أبدًا."},
-{q:"أين تُخزَّن ملفاتي؟",a:"في مساحة التخزين السحابية الخاصة بحسابك على Telegram. TeleNest مجرد تطبيق ينظّمها كأنها درايف."},
+{q:"هل يرى TeleEndless كلمة مرور Telegram أو يحفظها؟",a:"لا. يرسلها إلى Telegram فقط لإكمال تسجيل الدخول ولا يحفظها أبدًا."},
+{q:"أين تُخزَّن ملفاتي؟",a:"في مساحة التخزين السحابية الخاصة بحسابك على Telegram. TeleEndless مجرد تطبيق ينظّمها كأنها درايف."},
 {q:"هل أكرر هذا على هاتف جديد؟",a:"تسجّل الدخول من جديد على الهاتف الجديد. يمكنك استخدام نفس API ID و API Hash دون إنشاء تطبيق جديد."}],
-foot:"صُنع لمستخدمي TeleNest · الموقع الرسمي لـ Telegram: my.telegram.org · تحميل TeleNest: telenest.cloud"};
+foot:"صُنع لمستخدمي TeleEndless · الموقع الرسمي لـ Telegram: my.telegram.org · تحميل TeleEndless: teleendless.com"};
 
-T.pt={tag:"Tutorial de login",heroTitle:"Entre no TeleNest em poucos minutos",heroSub:"O TeleNest precisa das suas próprias credenciais da API do Telegram. Parece técnico, mas leva só uns dois minutos — siga os passos abaixo.",needTitle:"O que você precisa",need:["Uma conta do Telegram","Seu celular, com o Telegram instalado","Uns 2 minutos"],stepsTitle:"Siga os passos",stepLabel:"Passo {n}",condBadge:"Só se for pedido",steps:[{t:"Comece no TeleNest: toque no botão embaixo",d:"Abra o TeleNest na página de login. Não preencha nada ainda: role até o final e toque em “Abrir my.telegram.org” (círculo vermelho). Esse botão leva você diretamente ao site oficial do Telegram, onde continuam os próximos passos."},
+T.pt={tag:"Tutorial de login",heroTitle:"Entre no TeleEndless em poucos minutos",heroSub:"O TeleEndless precisa das suas próprias credenciais da API do Telegram. Parece técnico, mas leva só uns dois minutos — siga os passos abaixo.",needTitle:"O que você precisa",need:["Uma conta do Telegram","Seu celular, com o Telegram instalado","Uns 2 minutos"],stepsTitle:"Siga os passos",stepLabel:"Passo {n}",condBadge:"Só se for pedido",steps:[{t:"Comece no TeleEndless: toque no botão embaixo",d:"Abra o TeleEndless na página de login. Não preencha nada ainda: role até o final e toque em “Abrir my.telegram.org” (círculo vermelho). Esse botão leva você diretamente ao site oficial do Telegram, onde continuam os próximos passos."},
 {t:"Abra o my.telegram.org",d:"Abra o my.telegram.org no navegador e digite o número de telefone da sua conta do Telegram, com o código do país."},
 {t:"Receba o código no Telegram",d:"O código de confirmação não chega por SMS: ele chega no seu aplicativo do Telegram. Abra o app e procure a notificação de serviço."},
 {t:"Encontre o código de login da web",d:"A mensagem se chama “Web login code”. O círculo vermelho mostra exatamente onde está o código. Não compartilhe esse código com ninguém."},
 {t:"Digite o código e entre",d:"Digite o código no site e toque em “Sign in”. Se o código expirou, toque em “Resend” e use o novo."},
 {t:"Abra as ferramentas de desenvolvimento da API",d:"Depois de entrar, você verá a página “Your Telegram Core”. Ao lado de “API development tools”, toque em “Open” (círculo vermelho)."},
 {t:"Copie seu api_id e seu api_hash",d:"Copie seu App api_id e seu App api_hash na página do seu aplicativo. Ainda não tem nenhum? Crie um primeiro: qualquer App title e Short name serve, o resto é opcional."},
-{t:"Cole no TeleNest",d:"Na página de login do TeleNest, cole seu API ID, seu API Hash e o mesmo número de telefone. Depois toque em “Next”."},
-{t:"Digite o código de login do app",d:"Agora o Telegram vai enviar um código numérico para o seu aplicativo. Digite-o no TeleNest e confirme. O círculo vermelho mostra onde o código chega."},
-{t:"Só se for pedido: sua senha do Telegram",d:"Se a sua conta do Telegram tem senha, esta tela vai aparecer. Digite a sua própria senha do Telegram: não é uma senha nova, e o TeleNest não tem uma senha própria. Se você nunca definiu uma, este passo nem vai aparecer.",cond:true}],
-doneTitle:"Pronto — sua nuvem está pronta",doneText:"O TeleNest já está conectado à sua conta do Telegram. Seus arquivos, fotos e vídeos ficarão no seu próprio armazenamento do Telegram.",safetyTitle:"Mantenha isto em segredo",safety:["Seu api_hash é uma chave secreta. Não envie para ninguém nem publique em lugar nenhum.","Os códigos de login expiram em poucos minutos e só funcionam uma vez. Ninguém do Telegram vai pedir um código para você.","Os códigos e valores das capturas são exemplos editados, não credenciais reais."],faqTitle:"Perguntas frequentes",faq:[
+{t:"Cole no TeleEndless",d:"Na página de login do TeleEndless, cole seu API ID, seu API Hash e o mesmo número de telefone. Depois toque em “Next”."},
+{t:"Digite o código de login do app",d:"Agora o Telegram vai enviar um código numérico para o seu aplicativo. Digite-o no TeleEndless e confirme. O círculo vermelho mostra onde o código chega."},
+{t:"Só se for pedido: sua senha do Telegram",d:"Se a sua conta do Telegram tem senha, esta tela vai aparecer. Digite a sua própria senha do Telegram: não é uma senha nova, e o TeleEndless não tem uma senha própria. Se você nunca definiu uma, este passo nem vai aparecer.",cond:true}],
+doneTitle:"Pronto — sua nuvem está pronta",doneText:"O TeleEndless já está conectado à sua conta do Telegram. Seus arquivos, fotos e vídeos ficarão no seu próprio armazenamento do Telegram.",safetyTitle:"Mantenha isto em segredo",safety:["Seu api_hash é uma chave secreta. Não envie para ninguém nem publique em lugar nenhum.","Os códigos de login expiram em poucos minutos e só funcionam uma vez. Ninguém do Telegram vai pedir um código para você.","Os códigos e valores das capturas são exemplos editados, não credenciais reais."],faqTitle:"Perguntas frequentes",faq:[
 {q:"Por que o código chega no Telegram e não por SMS?",a:"Porque você está entrando no próprio site de desenvolvedores do Telegram, então o código chega como mensagem do Telegram. Abra o app e veja as notificações de serviço."},
 {q:"Não tenho nenhum aplicativo no my.telegram.org, o que faço?",a:"Crie um aplicativo novo. Qualquer App title e Short name serve, por exemplo “My Drive” e “mydrive”. O resto é opcional."},
 {q:"Apareceu uma tela de senha, eu fiz algo errado?",a:"Não. É a verificação em duas etapas do Telegram. Ela só aparece se você já tinha definido uma senha na sua conta do Telegram. Digite essa mesma senha."},
 {q:"Vi um login que não fui eu, o que faço?",a:"Abra o Telegram, vá em Configurações → Dispositivos e encerre a sessão que você não reconhece. Depois, troque sua senha."},
-{q:"O TeleNest vê ou guarda minha senha do Telegram?",a:"Não. Ele a envia só ao Telegram para concluir o login e nunca a guarda."},
-{q:"Onde ficam meus arquivos?",a:"No seu próprio armazenamento em nuvem do Telegram. O TeleNest é apenas o app que os organiza como um drive."},
+{q:"O TeleEndless vê ou guarda minha senha do Telegram?",a:"Não. Ele a envia só ao Telegram para concluir o login e nunca a guarda."},
+{q:"Onde ficam meus arquivos?",a:"No seu próprio armazenamento em nuvem do Telegram. O TeleEndless é apenas o app que os organiza como um drive."},
 {q:"Preciso repetir tudo isso em um celular novo?",a:"Você entra de novo no celular novo. Pode usar o mesmo API ID e API Hash, sem criar outro app."}],
-foot:"Feito para usuários do TeleNest · Site oficial do Telegram: my.telegram.org · Download do TeleNest: telenest.cloud"};
+foot:"Feito para usuários do TeleEndless · Site oficial do Telegram: my.telegram.org · Download do TeleEndless: teleendless.com"};
 
-T.ru={tag:"Руководство по входу",heroTitle:"Войдите в TeleNest за несколько минут",heroSub:"Для TeleNest нужны ваши собственные данные API Telegram. Звучит сложно, но это займёт всего пару минут — просто следуйте шагам ниже.",needTitle:"Что вам понадобится",need:["Аккаунт Telegram","Ваш телефон с установленным Telegram","Около 2 минут"],stepsTitle:"Следуйте шагам",stepLabel:"Шаг {n}",condBadge:"Только если попросят",steps:[{t:"Начните в TeleNest — нажмите на кнопку внизу",d:"Откройте TeleNest на странице входа. Пока ничего не заполняйте — прокрутите в самый низ и нажмите “Открыть my.telegram.org” (красный круг). Эта кнопка ведёт напрямую на официальный сайт Telegram, где пройдут следующие шаги."},
+T.ru={tag:"Руководство по входу",heroTitle:"Войдите в TeleEndless за несколько минут",heroSub:"Для TeleEndless нужны ваши собственные данные API Telegram. Звучит сложно, но это займёт всего пару минут — просто следуйте шагам ниже.",needTitle:"Что вам понадобится",need:["Аккаунт Telegram","Ваш телефон с установленным Telegram","Около 2 минут"],stepsTitle:"Следуйте шагам",stepLabel:"Шаг {n}",condBadge:"Только если попросят",steps:[{t:"Начните в TeleEndless — нажмите на кнопку внизу",d:"Откройте TeleEndless на странице входа. Пока ничего не заполняйте — прокрутите в самый низ и нажмите “Открыть my.telegram.org” (красный круг). Эта кнопка ведёт напрямую на официальный сайт Telegram, где пройдут следующие шаги."},
 {t:"Откройте my.telegram.org",d:"Откройте my.telegram.org в браузере и введите номер телефона вашего аккаунта Telegram с кодом страны."},
 {t:"Получите код в Telegram",d:"Код подтверждения придёт не по SMS, а в само приложение Telegram. Откройте его и найдите служебное уведомление."},
 {t:"Найдите веб-код входа",d:"Сообщение называется «Web login code». Красный круг показывает, где именно находится код. Никому не сообщайте этот код."},
 {t:"Введите код и войдите",d:"Введите код на сайте и нажмите «Sign in». Если код истёк, нажмите «Resend» и используйте новый."},
 {t:"Откройте инструменты разработчика API",d:"После входа откроется страница «Your Telegram Core». Рядом с «API development tools» нажмите «Open» (красный круг)."},
 {t:"Скопируйте api_id и api_hash",d:"Скопируйте App api_id и App api_hash со страницы приложения. Приложения ещё нет? Сначала создайте его — подойдут любые App title и Short name, остальное необязательно."},
-{t:"Вставьте их в TeleNest",d:"На странице входа TeleNest вставьте API ID, API Hash и тот же номер телефона, затем нажмите «Next»."},
-{t:"Введите код входа из приложения",d:"Теперь Telegram отправит числовой код в ваше приложение. Введите его в TeleNest и подтвердите. Красный круг показывает, куда приходит код."},
-{t:"Только если попросят: ваш пароль Telegram",d:"Если на вашем аккаунте Telegram установлен пароль, появится этот экран. Введите свой собственный пароль Telegram — это не новый пароль, и у TeleNest нет отдельного пароля. Если вы пароль никогда не задавали, этот шаг просто не появится.",cond:true}],
-doneTitle:"Готово — ваше хранилище настроено",doneText:"TeleNest теперь подключён к вашему аккаунту Telegram. Ваши файлы, фото и видео будут храниться в вашем собственном хранилище Telegram.",safetyTitle:"Храните это в тайне",safety:["Ваш api_hash — секретный ключ. Не отправляйте его никому и нигде не публикуйте.","Коды входа действуют всего несколько минут и только один раз. Сотрудники Telegram никогда не попросят у вас код.","Коды и значения на скриншотах — отредактированные примеры, а не настоящие данные."],faqTitle:"Частые вопросы",faq:[
+{t:"Вставьте их в TeleEndless",d:"На странице входа TeleEndless вставьте API ID, API Hash и тот же номер телефона, затем нажмите «Next»."},
+{t:"Введите код входа из приложения",d:"Теперь Telegram отправит числовой код в ваше приложение. Введите его в TeleEndless и подтвердите. Красный круг показывает, куда приходит код."},
+{t:"Только если попросят: ваш пароль Telegram",d:"Если на вашем аккаунте Telegram установлен пароль, появится этот экран. Введите свой собственный пароль Telegram — это не новый пароль, и у TeleEndless нет отдельного пароля. Если вы пароль никогда не задавали, этот шаг просто не появится.",cond:true}],
+doneTitle:"Готово — ваше хранилище настроено",doneText:"TeleEndless теперь подключён к вашему аккаунту Telegram. Ваши файлы, фото и видео будут храниться в вашем собственном хранилище Telegram.",safetyTitle:"Храните это в тайне",safety:["Ваш api_hash — секретный ключ. Не отправляйте его никому и нигде не публикуйте.","Коды входа действуют всего несколько минут и только один раз. Сотрудники Telegram никогда не попросят у вас код.","Коды и значения на скриншотах — отредактированные примеры, а не настоящие данные."],faqTitle:"Частые вопросы",faq:[
 {q:"Почему код приходит в Telegram, а не по SMS?",a:"Потому что вы входите на собственный сайт разработчиков Telegram, поэтому код приходит сообщением в Telegram. Откройте приложение и проверьте служебные уведомления."},
 {q:"У меня нет приложений на my.telegram.org. Что делать?",a:"Создайте новое приложение. Подойдут любые App title и Short name, например «My Drive» и «mydrive». Остальные поля необязательны."},
 {q:"Появился экран пароля. Я что-то сделал не так?",a:"Нет. Это двухэтапная проверка Telegram. Она появляется, только если вы раньше уже задавали пароль на своём аккаунте Telegram. Введите тот же самый пароль."},
 {q:"Я вижу вход, который совершал не я. Что делать?",a:"Откройте Telegram, перейдите в «Настройки» → «Устройства» и завершите незнакомый сеанс. Затем смените пароль."},
-{q:"Видит ли TeleNest мой пароль Telegram и сохраняет ли его?",a:"Нет. Он отправляет пароль только в Telegram, чтобы завершить вход, и нигде его не сохраняет."},
-{q:"Где хранятся мои файлы?",a:"В вашем собственном облачном хранилище Telegram. TeleNest — лишь приложение, которое упорядочивает их как диск."},
+{q:"Видит ли TeleEndless мой пароль Telegram и сохраняет ли его?",a:"Нет. Он отправляет пароль только в Telegram, чтобы завершить вход, и нигде его не сохраняет."},
+{q:"Где хранятся мои файлы?",a:"В вашем собственном облачном хранилище Telegram. TeleEndless — лишь приложение, которое упорядочивает их как диск."},
 {q:"Нужно ли всё повторять на новом телефоне?",a:"На новом телефоне нужно войти заново. Можно использовать те же API ID и API Hash, новое приложение создавать не нужно."}],
-foot:"Сделано для пользователей TeleNest · Официальный сайт Telegram: my.telegram.org · Скачать TeleNest: telenest.cloud"};
+foot:"Сделано для пользователей TeleEndless · Официальный сайт Telegram: my.telegram.org · Скачать TeleEndless: teleendless.com"};
 
-T.ur={tag:"لاگ ان ٹیوٹوریل",heroTitle:"چند منٹ میں TeleNest میں لاگ ان کریں",heroSub:"TeleNest کے لیے آپ کو اپنی Telegram API کی تفصیلات درکار ہیں۔ سننے میں مشکل لگتا ہے، لیکن یہ صرف دو منٹ کا کام ہے — نیچے دیے گئے مراحل پر عمل کریں۔",needTitle:"آپ کو کیا چاہیے",need:["ایک Telegram اکاؤنٹ","آپ کا فون، جس میں Telegram انسٹال ہو","تقریباً 2 منٹ"],stepsTitle:"مراحل پر عمل کریں",stepLabel:"مرحلہ {n}",condBadge:"صرف پوچھے جانے پر",steps:[{t:"TeleNest سے شروع کریں — نیچے دیے گئے بٹن پر ٹیپ کریں",d:"TeleNest کھول کر لاگ اِن صفحے پر جائیں۔ ابھی کچھ نہ بھریں — سب سے نیچے جا کر “my.telegram.org کھولیں” بٹن (سرخ دائرہ) پر ٹیپ کریں۔ یہ بٹن آپ کو براہ راست Telegram کی سرکاری سائٹ پر لے جائے گا، اگلے مراحل وہیں ہوں گے۔"},
+T.ur={tag:"لاگ ان ٹیوٹوریل",heroTitle:"چند منٹ میں TeleEndless میں لاگ ان کریں",heroSub:"TeleEndless کے لیے آپ کو اپنی Telegram API کی تفصیلات درکار ہیں۔ سننے میں مشکل لگتا ہے، لیکن یہ صرف دو منٹ کا کام ہے — نیچے دیے گئے مراحل پر عمل کریں۔",needTitle:"آپ کو کیا چاہیے",need:["ایک Telegram اکاؤنٹ","آپ کا فون، جس میں Telegram انسٹال ہو","تقریباً 2 منٹ"],stepsTitle:"مراحل پر عمل کریں",stepLabel:"مرحلہ {n}",condBadge:"صرف پوچھے جانے پر",steps:[{t:"TeleEndless سے شروع کریں — نیچے دیے گئے بٹن پر ٹیپ کریں",d:"TeleEndless کھول کر لاگ اِن صفحے پر جائیں۔ ابھی کچھ نہ بھریں — سب سے نیچے جا کر “my.telegram.org کھولیں” بٹن (سرخ دائرہ) پر ٹیپ کریں۔ یہ بٹن آپ کو براہ راست Telegram کی سرکاری سائٹ پر لے جائے گا، اگلے مراحل وہیں ہوں گے۔"},
 {t:"my.telegram.org کھولیں",d:"براؤزر میں my.telegram.org کھولیں اور اپنے Telegram اکاؤنٹ کا فون نمبر ملکی کوڈ کے ساتھ درج کریں۔"},
 {t:"Telegram سے کوڈ حاصل کریں",d:"تصدیقی کوڈ SMS سے نہیں بلکہ آپ کی Telegram ایپ میں آئے گا۔ Telegram کھولیں اور سروس نوٹیفکیشن دیکھیں۔"},
 {t:"ویب لاگ ان کوڈ تلاش کریں",d:"پیغام کا نام “Web login code” ہے۔ سرخ دائرہ بالکل دکھاتا ہے کہ کوڈ کہاں ہے۔ یہ کوڈ کسی کے ساتھ شیئر نہ کریں۔"},
 {t:"کوڈ درج کریں اور سائن ان کریں",d:"ویب سائٹ میں کوڈ لکھیں اور “Sign in” پر ٹیپ کریں۔ اگر کوڈ ختم ہو جائے تو “Resend” سے نیا کوڈ منگوائیں۔"},
 {t:"API development tools کھولیں",d:"سائن ان کے بعد “Your Telegram Core” صفحہ کھلے گا۔ “API development tools” کے ساتھ “Open” (سرخ دائرہ) پر ٹیپ کریں۔"},
 {t:"api_id اور api_hash کاپی کریں",d:"ایپ کے صفحے سے اپنا App api_id اور App api_hash کاپی کریں۔ ابھی کوئی ایپ نہیں ہے؟ پہلے ایک بنائیں — کوئی بھی App title اور Short name چلے گا، باقی اختیاری ہیں۔"},
-{t:"TeleNest میں پیسٹ کریں",d:"TeleNest کے لاگ اِن صفحے پر API ID، API Hash اور وہی فون نمبر ڈال کر “Next” پر ٹیپ کریں۔"},
-{t:"ایپ کا لاگ ان کوڈ درج کریں",d:"اب Telegram آپ کی ایپ میں ہندسوں والا کوڈ بھیجے گا۔ اسے TeleNest میں لکھ کر کنفرم کریں۔ سرخ دائرہ دکھاتا ہے کہ کوڈ کہاں آتا ہے۔"},
-{t:"صرف پوچھے جانے پر: آپ کا Telegram پاس ورڈ",d:"اگر آپ کے Telegram اکاؤنٹ پر پاس ورڈ لگا ہوا ہے تو یہ اسکرین آئے گی۔ یہاں اپنا وہی Telegram پاس ورڈ درج کریں — یہ کوئی نیا پاس ورڈ نہیں ہے، اور TeleNest کا اپنا کوئی الگ پاس ورڈ نہیں ہوتا۔ اگر آپ نے کبھی پاس ورڈ نہیں لگایا تو یہ مرحلہ آئے گا ہی نہیں۔",cond:true}],
-doneTitle:"ہو گیا — آپ کی ڈرائیو تیار ہے",doneText:"TeleNest اب آپ کے Telegram اکاؤنٹ سے جڑ گیا ہے۔ آپ کی فائلیں، تصاویر اور ویڈیوز آپ کی اپنی Telegram اسٹوریج میں رہیں گی۔",safetyTitle:"ان باتوں کو خفیہ رکھیں",safety:["آپ کا api_hash ایک خفیہ چابی ہے۔ اسے کسی کو نہ بھیجیں اور کہیں پبلک میں پوسٹ نہ کریں۔","لاگ ان کوڈ چند منٹ میں ختم ہو جاتے ہیں اور صرف ایک بار کام کرتے ہیں۔ Telegram کا کوئی بھی شخص آپ سے کبھی کوڈ نہیں مانگے گا۔","اسکرین شاٹس میں دکھائے گئے کوڈ اور ویلیوز ایڈٹ شدہ مثالیں ہیں، اصلی تفصیلات نہیں۔"],faqTitle:"عام سوالات",faq:[
+{t:"TeleEndless میں پیسٹ کریں",d:"TeleEndless کے لاگ اِن صفحے پر API ID، API Hash اور وہی فون نمبر ڈال کر “Next” پر ٹیپ کریں۔"},
+{t:"ایپ کا لاگ ان کوڈ درج کریں",d:"اب Telegram آپ کی ایپ میں ہندسوں والا کوڈ بھیجے گا۔ اسے TeleEndless میں لکھ کر کنفرم کریں۔ سرخ دائرہ دکھاتا ہے کہ کوڈ کہاں آتا ہے۔"},
+{t:"صرف پوچھے جانے پر: آپ کا Telegram پاس ورڈ",d:"اگر آپ کے Telegram اکاؤنٹ پر پاس ورڈ لگا ہوا ہے تو یہ اسکرین آئے گی۔ یہاں اپنا وہی Telegram پاس ورڈ درج کریں — یہ کوئی نیا پاس ورڈ نہیں ہے، اور TeleEndless کا اپنا کوئی الگ پاس ورڈ نہیں ہوتا۔ اگر آپ نے کبھی پاس ورڈ نہیں لگایا تو یہ مرحلہ آئے گا ہی نہیں۔",cond:true}],
+doneTitle:"ہو گیا — آپ کی ڈرائیو تیار ہے",doneText:"TeleEndless اب آپ کے Telegram اکاؤنٹ سے جڑ گیا ہے۔ آپ کی فائلیں، تصاویر اور ویڈیوز آپ کی اپنی Telegram اسٹوریج میں رہیں گی۔",safetyTitle:"ان باتوں کو خفیہ رکھیں",safety:["آپ کا api_hash ایک خفیہ چابی ہے۔ اسے کسی کو نہ بھیجیں اور کہیں پبلک میں پوسٹ نہ کریں۔","لاگ ان کوڈ چند منٹ میں ختم ہو جاتے ہیں اور صرف ایک بار کام کرتے ہیں۔ Telegram کا کوئی بھی شخص آپ سے کبھی کوڈ نہیں مانگے گا۔","اسکرین شاٹس میں دکھائے گئے کوڈ اور ویلیوز ایڈٹ شدہ مثالیں ہیں، اصلی تفصیلات نہیں۔"],faqTitle:"عام سوالات",faq:[
 {q:"کوڈ SMS کے بجائے Telegram میں کیوں آتا ہے؟",a:"کیونکہ آپ Telegram کی اپنی ڈویلپر سائٹ پر سائن ان کر رہے ہیں، اس لیے کوڈ Telegram پیغام کے طور پر آتا ہے۔ Telegram ایپ کھولیں اور سروس نوٹیفکیشن دیکھیں۔"},
 {q:"my.telegram.org پر میری کوئی ایپ نہیں ہے، کیا کروں؟",a:"نئی ایپلیکیشن بنائیں۔ کوئی بھی App title اور Short name چلے گا — جیسے “My Drive” اور “mydrive”۔ باقی فیلڈز اختیاری ہیں۔"},
 {q:"پاس ورڈ والی اسکرین آ گئی، کیا میں نے کچھ غلط کیا؟",a:"نہیں۔ یہ Telegram کا Two-Step Verification ہے۔ یہ صرف اس وقت آتا ہے جب آپ نے پہلے اپنے Telegram اکاؤنٹ پر پاس ورڈ لگایا ہو۔ وہی پاس ورڈ درج کریں۔"},
 {q:"مجھے ایک ایسا لاگ ان نظر آ رہا ہے جو میں نے نہیں کیا، اب کیا کروں؟",a:"Telegram کھولیں، Settings → Devices میں جائیں اور نامعلوم سیشن ختم کریں۔ پھر اپنا پاس ورڈ بدل لیں۔"},
-{q:"کیا TeleNest میرا Telegram پاس ورڈ دیکھتا یا محفوظ کرتا ہے؟",a:"نہیں۔ پاس ورڈ صرف لاگ اِن مکمل کرنے کے لیے Telegram کو بھیجا جاتا ہے، کہیں محفوظ نہیں کیا جاتا۔"},
-{q:"میری فائلیں کہاں رہتی ہیں؟",a:"آپ کے اپنے Telegram کلاؤڈ اسٹوریج میں۔ TeleNest صرف انہیں ڈرائیو کی طرح ترتیب دیتا ہے۔"},
+{q:"کیا TeleEndless میرا Telegram پاس ورڈ دیکھتا یا محفوظ کرتا ہے؟",a:"نہیں۔ پاس ورڈ صرف لاگ اِن مکمل کرنے کے لیے Telegram کو بھیجا جاتا ہے، کہیں محفوظ نہیں کیا جاتا۔"},
+{q:"میری فائلیں کہاں رہتی ہیں؟",a:"آپ کے اپنے Telegram کلاؤڈ اسٹوریج میں۔ TeleEndless صرف انہیں ڈرائیو کی طرح ترتیب دیتا ہے۔"},
 {q:"کیا نئے فون پر دوبارہ یہ سب کرنا ہوگا؟",a:"نئے فون پر دوبارہ لاگ اِن کرنا ہوگا۔ وہی API ID اور API Hash استعمال ہو سکتے ہیں، نیا ایپ بنانے کی ضرورت نہیں۔"}],
-foot:"TeleNest صارفین کے لیے بنایا گیا · Telegram کی آفیشل سائٹ: my.telegram.org · TeleNest ڈاؤن لوڈ: telenest.cloud"};
+foot:"TeleEndless صارفین کے لیے بنایا گیا · Telegram کی آفیشل سائٹ: my.telegram.org · TeleEndless ڈاؤن لوڈ: teleendless.com"};
 
-T.de={tag:"Anmelde-Tutorial",heroTitle:"In wenigen Minuten bei TeleNest anmelden",heroSub:"TeleNest braucht Ihre eigenen Telegram-API-Zugangsdaten. Das klingt technisch, dauert aber nur etwa zwei Minuten — folgen Sie einfach den Schritten.",needTitle:"Was Sie brauchen",need:["Ein Telegram-Konto","Ihr Handy mit installiertem Telegram","Etwa 2 Minuten"],stepsTitle:"Schritt für Schritt",stepLabel:"Schritt {n}",condBadge:"Nur wenn danach gefragt wird",steps:[{t:"Starte in TeleNest: tippe unten auf den Button",d:"Öffne TeleNest auf der Anmeldeseite. Fülle noch nichts aus — scrolle ganz nach unten und tippe auf “my.telegram.org öffnen” (roter Kreis). Dieser Button führt dich direkt zur offiziellen Telegram-Seite, wo die nächsten Schritte stattfinden."},
+T.de={tag:"Anmelde-Tutorial",heroTitle:"In wenigen Minuten bei TeleEndless anmelden",heroSub:"TeleEndless braucht Ihre eigenen Telegram-API-Zugangsdaten. Das klingt technisch, dauert aber nur etwa zwei Minuten — folgen Sie einfach den Schritten.",needTitle:"Was Sie brauchen",need:["Ein Telegram-Konto","Ihr Handy mit installiertem Telegram","Etwa 2 Minuten"],stepsTitle:"Schritt für Schritt",stepLabel:"Schritt {n}",condBadge:"Nur wenn danach gefragt wird",steps:[{t:"Starte in TeleEndless: tippe unten auf den Button",d:"Öffne TeleEndless auf der Anmeldeseite. Fülle noch nichts aus — scrolle ganz nach unten und tippe auf “my.telegram.org öffnen” (roter Kreis). Dieser Button führt dich direkt zur offiziellen Telegram-Seite, wo die nächsten Schritte stattfinden."},
 {t:"my.telegram.org öffnen",d:"Öffnen Sie my.telegram.org im Browser und geben Sie die Telefonnummer Ihres Telegram-Kontos mit Ländervorwahl ein."},
 {t:"Code in Telegram erhalten",d:"Der Bestätigungscode kommt nicht per SMS, sondern direkt in Ihre Telegram-App. Öffnen Sie Telegram und suchen Sie die Dienstbenachrichtigung."},
 {t:"Web-Anmeldecode finden",d:"Die Nachricht heißt „Web login code“. Der rote Kreis zeigt genau, wo der Code steht. Teilen Sie diesen Code mit niemandem."},
 {t:"Code eingeben und anmelden",d:"Geben Sie den Code auf der Website ein und tippen Sie auf „Sign in“. Ist der Code abgelaufen, tippen Sie auf „Resend“ und verwenden Sie den neuen."},
 {t:"API-Entwicklertools öffnen",d:"Nach der Anmeldung sehen Sie die Seite „Your Telegram Core“. Tippen Sie neben „API development tools“ auf „Open“ (roter Kreis)."},
 {t:"api_id und api_hash kopieren",d:"Kopieren Sie App api_id und App api_hash von der Seite Ihrer App. Noch keine App? Erstellen Sie zuerst eine — ein beliebiger App title und Short name reichen, der Rest ist optional."},
-{t:"In TeleNest einfügen",d:"Fügen Sie auf der TeleNest-Anmeldeseite API ID, API Hash und dieselbe Telefonnummer ein. Tippen Sie dann auf „Next“."},
-{t:"App-Anmeldecode eingeben",d:"Telegram schickt jetzt einen Zahlencode an Ihre App. Geben Sie ihn in TeleNest ein und bestätigen Sie. Der rote Kreis zeigt, wo der Code ankommt."},
-{t:"Nur wenn danach gefragt wird: Ihr Telegram-Passwort",d:"Falls Ihr Telegram-Konto ein Passwort hat, erscheint dieser Bildschirm. Geben Sie hier Ihr eigenes Telegram-Passwort ein — es ist kein neues Passwort, und TeleNest hat kein eigenes Passwort. Falls Sie nie eines festgelegt haben, erscheint dieser Schritt gar nicht.",cond:true}],
-doneTitle:"Fertig — Ihr Speicher ist bereit",doneText:"TeleNest ist jetzt mit Ihrem Telegram-Konto verbunden. Ihre Dateien, Fotos und Videos liegen in Ihrem eigenen Telegram-Speicher.",safetyTitle:"Halten Sie dies geheim",safety:["Ihr api_hash ist ein geheimer Schlüssel. Schicken Sie ihn niemandem und veröffentlichen Sie ihn nirgends.","Anmeldecodes laufen nach wenigen Minuten ab und funktionieren nur einmal. Niemand von Telegram wird Sie je nach einem Code fragen.","Die Codes und Werte in den Screenshots sind bearbeitete Beispiele, keine echten Zugangsdaten."],faqTitle:"Häufige Fragen",faq:[
+{t:"In TeleEndless einfügen",d:"Fügen Sie auf der TeleEndless-Anmeldeseite API ID, API Hash und dieselbe Telefonnummer ein. Tippen Sie dann auf „Next“."},
+{t:"App-Anmeldecode eingeben",d:"Telegram schickt jetzt einen Zahlencode an Ihre App. Geben Sie ihn in TeleEndless ein und bestätigen Sie. Der rote Kreis zeigt, wo der Code ankommt."},
+{t:"Nur wenn danach gefragt wird: Ihr Telegram-Passwort",d:"Falls Ihr Telegram-Konto ein Passwort hat, erscheint dieser Bildschirm. Geben Sie hier Ihr eigenes Telegram-Passwort ein — es ist kein neues Passwort, und TeleEndless hat kein eigenes Passwort. Falls Sie nie eines festgelegt haben, erscheint dieser Schritt gar nicht.",cond:true}],
+doneTitle:"Fertig — Ihr Speicher ist bereit",doneText:"TeleEndless ist jetzt mit Ihrem Telegram-Konto verbunden. Ihre Dateien, Fotos und Videos liegen in Ihrem eigenen Telegram-Speicher.",safetyTitle:"Halten Sie dies geheim",safety:["Ihr api_hash ist ein geheimer Schlüssel. Schicken Sie ihn niemandem und veröffentlichen Sie ihn nirgends.","Anmeldecodes laufen nach wenigen Minuten ab und funktionieren nur einmal. Niemand von Telegram wird Sie je nach einem Code fragen.","Die Codes und Werte in den Screenshots sind bearbeitete Beispiele, keine echten Zugangsdaten."],faqTitle:"Häufige Fragen",faq:[
 {q:"Warum kommt der Code in Telegram an und nicht per SMS?",a:"Weil Sie sich auf Telegrams eigener Entwicklerseite anmelden — der Code kommt daher als Telegram-Nachricht. Öffnen Sie die App und prüfen Sie die Dienstbenachrichtigungen."},
 {q:"Ich habe keine App auf my.telegram.org. Was tun?",a:"Erstellen Sie eine neue Anwendung. Ein beliebiger App title und Short name genügen, zum Beispiel „My Drive“ und „mydrive“. Der Rest ist optional."},
 {q:"Es erscheint ein Passwort-Bildschirm. Habe ich etwas falsch gemacht?",a:"Nein. Das ist Telegrams Zwei-Schritt-Verifizierung. Sie erscheint nur, wenn Sie früher schon ein Passwort für Ihr Telegram-Konto festgelegt haben. Geben Sie genau dieses Passwort ein."},
 {q:"Ich sehe eine Anmeldung, die nicht von mir stammt. Was tun?",a:"Öffnen Sie Telegram, gehen Sie zu Einstellungen → Geräte und beenden Sie die Sitzung, die Sie nicht kennen. Ändern Sie danach Ihr Passwort."},
-{q:"Sieht oder speichert TeleNest mein Telegram-Passwort?",a:"Nein. Es wird nur an Telegram gesendet, um die Anmeldung abzuschließen, und nie gespeichert."},
-{q:"Wo werden meine Dateien gespeichert?",a:"In deinem eigenen Telegram-Cloudspeicher. TeleNest ist nur die App, die sie wie ein Drive ordnet."},
+{q:"Sieht oder speichert TeleEndless mein Telegram-Passwort?",a:"Nein. Es wird nur an Telegram gesendet, um die Anmeldung abzuschließen, und nie gespeichert."},
+{q:"Wo werden meine Dateien gespeichert?",a:"In deinem eigenen Telegram-Cloudspeicher. TeleEndless ist nur die App, die sie wie ein Drive ordnet."},
 {q:"Muss ich das auf einem neuen Handy wiederholen?",a:"Du meldest dich auf dem neuen Handy neu an. Du kannst dieselbe API ID und denselben API Hash verwenden, eine neue App ist nicht nötig."}],
-foot:"Gemacht für TeleNest-Nutzer · Offizielle Telegram-Seite: my.telegram.org · TeleNest-Download: telenest.cloud"};
+foot:"Gemacht für TeleEndless-Nutzer · Offizielle Telegram-Seite: my.telegram.org · TeleEndless-Download: teleendless.com"};
 
-T.zh={tag:"登录教程",heroTitle:"几分钟内登录 TeleNest",heroSub:"TeleNest 需要你自己的 Telegram API 凭证。听起来有点技术，但只要两分钟左右，跟着下面的步骤走就行。",needTitle:"你需要准备",need:["一个 Telegram 账号","装有 Telegram 的手机","大约 2 分钟"],stepsTitle:"跟着步骤做",stepLabel:"第{n}步",condBadge:"只有被问到时",steps:[{t:"从 TeleNest 开始 — 点击底部的按钮",d:"打开 TeleNest 的登录页面。先不要填写任何内容 — 滑到最底部，点击 “打开 my.telegram.org”（红圈）。该按钮会直接带你到 Telegram 官方网站，接下来的步骤都在那里完成。"},
+T.zh={tag:"登录教程",heroTitle:"几分钟内登录 TeleEndless",heroSub:"TeleEndless 需要你自己的 Telegram API 凭证。听起来有点技术，但只要两分钟左右，跟着下面的步骤走就行。",needTitle:"你需要准备",need:["一个 Telegram 账号","装有 Telegram 的手机","大约 2 分钟"],stepsTitle:"跟着步骤做",stepLabel:"第{n}步",condBadge:"只有被问到时",steps:[{t:"从 TeleEndless 开始 — 点击底部的按钮",d:"打开 TeleEndless 的登录页面。先不要填写任何内容 — 滑到最底部，点击 “打开 my.telegram.org”（红圈）。该按钮会直接带你到 Telegram 官方网站，接下来的步骤都在那里完成。"},
 {t:"打开 my.telegram.org",d:"在浏览器里打开 my.telegram.org，输入你的 Telegram 账号手机号，记得加国家区号。"},
 {t:"在 Telegram 里收验证码",d:"确认码不会发短信，而是直接发到你的 Telegram 应用里。打开 Telegram，找到服务通知。"},
 {t:"找到网页登录码",d:"这条消息叫 “Web login code”。红圈标出了验证码所在的位置。千万不要把这个码告诉任何人。"},
 {t:"输入验证码并登录",d:"把验证码填到网站上，点 “Sign in”。如果验证码过期了，点 “Resend” 用新的。"},
 {t:"打开 API 开发工具",d:"登录后会看到 “Your Telegram Core” 页面。在 “API development tools” 旁边点击 “Open”（红圈）。"},
 {t:"复制 api_id 和 api_hash",d:"在应用页面复制你的 App api_id 和 App api_hash。还没有应用？先创建一个，随便填个 App title 和 Short name 就行，其他可以留空。"},
-{t:"粘贴到 TeleNest 里",d:"在 TeleNest 登录页面，粘贴 API ID、API Hash 和同一个手机号，然后点 “Next”。"},
-{t:"输入应用登录码",d:"这时 Telegram 会往你的应用里发一个数字验证码。在 TeleNest 里输入并确认，红圈标出了验证码发到哪里。"},
-{t:"只有被问到时：你的 Telegram 密码",d:"如果你的 Telegram 账号设过密码，就会出这个界面。在这里输入你自己的 Telegram 密码就好，这不是什么新密码，TeleNest 本身也没有单独的密码。如果你从来没设过密码，这一步根本不会出现。",cond:true}],
-doneTitle:"搞定，你的网盘已经就绪",doneText:"TeleNest 已经连上了你的 Telegram 账号。你的文件、照片和视频都会存在你自己的 Telegram 空间里。",safetyTitle:"这些一定要保密",safety:["你的 api_hash 是一把密钥。不要发给任何人，也不要公开发到网上。","登录码几分钟就过期，而且只能用一次。Telegram 的任何人都绝对不会找你要验证码。","截图里的验证码和数值都是处理过的示例，不是真实凭证。"],faqTitle:"常见问题",faq:[
+{t:"粘贴到 TeleEndless 里",d:"在 TeleEndless 登录页面，粘贴 API ID、API Hash 和同一个手机号，然后点 “Next”。"},
+{t:"输入应用登录码",d:"这时 Telegram 会往你的应用里发一个数字验证码。在 TeleEndless 里输入并确认，红圈标出了验证码发到哪里。"},
+{t:"只有被问到时：你的 Telegram 密码",d:"如果你的 Telegram 账号设过密码，就会出这个界面。在这里输入你自己的 Telegram 密码就好，这不是什么新密码，TeleEndless 本身也没有单独的密码。如果你从来没设过密码，这一步根本不会出现。",cond:true}],
+doneTitle:"搞定，你的网盘已经就绪",doneText:"TeleEndless 已经连上了你的 Telegram 账号。你的文件、照片和视频都会存在你自己的 Telegram 空间里。",safetyTitle:"这些一定要保密",safety:["你的 api_hash 是一把密钥。不要发给任何人，也不要公开发到网上。","登录码几分钟就过期，而且只能用一次。Telegram 的任何人都绝对不会找你要验证码。","截图里的验证码和数值都是处理过的示例，不是真实凭证。"],faqTitle:"常见问题",faq:[
 {q:"为什么验证码发到 Telegram，而不是短信？",a:"因为你登录的是 Telegram 自己的开发者网站，所以验证码是以 Telegram 消息的形式发来的。打开应用，看看服务通知就行。"},
 {q:"我在 my.telegram.org 上还没有应用，怎么办？",a:"新建一个应用。App title 和 Short name 随便填就行，比如 “My Drive” 和 “mydrive”，其他都是可选的。"},
 {q:"出现了密码界面，是不是我做错了？",a:"没有。这就是 Telegram 的两步验证。只有你以前给 Telegram 账号设过密码时才会出现，输入原来那个密码就行。"},
 {q:"我看到一个不是我登录的记录，怎么办？",a:"打开 Telegram，进设置 → 设备，把不认识的会话结束掉，然后再改一下密码。"},
-{q:"TeleNest 会看到或保存我的 Telegram 密码吗？",a:"不会。密码只会发给 Telegram 来完成登录，不会被保存。"},
-{q:"我的文件存在哪里？",a:"存在你自己的 Telegram 云存储里。TeleNest 只是把它们像网盘一样整理显示的应用。"},
+{q:"TeleEndless 会看到或保存我的 Telegram 密码吗？",a:"不会。密码只会发给 Telegram 来完成登录，不会被保存。"},
+{q:"我的文件存在哪里？",a:"存在你自己的 Telegram 云存储里。TeleEndless 只是把它们像网盘一样整理显示的应用。"},
 {q:"换新手机要重新做一遍吗？",a:"在新手机上重新登录即可。可以继续使用同一组 API ID 和 API Hash，不用再新建应用。"}],
-foot:"为 TeleNest 用户制作 · Telegram 官网：my.telegram.org · TeleNest 下载：telenest.cloud"};
+foot:"为 TeleEndless 用户制作 · Telegram 官网：my.telegram.org · TeleEndless 下载：teleendless.com"};
 var X={};
 X.en={
-start:"Start with step 1",openTg:"Open my.telegram.org",download:"Download TeleNest",
+start:"Start with step 1",openTg:"Open my.telegram.org",download:"Download TeleEndless",
 pills:["About 2 minutes","Free","10 steps with pictures"],
-goalTitle:"You need two codes",goalText:"You copy these two values from Telegram’s official website into TeleNest. The steps below show exactly where they are.",idHint:"digits only",hashHint:"32 letters and digits",
+goalTitle:"You need two codes",goalText:"You copy these two values from Telegram’s official website into TeleEndless. The steps below show exactly where they are.",idHint:"digits only",hashHint:"32 letters and digits",
 prev:"Back",next:"Next",progress:"Step {n} of {total}",zoomHint:"Tap a picture to see it bigger",
 nav:["Steps","About","Help","Security","FAQ"],
 themeTitle:"Appearance",themes:["Auto","Light","Dark"],langTitle:"Language",close:"Close",
-aboutTitle:"What is TeleNest?",aboutSub:"TeleNest turns your Telegram account into a cloud drive. Your files go straight to your own Telegram account — not to a TeleNest server.",
+aboutTitle:"What is TeleEndless?",aboutSub:"TeleEndless turns your Telegram account into a cloud drive. Your files go straight to your own Telegram account — not to a TeleEndless server.",
 features:[
 {t:"Drive with folders",d:"Upload, sort into folders, star, search and share files, like a normal cloud drive."},
 {t:"Gallery backup",d:"Backs up the photos and videos on your phone in original quality. It never deletes anything from your phone."},
@@ -603,29 +606,29 @@ help:[
 {q:"The code from my.telegram.org does not arrive",a:"It comes as a message in the Telegram app (chat “Telegram”), not by SMS. Check that the phone number has the right country code. Wait a minute, then tap “Resend”."},
 {q:"my.telegram.org says “too many tries”",a:"Telegram blocks new attempts for a while. Wait a few hours (sometimes until the next day), then try again once, slowly and carefully."},
 {q:"“ERROR” when creating the app",a:"A common my.telegram.org problem. Turn off any VPN or ad blocker, try another browser or mobile data instead of Wi-Fi, use a short App title and Short name with English letters only, and try again later."},
-{q:"TeleNest does not accept the API ID or API Hash",a:"Copy them again with the copy buttons. The API ID has only digits, the API Hash has 32 letters and digits. There must be no space before or after."},
+{q:"TeleEndless does not accept the API ID or API Hash",a:"Copy them again with the copy buttons. The API ID has only digits, the API Hash has 32 letters and digits. There must be no space before or after."},
 {q:"The phone number is not accepted",a:"Pick your country in the list, then type the number without the first 0. Example for Bangladesh: +880, then 17XXXXXXXX."},
-{q:"The login code for TeleNest does not arrive",a:"Look in the Telegram app on your other device, in the chat “Telegram”. If you are not logged in to Telegram anywhere, it may come by SMS. Wait before asking for a new code."},
+{q:"The login code for TeleEndless does not arrive",a:"Look in the Telegram app on your other device, in the chat “Telegram”. If you are not logged in to Telegram anywhere, it may come by SMS. Wait before asking for a new code."},
 {q:"“Please wait” or “too many attempts”",a:"Telegram limits how often you can try. Wait the time shown, then try once more. Trying again and again makes the wait longer."},
-{q:"I forgot my Telegram password",a:"TeleNest cannot see or reset it. In the Telegram app open Settings › Privacy and Security › Two-Step Verification and tap “Forgot password”. Telegram sends a reset link to your recovery email."}],
+{q:"I forgot my Telegram password",a:"TeleEndless cannot see or reset it. In the Telegram app open Settings › Privacy and Security › Two-Step Verification and tap “Forgot password”. Telegram sends a reset link to your recovery email."}],
 secTitle:"Security in detail",secSub:"What is safe, and what you must keep to yourself.",
 sec:[
 {t:"What the API ID and Hash are",d:"They tell Telegram which app is connecting. They are not your password, and on their own they cannot open your account: every login also needs a code from your Telegram app."},
-{t:"Keep the API Hash private",d:"Do not post it online or send it to anyone. Copy it only into TeleNest."},
-{t:"Login codes are only for you",d:"Telegram and TeleNest will never ask you for a login code. Anyone who has a fresh code can log in as you."},
-{t:"Your password stays with Telegram",d:"TeleNest sends your Two-Step Verification password only to Telegram to finish the login and never saves it."},
-{t:"See and end sessions",d:"In Telegram, Settings › Devices lists every login, TeleNest too. You can end any session there at any time."},
-{t:"Download only from the official site",d:"Get TeleNest only from telenest.cloud. Android refuses an update that was not signed with the same key as your installed app."}],
-footNote:"TeleNest is not made by Telegram. Telegram is a trademark of its owners.",top:"Back to top"};
+{t:"Keep the API Hash private",d:"Do not post it online or send it to anyone. Copy it only into TeleEndless."},
+{t:"Login codes are only for you",d:"Telegram and TeleEndless will never ask you for a login code. Anyone who has a fresh code can log in as you."},
+{t:"Your password stays with Telegram",d:"TeleEndless sends your Two-Step Verification password only to Telegram to finish the login and never saves it."},
+{t:"See and end sessions",d:"In Telegram, Settings › Devices lists every login, TeleEndless too. You can end any session there at any time."},
+{t:"Download only from the official site",d:"Get TeleEndless only from teleendless.com. Android refuses an update that was not signed with the same key as your installed app."}],
+footNote:"TeleEndless is not made by Telegram. Telegram is a trademark of its owners.",top:"Back to top"};
 
 X.bn={
-start:"ধাপ ১ থেকে শুরু করুন",openTg:"my.telegram.org খুলুন",download:"TeleNest ডাউনলোড",
+start:"ধাপ ১ থেকে শুরু করুন",openTg:"my.telegram.org খুলুন",download:"TeleEndless ডাউনলোড",
 pills:["মাত্র ২ মিনিট","ফ্রি","ছবিসহ ১০টি ধাপ"],
-goalTitle:"আপনার লাগবে দুটি কোড",goalText:"এই দুটি তথ্য Telegram-এর অফিসিয়াল ওয়েবসাইট থেকে কপি করে TeleNest-এ বসাবেন। কোথায় পাবেন, নিচের ধাপগুলোতে ঠিকঠাক দেখানো আছে।",idHint:"শুধু সংখ্যা",hashHint:"৩২টি অক্ষর ও সংখ্যা",
+goalTitle:"আপনার লাগবে দুটি কোড",goalText:"এই দুটি তথ্য Telegram-এর অফিসিয়াল ওয়েবসাইট থেকে কপি করে TeleEndless-এ বসাবেন। কোথায় পাবেন, নিচের ধাপগুলোতে ঠিকঠাক দেখানো আছে।",idHint:"শুধু সংখ্যা",hashHint:"৩২টি অক্ষর ও সংখ্যা",
 prev:"আগে",next:"পরে",progress:"ধাপ {n} / {total}",zoomHint:"ছবিতে চাপ দিলে বড় করে দেখা যাবে",
 nav:["ধাপ","পরিচিতি","সমাধান","নিরাপত্তা","প্রশ্ন"],
 themeTitle:"থিম",themes:["অটো","লাইট","ডার্ক"],langTitle:"ভাষা",close:"বন্ধ",
-aboutTitle:"TeleNest কী?",aboutSub:"TeleNest আপনার Telegram অ্যাকাউন্টকে একটি ক্লাউড ড্রাইভ বানিয়ে দেয়। আপনার ফাইল সরাসরি আপনার নিজের Telegram অ্যাকাউন্টে যায় — কোনো TeleNest সার্ভারে নয়।",
+aboutTitle:"TeleEndless কী?",aboutSub:"TeleEndless আপনার Telegram অ্যাকাউন্টকে একটি ক্লাউড ড্রাইভ বানিয়ে দেয়। আপনার ফাইল সরাসরি আপনার নিজের Telegram অ্যাকাউন্টে যায় — কোনো TeleEndless সার্ভারে নয়।",
 features:[
 {t:"ফোল্ডারসহ ড্রাইভ",d:"ফাইল আপলোড, ফোল্ডারে সাজানো, স্টার, খোঁজা আর শেয়ার — সাধারণ ক্লাউড ড্রাইভের মতোই।"},
 {t:"গ্যালারি ব্যাকআপ",d:"ফোনের ছবি আর ভিডিও আসল কোয়ালিটিতে ব্যাকআপ রাখে। ফোন থেকে কখনো কিছু মুছে না।"},
@@ -638,28 +641,28 @@ help:[
 {q:"my.telegram.org-এর কোড আসছে না",a:"কোডটি SMS-এ নয়, Telegram অ্যাপে মেসেজ হিসেবে আসে (“Telegram” নামের চ্যাটে)। ফোন নাম্বারে কান্ট্রি কোড ঠিক আছে কি না দেখুন। এক মিনিট অপেক্ষা করে “Resend” চাপুন।"},
 {q:"my.telegram.org বলছে “too many tries”",a:"Telegram কিছুক্ষণের জন্য নতুন চেষ্টা বন্ধ করে দিয়েছে। কয়েক ঘণ্টা (কখনো পরের দিন পর্যন্ত) অপেক্ষা করে আবার একবার ধীরে ধীরে চেষ্টা করুন।"},
 {q:"অ্যাপ বানানোর সময় “ERROR” আসছে",a:"এটা my.telegram.org-এর পরিচিত সমস্যা। VPN বা অ্যাড ব্লকার বন্ধ করুন, অন্য ব্রাউজার বা Wi-Fi-এর বদলে মোবাইল ডাটা দিয়ে চেষ্টা করুন, App title আর Short name ছোট করে শুধু ইংরেজি অক্ষরে দিন, আর কিছুক্ষণ পরে আবার চেষ্টা করুন।"},
-{q:"TeleNest API ID বা API Hash নিচ্ছে না",a:"কপি বাটন দিয়ে আবার কপি করুন। API ID-তে শুধু সংখ্যা থাকে, API Hash-এ ৩২টি অক্ষর ও সংখ্যা। আগে বা পরে কোনো ফাঁকা জায়গা থাকা যাবে না।"},
+{q:"TeleEndless API ID বা API Hash নিচ্ছে না",a:"কপি বাটন দিয়ে আবার কপি করুন। API ID-তে শুধু সংখ্যা থাকে, API Hash-এ ৩২টি অক্ষর ও সংখ্যা। আগে বা পরে কোনো ফাঁকা জায়গা থাকা যাবে না।"},
 {q:"ফোন নাম্বার নিচ্ছে না",a:"তালিকা থেকে দেশ বেছে নিন, তারপর নাম্বারের শুরুর 0 বাদ দিয়ে লিখুন। বাংলাদেশের উদাহরণ: +880, তারপর 17XXXXXXXX।"},
-{q:"TeleNest-এর লগইন কোড আসছে না",a:"আপনার অন্য ডিভাইসের Telegram অ্যাপে “Telegram” নামের চ্যাটে দেখুন। কোথাও Telegram লগইন করা না থাকলে কোড SMS-এ আসতে পারে। নতুন কোড চাওয়ার আগে একটু অপেক্ষা করুন।"},
+{q:"TeleEndless-এর লগইন কোড আসছে না",a:"আপনার অন্য ডিভাইসের Telegram অ্যাপে “Telegram” নামের চ্যাটে দেখুন। কোথাও Telegram লগইন করা না থাকলে কোড SMS-এ আসতে পারে। নতুন কোড চাওয়ার আগে একটু অপেক্ষা করুন।"},
 {q:"“Please wait” বা “too many attempts” দেখাচ্ছে",a:"Telegram একটানা চেষ্টা সীমিত করে। যত সময় দেখাচ্ছে তত সময় অপেক্ষা করে আবার একবার চেষ্টা করুন। বারবার চেষ্টা করলে অপেক্ষার সময় আরও বাড়ে।"},
-{q:"Telegram পাসওয়ার্ড ভুলে গেছি",a:"TeleNest এটা দেখতে বা রিসেট করতে পারে না। Telegram অ্যাপে Settings › Privacy and Security › Two-Step Verification খুলে “Forgot password” চাপুন। Telegram আপনার রিকভারি ইমেইলে রিসেট লিংক পাঠাবে।"}],
+{q:"Telegram পাসওয়ার্ড ভুলে গেছি",a:"TeleEndless এটা দেখতে বা রিসেট করতে পারে না। Telegram অ্যাপে Settings › Privacy and Security › Two-Step Verification খুলে “Forgot password” চাপুন। Telegram আপনার রিকভারি ইমেইলে রিসেট লিংক পাঠাবে।"}],
 secTitle:"নিরাপত্তা বিস্তারিত",secSub:"কোনটা নিরাপদ, আর কোনটা শুধু নিজের কাছে রাখতে হবে।",
 sec:[
 {t:"API ID আর Hash কী",d:"এগুলো Telegram-কে জানায় কোন অ্যাপ যুক্ত হচ্ছে। এগুলো আপনার পাসওয়ার্ড নয়, আর শুধু এগুলো দিয়ে আপনার অ্যাকাউন্টে ঢোকা যায় না: প্রতিবার লগইনে Telegram অ্যাপে আসা কোডও লাগে।"},
-{t:"API Hash গোপন রাখুন",d:"অনলাইনে পোস্ট করবেন না, কাউকে পাঠাবেন না। শুধু TeleNest-এ কপি করে বসান।"},
-{t:"লগইন কোড শুধু আপনার জন্য",d:"Telegram বা TeleNest কখনো আপনার কাছে লগইন কোড চাইবে না। নতুন কোড যার কাছে থাকবে, সে আপনার নামে লগইন করতে পারবে।"},
-{t:"পাসওয়ার্ড থাকে Telegram-এর কাছে",d:"TeleNest আপনার Two-Step Verification পাসওয়ার্ড শুধু লগইন শেষ করতে Telegram-এ পাঠায়, কোথাও সেভ করে না।"},
-{t:"সেশন দেখুন ও বন্ধ করুন",d:"Telegram-এ Settings › Devices-এ সব লগইন দেখা যায়, TeleNest-ও। সেখান থেকে যেকোনো সময় যেকোনো সেশন বন্ধ করতে পারবেন।"},
-{t:"শুধু অফিসিয়াল সাইট থেকে ডাউনলোড",d:"TeleNest শুধু telenest.cloud থেকে নিন। ইনস্টল করা অ্যাপের মতো একই key দিয়ে সাইন না করা আপডেট Android নিজেই নেয় না।"}],
-footNote:"TeleNest Telegram-এর তৈরি নয়। Telegram তার মালিকদের ট্রেডমার্ক।",top:"উপরে যান"};
+{t:"API Hash গোপন রাখুন",d:"অনলাইনে পোস্ট করবেন না, কাউকে পাঠাবেন না। শুধু TeleEndless-এ কপি করে বসান।"},
+{t:"লগইন কোড শুধু আপনার জন্য",d:"Telegram বা TeleEndless কখনো আপনার কাছে লগইন কোড চাইবে না। নতুন কোড যার কাছে থাকবে, সে আপনার নামে লগইন করতে পারবে।"},
+{t:"পাসওয়ার্ড থাকে Telegram-এর কাছে",d:"TeleEndless আপনার Two-Step Verification পাসওয়ার্ড শুধু লগইন শেষ করতে Telegram-এ পাঠায়, কোথাও সেভ করে না।"},
+{t:"সেশন দেখুন ও বন্ধ করুন",d:"Telegram-এ Settings › Devices-এ সব লগইন দেখা যায়, TeleEndless-ও। সেখান থেকে যেকোনো সময় যেকোনো সেশন বন্ধ করতে পারবেন।"},
+{t:"শুধু অফিসিয়াল সাইট থেকে ডাউনলোড",d:"TeleEndless শুধু teleendless.com থেকে নিন। ইনস্টল করা অ্যাপের মতো একই key দিয়ে সাইন না করা আপডেট Android নিজেই নেয় না।"}],
+footNote:"TeleEndless Telegram-এর তৈরি নয়। Telegram তার মালিকদের ট্রেডমার্ক।",top:"উপরে যান"};
 X.hi={
-start:"स्टेप 1 से शुरू करें",openTg:"my.telegram.org खोलें",download:"TeleNest डाउनलोड करें",
+start:"स्टेप 1 से शुरू करें",openTg:"my.telegram.org खोलें",download:"TeleEndless डाउनलोड करें",
 pills:["लगभग 2 मिनट","मुफ़्त","तस्वीरों के साथ 10 स्टेप"],
-goalTitle:"आपको दो कोड चाहिए",goalText:"ये दो चीज़ें आप Telegram की आधिकारिक वेबसाइट से कॉपी करके TeleNest में डालेंगे। नीचे के स्टेप ठीक-ठीक दिखाते हैं कि ये कहाँ मिलेंगी।",idHint:"सिर्फ़ अंक",hashHint:"32 अक्षर और अंक",
+goalTitle:"आपको दो कोड चाहिए",goalText:"ये दो चीज़ें आप Telegram की आधिकारिक वेबसाइट से कॉपी करके TeleEndless में डालेंगे। नीचे के स्टेप ठीक-ठीक दिखाते हैं कि ये कहाँ मिलेंगी।",idHint:"सिर्फ़ अंक",hashHint:"32 अक्षर और अंक",
 prev:"पीछे",next:"आगे",progress:"स्टेप {n} / {total}",zoomHint:"बड़ा देखने के लिए तस्वीर पर टैप करें",
 nav:["स्टेप","परिचय","मदद","सुरक्षा","सवाल"],
 themeTitle:"थीम",themes:["ऑटो","लाइट","डार्क"],langTitle:"भाषा",close:"बंद करें",
-aboutTitle:"TeleNest क्या है?",aboutSub:"TeleNest आपके Telegram अकाउंट को क्लाउड ड्राइव बना देता है। आपकी फ़ाइलें सीधे आपके अपने Telegram अकाउंट में जाती हैं — किसी TeleNest सर्वर पर नहीं।",
+aboutTitle:"TeleEndless क्या है?",aboutSub:"TeleEndless आपके Telegram अकाउंट को क्लाउड ड्राइव बना देता है। आपकी फ़ाइलें सीधे आपके अपने Telegram अकाउंट में जाती हैं — किसी TeleEndless सर्वर पर नहीं।",
 features:[
 {t:"फ़ोल्डर वाली ड्राइव",d:"फ़ाइलें अपलोड करें, फ़ोल्डर में रखें, स्टार करें, खोजें और शेयर करें — आम क्लाउड ड्राइव की तरह।"},
 {t:"गैलरी बैकअप",d:"फ़ोन की फ़ोटो और वीडियो का ओरिजिनल क्वालिटी में बैकअप लेता है। फ़ोन से कभी कुछ नहीं मिटाता।"},
@@ -672,29 +675,29 @@ help:[
 {q:"my.telegram.org का कोड नहीं आ रहा",a:"कोड SMS से नहीं, Telegram ऐप में मैसेज के रूप में आता है (“Telegram” चैट में)। देखें कि फ़ोन नंबर में सही कंट्री कोड है। एक मिनट रुककर “Resend” दबाएँ।"},
 {q:"my.telegram.org “too many tries” कह रहा है",a:"Telegram ने कुछ समय के लिए नई कोशिशें रोक दी हैं। कुछ घंटे (कभी-कभी अगले दिन तक) रुकें, फिर एक बार ध्यान से कोशिश करें।"},
 {q:"ऐप बनाते समय “ERROR”",a:"यह my.telegram.org की आम समस्या है। VPN या ऐड ब्लॉकर बंद करें, दूसरा ब्राउज़र या Wi-Fi की जगह मोबाइल डेटा आज़माएँ, App title और Short name छोटे और सिर्फ़ अंग्रेज़ी अक्षरों में रखें, और थोड़ी देर बाद फिर कोशिश करें।"},
-{q:"TeleNest API ID या API Hash नहीं ले रहा",a:"कॉपी बटन से दोबारा कॉपी करें। API ID में सिर्फ़ अंक होते हैं, API Hash में 32 अक्षर और अंक। आगे या पीछे कोई स्पेस नहीं होना चाहिए।"},
+{q:"TeleEndless API ID या API Hash नहीं ले रहा",a:"कॉपी बटन से दोबारा कॉपी करें। API ID में सिर्फ़ अंक होते हैं, API Hash में 32 अक्षर और अंक। आगे या पीछे कोई स्पेस नहीं होना चाहिए।"},
 {q:"फ़ोन नंबर नहीं ले रहा",a:"सूची से अपना देश चुनें, फिर नंबर शुरू का 0 हटाकर लिखें। भारत का उदाहरण: +91, फिर 98XXXXXXXX।"},
-{q:"TeleNest का लॉगिन कोड नहीं आ रहा",a:"अपने दूसरे डिवाइस के Telegram ऐप में “Telegram” चैट देखें। अगर Telegram कहीं लॉग इन नहीं है, तो कोड SMS से आ सकता है। नया कोड माँगने से पहले थोड़ा रुकें।"},
+{q:"TeleEndless का लॉगिन कोड नहीं आ रहा",a:"अपने दूसरे डिवाइस के Telegram ऐप में “Telegram” चैट देखें। अगर Telegram कहीं लॉग इन नहीं है, तो कोड SMS से आ सकता है। नया कोड माँगने से पहले थोड़ा रुकें।"},
 {q:"“Please wait” या “too many attempts”",a:"Telegram कोशिशों की गिनती सीमित रखता है। दिखाया गया समय रुकें, फिर एक बार कोशिश करें। बार-बार कोशिश करने से इंतज़ार और बढ़ता है।"},
-{q:"मैं अपना Telegram पासवर्ड भूल गया",a:"TeleNest इसे न देख सकता है न रीसेट कर सकता है। Telegram ऐप में Settings › Privacy and Security › Two-Step Verification खोलकर “Forgot password” दबाएँ। Telegram आपके रिकवरी ईमेल पर रीसेट लिंक भेजेगा।"}],
+{q:"मैं अपना Telegram पासवर्ड भूल गया",a:"TeleEndless इसे न देख सकता है न रीसेट कर सकता है। Telegram ऐप में Settings › Privacy and Security › Two-Step Verification खोलकर “Forgot password” दबाएँ। Telegram आपके रिकवरी ईमेल पर रीसेट लिंक भेजेगा।"}],
 secTitle:"सुरक्षा विस्तार से",secSub:"क्या सुरक्षित है, और क्या सिर्फ़ अपने पास रखना है।",
 sec:[
 {t:"API ID और Hash क्या हैं",d:"ये Telegram को बताते हैं कि कौन-सा ऐप जुड़ रहा है। ये आपका पासवर्ड नहीं हैं, और अकेले इनसे आपका अकाउंट नहीं खुलता: हर लॉगिन में Telegram ऐप का कोड भी चाहिए।"},
-{t:"API Hash निजी रखें",d:"इसे ऑनलाइन पोस्ट न करें, किसी को न भेजें। सिर्फ़ TeleNest में कॉपी करें।"},
-{t:"लॉगिन कोड सिर्फ़ आपके लिए",d:"Telegram और TeleNest कभी आपसे लॉगिन कोड नहीं माँगेंगे। जिसके पास ताज़ा कोड है, वह आपके नाम से लॉग इन कर सकता है।"},
-{t:"पासवर्ड Telegram के पास रहता है",d:"TeleNest आपका Two-Step Verification पासवर्ड सिर्फ़ लॉगिन पूरा करने के लिए Telegram को भेजता है और कहीं सेव नहीं करता।"},
-{t:"सेशन देखें और बंद करें",d:"Telegram में Settings › Devices में हर लॉगिन दिखता है, TeleNest भी। वहाँ से कभी भी कोई भी सेशन बंद कर सकते हैं।"},
-{t:"सिर्फ़ आधिकारिक साइट से डाउनलोड करें",d:"TeleNest सिर्फ़ telenest.cloud से लें। जो अपडेट आपके इंस्टॉल ऐप वाली key से साइन न हो, उसे Android ख़ुद मना कर देता है।"}],
-footNote:"TeleNest को Telegram ने नहीं बनाया है। Telegram उसके मालिकों का ट्रेडमार्क है।",top:"ऊपर जाएँ"};
+{t:"API Hash निजी रखें",d:"इसे ऑनलाइन पोस्ट न करें, किसी को न भेजें। सिर्फ़ TeleEndless में कॉपी करें।"},
+{t:"लॉगिन कोड सिर्फ़ आपके लिए",d:"Telegram और TeleEndless कभी आपसे लॉगिन कोड नहीं माँगेंगे। जिसके पास ताज़ा कोड है, वह आपके नाम से लॉग इन कर सकता है।"},
+{t:"पासवर्ड Telegram के पास रहता है",d:"TeleEndless आपका Two-Step Verification पासवर्ड सिर्फ़ लॉगिन पूरा करने के लिए Telegram को भेजता है और कहीं सेव नहीं करता।"},
+{t:"सेशन देखें और बंद करें",d:"Telegram में Settings › Devices में हर लॉगिन दिखता है, TeleEndless भी। वहाँ से कभी भी कोई भी सेशन बंद कर सकते हैं।"},
+{t:"सिर्फ़ आधिकारिक साइट से डाउनलोड करें",d:"TeleEndless सिर्फ़ teleendless.com से लें। जो अपडेट आपके इंस्टॉल ऐप वाली key से साइन न हो, उसे Android ख़ुद मना कर देता है।"}],
+footNote:"TeleEndless को Telegram ने नहीं बनाया है। Telegram उसके मालिकों का ट्रेडमार्क है।",top:"ऊपर जाएँ"};
 
 X.es={
-start:"Empezar por el paso 1",openTg:"Abrir my.telegram.org",download:"Descargar TeleNest",
+start:"Empezar por el paso 1",openTg:"Abrir my.telegram.org",download:"Descargar TeleEndless",
 pills:["Unos 2 minutos","Gratis","10 pasos con imágenes"],
-goalTitle:"Necesitas dos códigos",goalText:"Copiarás estos dos valores del sitio oficial de Telegram a TeleNest. Los pasos de abajo muestran exactamente dónde están.",idHint:"solo números",hashHint:"32 letras y números",
+goalTitle:"Necesitas dos códigos",goalText:"Copiarás estos dos valores del sitio oficial de Telegram a TeleEndless. Los pasos de abajo muestran exactamente dónde están.",idHint:"solo números",hashHint:"32 letras y números",
 prev:"Atrás",next:"Siguiente",progress:"Paso {n} de {total}",zoomHint:"Toca una imagen para verla más grande",
 nav:["Pasos","Qué es","Ayuda","Seguridad","Preguntas"],
 themeTitle:"Apariencia",themes:["Auto","Claro","Oscuro"],langTitle:"Idioma",close:"Cerrar",
-aboutTitle:"¿Qué es TeleNest?",aboutSub:"TeleNest convierte tu cuenta de Telegram en un drive en la nube. Tus archivos van directamente a tu propia cuenta de Telegram, no a un servidor de TeleNest.",
+aboutTitle:"¿Qué es TeleEndless?",aboutSub:"TeleEndless convierte tu cuenta de Telegram en un drive en la nube. Tus archivos van directamente a tu propia cuenta de Telegram, no a un servidor de TeleEndless.",
 features:[
 {t:"Drive con carpetas",d:"Sube, ordena en carpetas, marca con estrella, busca y comparte archivos, como en cualquier drive."},
 {t:"Copia de la galería",d:"Guarda las fotos y vídeos del teléfono en calidad original. Nunca borra nada de tu teléfono."},
@@ -707,29 +710,29 @@ help:[
 {q:"No llega el código de my.telegram.org",a:"Llega como mensaje en la app de Telegram (chat “Telegram”), no por SMS. Comprueba que el número tenga el prefijo de país correcto. Espera un minuto y toca “Resend”."},
 {q:"my.telegram.org dice “too many tries”",a:"Telegram bloquea nuevos intentos durante un tiempo. Espera unas horas (a veces hasta el día siguiente) y vuelve a intentarlo una sola vez, con calma."},
 {q:"“ERROR” al crear la app",a:"Es un problema habitual de my.telegram.org. Desactiva la VPN o el bloqueador de anuncios, prueba otro navegador o datos móviles en lugar de Wi-Fi, usa un App title y Short name cortos solo con letras inglesas y vuelve a intentarlo más tarde."},
-{q:"TeleNest no acepta el API ID o el API Hash",a:"Cópialos otra vez con los botones de copiar. El API ID tiene solo números; el API Hash, 32 letras y números. No debe haber espacios antes ni después."},
+{q:"TeleEndless no acepta el API ID o el API Hash",a:"Cópialos otra vez con los botones de copiar. El API ID tiene solo números; el API Hash, 32 letras y números. No debe haber espacios antes ni después."},
 {q:"No acepta el número de teléfono",a:"Elige tu país en la lista y escribe el número sin el 0 inicial. Ejemplo de España: +34 y después 6XXXXXXXX."},
-{q:"No llega el código de inicio de sesión de TeleNest",a:"Mira en la app de Telegram de tu otro dispositivo, en el chat “Telegram”. Si no tienes Telegram abierto en ningún sitio, puede llegar por SMS. Espera antes de pedir otro código."},
+{q:"No llega el código de inicio de sesión de TeleEndless",a:"Mira en la app de Telegram de tu otro dispositivo, en el chat “Telegram”. Si no tienes Telegram abierto en ningún sitio, puede llegar por SMS. Espera antes de pedir otro código."},
 {q:"“Please wait” o “too many attempts”",a:"Telegram limita cuántas veces puedes intentarlo. Espera el tiempo indicado y prueba una vez más. Insistir hace que la espera sea más larga."},
-{q:"Olvidé mi contraseña de Telegram",a:"TeleNest no puede verla ni restablecerla. En la app de Telegram abre Settings › Privacy and Security › Two-Step Verification y toca “Forgot password”. Telegram envía un enlace a tu correo de recuperación."}],
+{q:"Olvidé mi contraseña de Telegram",a:"TeleEndless no puede verla ni restablecerla. En la app de Telegram abre Settings › Privacy and Security › Two-Step Verification y toca “Forgot password”. Telegram envía un enlace a tu correo de recuperación."}],
 secTitle:"Seguridad en detalle",secSub:"Qué es seguro y qué debes guardar solo para ti.",
 sec:[
 {t:"Qué son el API ID y el Hash",d:"Le dicen a Telegram qué app se conecta. No son tu contraseña y por sí solos no abren tu cuenta: cada inicio de sesión necesita además un código de tu app de Telegram."},
-{t:"Mantén privado el API Hash",d:"No lo publiques ni se lo envíes a nadie. Cópialo solo en TeleNest."},
-{t:"Los códigos son solo para ti",d:"Ni Telegram ni TeleNest te pedirán nunca un código de inicio de sesión. Quien tenga un código reciente puede entrar como tú."},
-{t:"Tu contraseña se queda en Telegram",d:"TeleNest envía tu contraseña de verificación en dos pasos solo a Telegram para terminar el inicio de sesión y nunca la guarda."},
-{t:"Ver y cerrar sesiones",d:"En Telegram, Settings › Devices muestra cada sesión, también TeleNest. Puedes cerrar cualquiera en cualquier momento."},
-{t:"Descarga solo del sitio oficial",d:"Consigue TeleNest solo en telenest.cloud. Android rechaza una actualización que no esté firmada con la misma clave que tu app instalada."}],
-footNote:"TeleNest no está hecho por Telegram. Telegram es una marca de sus propietarios.",top:"Volver arriba"};
+{t:"Mantén privado el API Hash",d:"No lo publiques ni se lo envíes a nadie. Cópialo solo en TeleEndless."},
+{t:"Los códigos son solo para ti",d:"Ni Telegram ni TeleEndless te pedirán nunca un código de inicio de sesión. Quien tenga un código reciente puede entrar como tú."},
+{t:"Tu contraseña se queda en Telegram",d:"TeleEndless envía tu contraseña de verificación en dos pasos solo a Telegram para terminar el inicio de sesión y nunca la guarda."},
+{t:"Ver y cerrar sesiones",d:"En Telegram, Settings › Devices muestra cada sesión, también TeleEndless. Puedes cerrar cualquiera en cualquier momento."},
+{t:"Descarga solo del sitio oficial",d:"Consigue TeleEndless solo en teleendless.com. Android rechaza una actualización que no esté firmada con la misma clave que tu app instalada."}],
+footNote:"TeleEndless no está hecho por Telegram. Telegram es una marca de sus propietarios.",top:"Volver arriba"};
 
 X.fr={
-start:"Commencer par l’étape 1",openTg:"Ouvrir my.telegram.org",download:"Télécharger TeleNest",
+start:"Commencer par l’étape 1",openTg:"Ouvrir my.telegram.org",download:"Télécharger TeleEndless",
 pills:["Environ 2 minutes","Gratuit","10 étapes illustrées"],
-goalTitle:"Il vous faut deux codes",goalText:"Vous copiez ces deux valeurs du site officiel de Telegram dans TeleNest. Les étapes ci-dessous montrent exactement où les trouver.",idHint:"chiffres uniquement",hashHint:"32 lettres et chiffres",
+goalTitle:"Il vous faut deux codes",goalText:"Vous copiez ces deux valeurs du site officiel de Telegram dans TeleEndless. Les étapes ci-dessous montrent exactement où les trouver.",idHint:"chiffres uniquement",hashHint:"32 lettres et chiffres",
 prev:"Retour",next:"Suivant",progress:"Étape {n} sur {total}",zoomHint:"Touchez une image pour l’agrandir",
 nav:["Étapes","À propos","Aide","Sécurité","FAQ"],
 themeTitle:"Apparence",themes:["Auto","Clair","Sombre"],langTitle:"Langue",close:"Fermer",
-aboutTitle:"Qu’est-ce que TeleNest ?",aboutSub:"TeleNest transforme votre compte Telegram en drive dans le cloud. Vos fichiers vont directement dans votre propre compte Telegram, pas sur un serveur TeleNest.",
+aboutTitle:"Qu’est-ce que TeleEndless ?",aboutSub:"TeleEndless transforme votre compte Telegram en drive dans le cloud. Vos fichiers vont directement dans votre propre compte Telegram, pas sur un serveur TeleEndless.",
 features:[
 {t:"Drive avec dossiers",d:"Envoyez, rangez dans des dossiers, ajoutez des étoiles, cherchez et partagez des fichiers, comme dans un drive classique."},
 {t:"Sauvegarde de la galerie",d:"Sauvegarde les photos et vidéos du téléphone en qualité d’origine. Ne supprime jamais rien du téléphone."},
@@ -742,28 +745,28 @@ help:[
 {q:"Le code de my.telegram.org n’arrive pas",a:"Il arrive comme message dans l’application Telegram (discussion « Telegram »), pas par SMS. Vérifiez l’indicatif du pays. Attendez une minute puis touchez « Resend »."},
 {q:"my.telegram.org indique « too many tries »",a:"Telegram bloque les nouvelles tentatives pendant un moment. Attendez quelques heures (parfois jusqu’au lendemain), puis réessayez une seule fois, calmement."},
 {q:"« ERROR » en créant l’application",a:"Problème courant de my.telegram.org. Coupez le VPN ou le bloqueur de pubs, essayez un autre navigateur ou les données mobiles au lieu du Wi-Fi, utilisez un App title et un Short name courts en lettres latines seulement, et réessayez plus tard."},
-{q:"TeleNest refuse l’API ID ou l’API Hash",a:"Copiez-les à nouveau avec les boutons de copie. L’API ID ne contient que des chiffres, l’API Hash 32 lettres et chiffres. Aucun espace avant ni après."},
+{q:"TeleEndless refuse l’API ID ou l’API Hash",a:"Copiez-les à nouveau avec les boutons de copie. L’API ID ne contient que des chiffres, l’API Hash 32 lettres et chiffres. Aucun espace avant ni après."},
 {q:"Le numéro de téléphone est refusé",a:"Choisissez votre pays dans la liste, puis tapez le numéro sans le 0 du début. Exemple pour la France : +33, puis 6XXXXXXXX."},
-{q:"Le code de connexion de TeleNest n’arrive pas",a:"Regardez dans l’application Telegram de votre autre appareil, discussion « Telegram ». Si Telegram n’est connecté nulle part, il peut arriver par SMS. Attendez avant d’en demander un nouveau."},
+{q:"Le code de connexion de TeleEndless n’arrive pas",a:"Regardez dans l’application Telegram de votre autre appareil, discussion « Telegram ». Si Telegram n’est connecté nulle part, il peut arriver par SMS. Attendez avant d’en demander un nouveau."},
 {q:"« Please wait » ou « too many attempts »",a:"Telegram limite le nombre d’essais. Attendez le temps affiché, puis réessayez une fois. Insister rallonge l’attente."},
-{q:"J’ai oublié mon mot de passe Telegram",a:"TeleNest ne peut ni le voir ni le réinitialiser. Dans l’application Telegram, ouvrez Settings › Privacy and Security › Two-Step Verification et touchez « Forgot password ». Telegram envoie un lien à votre e-mail de récupération."}],
+{q:"J’ai oublié mon mot de passe Telegram",a:"TeleEndless ne peut ni le voir ni le réinitialiser. Dans l’application Telegram, ouvrez Settings › Privacy and Security › Two-Step Verification et touchez « Forgot password ». Telegram envoie un lien à votre e-mail de récupération."}],
 secTitle:"La sécurité en détail",secSub:"Ce qui est sûr, et ce que vous devez garder pour vous.",
 sec:[
 {t:"Ce que sont l’API ID et le Hash",d:"Ils indiquent à Telegram quelle application se connecte. Ce n’est pas votre mot de passe, et seuls ils n’ouvrent pas votre compte : chaque connexion demande aussi un code reçu dans Telegram."},
-{t:"Gardez l’API Hash privé",d:"Ne le publiez pas et ne l’envoyez à personne. Copiez-le uniquement dans TeleNest."},
-{t:"Les codes sont pour vous seul",d:"Ni Telegram ni TeleNest ne vous demanderont jamais un code de connexion. Quiconque a un code récent peut se connecter à votre place."},
-{t:"Votre mot de passe reste chez Telegram",d:"TeleNest envoie votre mot de passe de validation en deux étapes uniquement à Telegram pour terminer la connexion et ne l’enregistre jamais."},
-{t:"Voir et fermer les sessions",d:"Dans Telegram, Settings › Devices liste chaque connexion, TeleNest compris. Vous pouvez y fermer n’importe quelle session à tout moment."},
-{t:"Téléchargez seulement sur le site officiel",d:"Prenez TeleNest uniquement sur telenest.cloud. Android refuse une mise à jour qui n’est pas signée avec la même clé que l’application installée."}],
-footNote:"TeleNest n’est pas édité par Telegram. Telegram est une marque de ses propriétaires.",top:"Haut de page"};
+{t:"Gardez l’API Hash privé",d:"Ne le publiez pas et ne l’envoyez à personne. Copiez-le uniquement dans TeleEndless."},
+{t:"Les codes sont pour vous seul",d:"Ni Telegram ni TeleEndless ne vous demanderont jamais un code de connexion. Quiconque a un code récent peut se connecter à votre place."},
+{t:"Votre mot de passe reste chez Telegram",d:"TeleEndless envoie votre mot de passe de validation en deux étapes uniquement à Telegram pour terminer la connexion et ne l’enregistre jamais."},
+{t:"Voir et fermer les sessions",d:"Dans Telegram, Settings › Devices liste chaque connexion, TeleEndless compris. Vous pouvez y fermer n’importe quelle session à tout moment."},
+{t:"Téléchargez seulement sur le site officiel",d:"Prenez TeleEndless uniquement sur teleendless.com. Android refuse une mise à jour qui n’est pas signée avec la même clé que l’application installée."}],
+footNote:"TeleEndless n’est pas édité par Telegram. Telegram est une marque de ses propriétaires.",top:"Haut de page"};
 X.ar={
-start:"ابدأ بالخطوة 1",openTg:"فتح my.telegram.org",download:"تنزيل TeleNest",
+start:"ابدأ بالخطوة 1",openTg:"فتح my.telegram.org",download:"تنزيل TeleEndless",
 pills:["حوالي دقيقتين","مجاني","10 خطوات بالصور"],
-goalTitle:"تحتاج إلى رمزين",goalText:"ستنسخ هاتين القيمتين من موقع Telegram الرسمي إلى TeleNest. توضح الخطوات التالية مكانهما بالضبط.",idHint:"أرقام فقط",hashHint:"32 حرفًا ورقمًا",
+goalTitle:"تحتاج إلى رمزين",goalText:"ستنسخ هاتين القيمتين من موقع Telegram الرسمي إلى TeleEndless. توضح الخطوات التالية مكانهما بالضبط.",idHint:"أرقام فقط",hashHint:"32 حرفًا ورقمًا",
 prev:"السابق",next:"التالي",progress:"الخطوة {n} من {total}",zoomHint:"اضغط على الصورة لتكبيرها",
 nav:["الخطوات","التعريف","المساعدة","الأمان","الأسئلة"],
 themeTitle:"المظهر",themes:["تلقائي","فاتح","داكن"],langTitle:"اللغة",close:"إغلاق",
-aboutTitle:"ما هو TeleNest؟",aboutSub:"يحوّل TeleNest حساب Telegram الخاص بك إلى مساحة تخزين سحابية. تذهب ملفاتك مباشرة إلى حسابك على Telegram — وليس إلى خادم TeleNest.",
+aboutTitle:"ما هو TeleEndless؟",aboutSub:"يحوّل TeleEndless حساب Telegram الخاص بك إلى مساحة تخزين سحابية. تذهب ملفاتك مباشرة إلى حسابك على Telegram — وليس إلى خادم TeleEndless.",
 features:[
 {t:"درايف بمجلدات",d:"ارفع الملفات ورتّبها في مجلدات وميّزها بنجمة وابحث عنها وشاركها، مثل أي درايف سحابي."},
 {t:"نسخ احتياطي للمعرض",d:"ينسخ صور ومقاطع الهاتف بجودتها الأصلية. لا يحذف أي شيء من هاتفك أبدًا."},
@@ -776,29 +779,29 @@ help:[
 {q:"رمز my.telegram.org لا يصل",a:"يصل كرسالة داخل تطبيق Telegram (محادثة “Telegram”) وليس عبر SMS. تأكد من رمز الدولة في رقم الهاتف. انتظر دقيقة ثم اضغط “Resend”."},
 {q:"يظهر “too many tries” في my.telegram.org",a:"أوقف Telegram المحاولات الجديدة لفترة. انتظر بضع ساعات (أحيانًا حتى اليوم التالي) ثم حاول مرة واحدة بهدوء."},
 {q:"يظهر “ERROR” عند إنشاء التطبيق",a:"مشكلة شائعة في my.telegram.org. أوقف VPN أو مانع الإعلانات، وجرّب متصفحًا آخر أو بيانات الهاتف بدل Wi-Fi، واكتب App title و Short name قصيرين بحروف إنجليزية فقط، ثم حاول لاحقًا."},
-{q:"TeleNest لا يقبل API ID أو API Hash",a:"انسخهما من جديد بأزرار النسخ. يتكون API ID من أرقام فقط، و API Hash من 32 حرفًا ورقمًا. يجب ألا توجد مسافة قبلهما أو بعدهما."},
+{q:"TeleEndless لا يقبل API ID أو API Hash",a:"انسخهما من جديد بأزرار النسخ. يتكون API ID من أرقام فقط، و API Hash من 32 حرفًا ورقمًا. يجب ألا توجد مسافة قبلهما أو بعدهما."},
 {q:"رقم الهاتف غير مقبول",a:"اختر دولتك من القائمة ثم اكتب الرقم بدون الصفر الأول. مثال من مصر: ‎+20 ثم 10XXXXXXXX."},
-{q:"رمز تسجيل الدخول إلى TeleNest لا يصل",a:"افتح تطبيق Telegram على جهازك الآخر وانظر في محادثة “Telegram”. إذا لم تكن مسجّلًا في Telegram في أي مكان، فقد يصل عبر SMS. انتظر قبل طلب رمز جديد."},
+{q:"رمز تسجيل الدخول إلى TeleEndless لا يصل",a:"افتح تطبيق Telegram على جهازك الآخر وانظر في محادثة “Telegram”. إذا لم تكن مسجّلًا في Telegram في أي مكان، فقد يصل عبر SMS. انتظر قبل طلب رمز جديد."},
 {q:"يظهر “Please wait” أو “too many attempts”",a:"يحدّ Telegram من عدد المحاولات. انتظر المدة المعروضة ثم حاول مرة أخرى. تكرار المحاولة يطيل الانتظار."},
-{q:"نسيت كلمة مرور Telegram",a:"لا يستطيع TeleNest رؤيتها أو إعادة تعيينها. في تطبيق Telegram افتح Settings › Privacy and Security › Two-Step Verification واضغط “Forgot password”. سيرسل Telegram رابطًا إلى بريد الاسترداد."}],
+{q:"نسيت كلمة مرور Telegram",a:"لا يستطيع TeleEndless رؤيتها أو إعادة تعيينها. في تطبيق Telegram افتح Settings › Privacy and Security › Two-Step Verification واضغط “Forgot password”. سيرسل Telegram رابطًا إلى بريد الاسترداد."}],
 secTitle:"الأمان بالتفصيل",secSub:"ما هو آمن، وما يجب أن تحتفظ به لنفسك.",
 sec:[
 {t:"ما هما API ID و Hash",d:"يخبران Telegram بالتطبيق الذي يتصل. ليسا كلمة مرورك، ولا يفتحان حسابك وحدهما: كل تسجيل دخول يحتاج أيضًا إلى رمز يصل إلى تطبيق Telegram."},
-{t:"أبقِ API Hash سرًا",d:"لا تنشره على الإنترنت ولا ترسله لأحد. انسخه إلى TeleNest فقط."},
-{t:"رموز الدخول لك وحدك",d:"لن يطلب منك Telegram ولا TeleNest رمز دخول أبدًا. من يملك رمزًا جديدًا يستطيع الدخول باسمك."},
-{t:"كلمة المرور تبقى عند Telegram",d:"يرسل TeleNest كلمة مرور التحقق بخطوتين إلى Telegram فقط لإكمال تسجيل الدخول ولا يحفظها أبدًا."},
-{t:"اعرض الجلسات وأنهِها",d:"في Telegram تعرض Settings › Devices كل جلسة، بما فيها TeleNest. يمكنك إنهاء أي جلسة في أي وقت."},
-{t:"نزّل من الموقع الرسمي فقط",d:"احصل على TeleNest من telenest.cloud فقط. يرفض Android أي تحديث غير موقّع بالمفتاح نفسه الذي وُقّع به تطبيقك المثبّت."}],
-footNote:"TeleNest ليس من صنع Telegram. Telegram علامة تجارية لأصحابها.",top:"إلى الأعلى"};
+{t:"أبقِ API Hash سرًا",d:"لا تنشره على الإنترنت ولا ترسله لأحد. انسخه إلى TeleEndless فقط."},
+{t:"رموز الدخول لك وحدك",d:"لن يطلب منك Telegram ولا TeleEndless رمز دخول أبدًا. من يملك رمزًا جديدًا يستطيع الدخول باسمك."},
+{t:"كلمة المرور تبقى عند Telegram",d:"يرسل TeleEndless كلمة مرور التحقق بخطوتين إلى Telegram فقط لإكمال تسجيل الدخول ولا يحفظها أبدًا."},
+{t:"اعرض الجلسات وأنهِها",d:"في Telegram تعرض Settings › Devices كل جلسة، بما فيها TeleEndless. يمكنك إنهاء أي جلسة في أي وقت."},
+{t:"نزّل من الموقع الرسمي فقط",d:"احصل على TeleEndless من teleendless.com فقط. يرفض Android أي تحديث غير موقّع بالمفتاح نفسه الذي وُقّع به تطبيقك المثبّت."}],
+footNote:"TeleEndless ليس من صنع Telegram. Telegram علامة تجارية لأصحابها.",top:"إلى الأعلى"};
 
 X.pt={
-start:"Começar pelo passo 1",openTg:"Abrir my.telegram.org",download:"Baixar o TeleNest",
+start:"Começar pelo passo 1",openTg:"Abrir my.telegram.org",download:"Baixar o TeleEndless",
 pills:["Uns 2 minutos","Grátis","10 passos com imagens"],
-goalTitle:"Você precisa de dois códigos",goalText:"Você copia estes dois valores do site oficial do Telegram para o TeleNest. Os passos abaixo mostram exatamente onde eles ficam.",idHint:"só números",hashHint:"32 letras e números",
+goalTitle:"Você precisa de dois códigos",goalText:"Você copia estes dois valores do site oficial do Telegram para o TeleEndless. Os passos abaixo mostram exatamente onde eles ficam.",idHint:"só números",hashHint:"32 letras e números",
 prev:"Voltar",next:"Próximo",progress:"Passo {n} de {total}",zoomHint:"Toque numa imagem para ampliar",
 nav:["Passos","Sobre","Ajuda","Segurança","Dúvidas"],
 themeTitle:"Aparência",themes:["Auto","Claro","Escuro"],langTitle:"Idioma",close:"Fechar",
-aboutTitle:"O que é o TeleNest?",aboutSub:"O TeleNest transforma sua conta do Telegram em um drive na nuvem. Seus arquivos vão direto para a sua própria conta do Telegram — não para um servidor do TeleNest.",
+aboutTitle:"O que é o TeleEndless?",aboutSub:"O TeleEndless transforma sua conta do Telegram em um drive na nuvem. Seus arquivos vão direto para a sua própria conta do Telegram — não para um servidor do TeleEndless.",
 features:[
 {t:"Drive com pastas",d:"Envie, organize em pastas, marque com estrela, pesquise e compartilhe arquivos, como em qualquer drive."},
 {t:"Backup da galeria",d:"Guarda as fotos e vídeos do celular na qualidade original. Nunca apaga nada do celular."},
@@ -811,29 +814,29 @@ help:[
 {q:"O código do my.telegram.org não chega",a:"Ele chega como mensagem no app do Telegram (conversa “Telegram”), não por SMS. Confira o código do país no número. Espere um minuto e toque em “Resend”."},
 {q:"O my.telegram.org diz “too many tries”",a:"O Telegram bloqueia novas tentativas por um tempo. Espere algumas horas (às vezes até o dia seguinte) e tente de novo uma vez, com calma."},
 {q:"“ERROR” ao criar o app",a:"Problema comum do my.telegram.org. Desligue VPN ou bloqueador de anúncios, tente outro navegador ou dados móveis em vez de Wi-Fi, use App title e Short name curtos só com letras do inglês e tente mais tarde."},
-{q:"O TeleNest não aceita o API ID ou o API Hash",a:"Copie de novo com os botões de copiar. O API ID tem só números; o API Hash, 32 letras e números. Não pode haver espaço antes nem depois."},
+{q:"O TeleEndless não aceita o API ID ou o API Hash",a:"Copie de novo com os botões de copiar. O API ID tem só números; o API Hash, 32 letras e números. Não pode haver espaço antes nem depois."},
 {q:"O número de telefone não é aceito",a:"Escolha seu país na lista e digite o número sem o 0 inicial. Exemplo do Brasil: +55 e depois 11XXXXXXXXX."},
-{q:"O código de login do TeleNest não chega",a:"Veja no app do Telegram do seu outro aparelho, na conversa “Telegram”. Se o Telegram não estiver conectado em lugar nenhum, ele pode chegar por SMS. Espere antes de pedir outro código."},
+{q:"O código de login do TeleEndless não chega",a:"Veja no app do Telegram do seu outro aparelho, na conversa “Telegram”. Se o Telegram não estiver conectado em lugar nenhum, ele pode chegar por SMS. Espere antes de pedir outro código."},
 {q:"“Please wait” ou “too many attempts”",a:"O Telegram limita quantas vezes você pode tentar. Espere o tempo indicado e tente mais uma vez. Insistir aumenta a espera."},
-{q:"Esqueci minha senha do Telegram",a:"O TeleNest não pode vê-la nem redefini-la. No app do Telegram abra Settings › Privacy and Security › Two-Step Verification e toque em “Forgot password”. O Telegram envia um link para o seu e-mail de recuperação."}],
+{q:"Esqueci minha senha do Telegram",a:"O TeleEndless não pode vê-la nem redefini-la. No app do Telegram abra Settings › Privacy and Security › Two-Step Verification e toque em “Forgot password”. O Telegram envia um link para o seu e-mail de recuperação."}],
 secTitle:"Segurança em detalhes",secSub:"O que é seguro e o que você deve guardar só para você.",
 sec:[
 {t:"O que são o API ID e o Hash",d:"Eles dizem ao Telegram qual app está se conectando. Não são sua senha e sozinhos não abrem sua conta: todo login também precisa de um código do app do Telegram."},
-{t:"Mantenha o API Hash privado",d:"Não publique nem envie para ninguém. Copie apenas para o TeleNest."},
-{t:"Códigos de login são só seus",d:"Nem o Telegram nem o TeleNest vão pedir um código de login. Quem tiver um código novo pode entrar como você."},
-{t:"Sua senha fica com o Telegram",d:"O TeleNest envia sua senha de verificação em duas etapas só ao Telegram para concluir o login e nunca a salva."},
-{t:"Ver e encerrar sessões",d:"No Telegram, Settings › Devices mostra cada login, inclusive o TeleNest. Você pode encerrar qualquer sessão quando quiser."},
-{t:"Baixe só do site oficial",d:"Pegue o TeleNest apenas em telenest.cloud. O Android recusa uma atualização que não foi assinada com a mesma chave do app instalado."}],
-footNote:"O TeleNest não é feito pelo Telegram. Telegram é uma marca de seus donos.",top:"Voltar ao topo"};
+{t:"Mantenha o API Hash privado",d:"Não publique nem envie para ninguém. Copie apenas para o TeleEndless."},
+{t:"Códigos de login são só seus",d:"Nem o Telegram nem o TeleEndless vão pedir um código de login. Quem tiver um código novo pode entrar como você."},
+{t:"Sua senha fica com o Telegram",d:"O TeleEndless envia sua senha de verificação em duas etapas só ao Telegram para concluir o login e nunca a salva."},
+{t:"Ver e encerrar sessões",d:"No Telegram, Settings › Devices mostra cada login, inclusive o TeleEndless. Você pode encerrar qualquer sessão quando quiser."},
+{t:"Baixe só do site oficial",d:"Pegue o TeleEndless apenas em teleendless.com. O Android recusa uma atualização que não foi assinada com a mesma chave do app instalado."}],
+footNote:"O TeleEndless não é feito pelo Telegram. Telegram é uma marca de seus donos.",top:"Voltar ao topo"};
 
 X.ru={
-start:"Начать с шага 1",openTg:"Открыть my.telegram.org",download:"Скачать TeleNest",
+start:"Начать с шага 1",openTg:"Открыть my.telegram.org",download:"Скачать TeleEndless",
 pills:["Около 2 минут","Бесплатно","10 шагов с картинками"],
-goalTitle:"Вам нужны два кода",goalText:"Эти два значения вы скопируете с официального сайта Telegram в TeleNest. Шаги ниже точно показывают, где они находятся.",idHint:"только цифры",hashHint:"32 буквы и цифры",
+goalTitle:"Вам нужны два кода",goalText:"Эти два значения вы скопируете с официального сайта Telegram в TeleEndless. Шаги ниже точно показывают, где они находятся.",idHint:"только цифры",hashHint:"32 буквы и цифры",
 prev:"Назад",next:"Далее",progress:"Шаг {n} из {total}",zoomHint:"Нажмите на картинку, чтобы увеличить",
 nav:["Шаги","О приложении","Помощь","Безопасность","Вопросы"],
 themeTitle:"Оформление",themes:["Авто","Светлая","Тёмная"],langTitle:"Язык",close:"Закрыть",
-aboutTitle:"Что такое TeleNest?",aboutSub:"TeleNest превращает ваш аккаунт Telegram в облачный диск. Файлы попадают прямо в ваш собственный аккаунт Telegram — не на сервер TeleNest.",
+aboutTitle:"Что такое TeleEndless?",aboutSub:"TeleEndless превращает ваш аккаунт Telegram в облачный диск. Файлы попадают прямо в ваш собственный аккаунт Telegram — не на сервер TeleEndless.",
 features:[
 {t:"Диск с папками",d:"Загружайте, раскладывайте по папкам, отмечайте звёздочкой, ищите и делитесь файлами — как в обычном облаке."},
 {t:"Резервная копия галереи",d:"Сохраняет фото и видео с телефона в исходном качестве. Никогда ничего не удаляет с телефона."},
@@ -846,28 +849,28 @@ help:[
 {q:"Не приходит код от my.telegram.org",a:"Он приходит сообщением в приложение Telegram (чат «Telegram»), а не по SMS. Проверьте код страны в номере. Подождите минуту и нажмите «Resend»."},
 {q:"my.telegram.org пишет «too many tries»",a:"Telegram на время блокирует новые попытки. Подождите несколько часов (иногда до следующего дня) и попробуйте ещё раз, спокойно и один раз."},
 {q:"«ERROR» при создании приложения",a:"Частая проблема my.telegram.org. Отключите VPN или блокировщик рекламы, попробуйте другой браузер или мобильный интернет вместо Wi-Fi, задайте короткие App title и Short name только латиницей и повторите позже."},
-{q:"TeleNest не принимает API ID или API Hash",a:"Скопируйте их заново кнопками копирования. API ID состоит только из цифр, API Hash — из 32 букв и цифр. Пробелов до и после быть не должно."},
+{q:"TeleEndless не принимает API ID или API Hash",a:"Скопируйте их заново кнопками копирования. API ID состоит только из цифр, API Hash — из 32 букв и цифр. Пробелов до и после быть не должно."},
 {q:"Не принимается номер телефона",a:"Выберите страну в списке и введите номер без начальной 8 или 0. Пример для России: +7, затем 9XXXXXXXXX."},
-{q:"Не приходит код входа в TeleNest",a:"Посмотрите в приложении Telegram на другом устройстве, в чате «Telegram». Если вы нигде не вошли в Telegram, код может прийти по SMS. Подождите, прежде чем просить новый код."},
+{q:"Не приходит код входа в TeleEndless",a:"Посмотрите в приложении Telegram на другом устройстве, в чате «Telegram». Если вы нигде не вошли в Telegram, код может прийти по SMS. Подождите, прежде чем просить новый код."},
 {q:"«Please wait» или «too many attempts»",a:"Telegram ограничивает число попыток. Подождите указанное время и попробуйте ещё раз. Частые попытки только увеличивают ожидание."},
-{q:"Я забыл пароль Telegram",a:"TeleNest не видит его и не может сбросить. В приложении Telegram откройте Settings › Privacy and Security › Two-Step Verification и нажмите «Forgot password». Telegram пришлёт ссылку на почту для восстановления."}],
+{q:"Я забыл пароль Telegram",a:"TeleEndless не видит его и не может сбросить. В приложении Telegram откройте Settings › Privacy and Security › Two-Step Verification и нажмите «Forgot password». Telegram пришлёт ссылку на почту для восстановления."}],
 secTitle:"Безопасность подробно",secSub:"Что безопасно, а что нужно держать при себе.",
 sec:[
 {t:"Что такое API ID и Hash",d:"Они сообщают Telegram, какое приложение подключается. Это не ваш пароль, и сами по себе они не открывают аккаунт: для каждого входа нужен ещё код из приложения Telegram."},
-{t:"Держите API Hash в секрете",d:"Не публикуйте его и никому не отправляйте. Копируйте только в TeleNest."},
-{t:"Коды входа только для вас",d:"Ни Telegram, ни TeleNest никогда не попросят у вас код входа. Тот, у кого есть свежий код, может войти под вашим именем."},
-{t:"Пароль остаётся у Telegram",d:"TeleNest отправляет пароль двухэтапной проверки только в Telegram, чтобы завершить вход, и нигде его не сохраняет."},
-{t:"Смотрите и завершайте сеансы",d:"В Telegram раздел Settings › Devices показывает каждый вход, включая TeleNest. Любой сеанс можно завершить в любой момент."},
-{t:"Скачивайте только с официального сайта",d:"Берите TeleNest только на telenest.cloud. Android отклонит обновление, подписанное не тем ключом, что установленное приложение."}],
-footNote:"TeleNest не создан Telegram. Telegram — товарный знак его владельцев.",top:"Наверх"};
+{t:"Держите API Hash в секрете",d:"Не публикуйте его и никому не отправляйте. Копируйте только в TeleEndless."},
+{t:"Коды входа только для вас",d:"Ни Telegram, ни TeleEndless никогда не попросят у вас код входа. Тот, у кого есть свежий код, может войти под вашим именем."},
+{t:"Пароль остаётся у Telegram",d:"TeleEndless отправляет пароль двухэтапной проверки только в Telegram, чтобы завершить вход, и нигде его не сохраняет."},
+{t:"Смотрите и завершайте сеансы",d:"В Telegram раздел Settings › Devices показывает каждый вход, включая TeleEndless. Любой сеанс можно завершить в любой момент."},
+{t:"Скачивайте только с официального сайта",d:"Берите TeleEndless только на teleendless.com. Android отклонит обновление, подписанное не тем ключом, что установленное приложение."}],
+footNote:"TeleEndless не создан Telegram. Telegram — товарный знак его владельцев.",top:"Наверх"};
 X.ur={
-start:"مرحلہ 1 سے شروع کریں",openTg:"my.telegram.org کھولیں",download:"TeleNest ڈاؤن لوڈ کریں",
+start:"مرحلہ 1 سے شروع کریں",openTg:"my.telegram.org کھولیں",download:"TeleEndless ڈاؤن لوڈ کریں",
 pills:["تقریباً 2 منٹ","مفت","تصاویر کے ساتھ 10 مراحل"],
-goalTitle:"آپ کو دو کوڈ چاہییں",goalText:"یہ دو چیزیں آپ Telegram کی سرکاری ویب سائٹ سے کاپی کر کے TeleNest میں ڈالیں گے۔ نیچے کے مراحل بالکل دکھاتے ہیں کہ یہ کہاں ملیں گی۔",idHint:"صرف ہندسے",hashHint:"32 حروف اور ہندسے",
+goalTitle:"آپ کو دو کوڈ چاہییں",goalText:"یہ دو چیزیں آپ Telegram کی سرکاری ویب سائٹ سے کاپی کر کے TeleEndless میں ڈالیں گے۔ نیچے کے مراحل بالکل دکھاتے ہیں کہ یہ کہاں ملیں گی۔",idHint:"صرف ہندسے",hashHint:"32 حروف اور ہندسے",
 prev:"پیچھے",next:"آگے",progress:"مرحلہ {n} از {total}",zoomHint:"بڑا دیکھنے کے لیے تصویر پر ٹیپ کریں",
 nav:["مراحل","تعارف","مدد","حفاظت","سوالات"],
 themeTitle:"تھیم",themes:["خودکار","لائٹ","ڈارک"],langTitle:"زبان",close:"بند کریں",
-aboutTitle:"TeleNest کیا ہے؟",aboutSub:"TeleNest آپ کے Telegram اکاؤنٹ کو کلاؤڈ ڈرائیو بنا دیتا ہے۔ آپ کی فائلیں سیدھی آپ کے اپنے Telegram اکاؤنٹ میں جاتی ہیں — کسی TeleNest سرور پر نہیں۔",
+aboutTitle:"TeleEndless کیا ہے؟",aboutSub:"TeleEndless آپ کے Telegram اکاؤنٹ کو کلاؤڈ ڈرائیو بنا دیتا ہے۔ آپ کی فائلیں سیدھی آپ کے اپنے Telegram اکاؤنٹ میں جاتی ہیں — کسی TeleEndless سرور پر نہیں۔",
 features:[
 {t:"فولڈرز والی ڈرائیو",d:"فائلیں اپ لوڈ کریں، فولڈرز میں رکھیں، اسٹار کریں، تلاش اور شیئر کریں — عام کلاؤڈ ڈرائیو کی طرح۔"},
 {t:"گیلری بیک اپ",d:"فون کی تصاویر اور ویڈیوز کا اصل کوالٹی میں بیک اپ لیتا ہے۔ فون سے کبھی کچھ نہیں مٹاتا۔"},
@@ -880,29 +883,29 @@ help:[
 {q:"my.telegram.org کا کوڈ نہیں آ رہا",a:"کوڈ SMS سے نہیں، Telegram ایپ میں پیغام کی صورت آتا ہے (“Telegram” چیٹ میں)۔ دیکھیں کہ نمبر میں درست کنٹری کوڈ ہے۔ ایک منٹ رک کر “Resend” دبائیں۔"},
 {q:"my.telegram.org “too many tries” کہہ رہا ہے",a:"Telegram نے کچھ دیر کے لیے نئی کوششیں روک دی ہیں۔ چند گھنٹے (کبھی اگلے دن تک) انتظار کریں، پھر ایک بار احتیاط سے کوشش کریں۔"},
 {q:"ایپ بناتے وقت “ERROR”",a:"یہ my.telegram.org کا عام مسئلہ ہے۔ VPN یا ایڈ بلاکر بند کریں، دوسرا براؤزر یا Wi-Fi کی جگہ موبائل ڈیٹا آزمائیں، App title اور Short name مختصر اور صرف انگریزی حروف میں رکھیں، اور کچھ دیر بعد پھر کوشش کریں۔"},
-{q:"TeleNest API ID یا API Hash قبول نہیں کر رہا",a:"کاپی بٹن سے دوبارہ کاپی کریں۔ API ID میں صرف ہندسے ہوتے ہیں، API Hash میں 32 حروف اور ہندسے۔ آگے یا پیچھے کوئی خالی جگہ نہ ہو۔"},
+{q:"TeleEndless API ID یا API Hash قبول نہیں کر رہا",a:"کاپی بٹن سے دوبارہ کاپی کریں۔ API ID میں صرف ہندسے ہوتے ہیں، API Hash میں 32 حروف اور ہندسے۔ آگے یا پیچھے کوئی خالی جگہ نہ ہو۔"},
 {q:"فون نمبر قبول نہیں ہو رہا",a:"فہرست سے اپنا ملک چنیں، پھر نمبر شروع کا 0 ہٹا کر لکھیں۔ پاکستان کی مثال: ‎+92 پھر 3XXXXXXXXX۔"},
-{q:"TeleNest کا لاگ اِن کوڈ نہیں آ رہا",a:"اپنے دوسرے ڈیوائس کی Telegram ایپ میں “Telegram” چیٹ دیکھیں۔ اگر Telegram کہیں لاگ اِن نہیں ہے تو کوڈ SMS سے آ سکتا ہے۔ نیا کوڈ مانگنے سے پہلے تھوڑا انتظار کریں۔"},
+{q:"TeleEndless کا لاگ اِن کوڈ نہیں آ رہا",a:"اپنے دوسرے ڈیوائس کی Telegram ایپ میں “Telegram” چیٹ دیکھیں۔ اگر Telegram کہیں لاگ اِن نہیں ہے تو کوڈ SMS سے آ سکتا ہے۔ نیا کوڈ مانگنے سے پہلے تھوڑا انتظار کریں۔"},
 {q:"“Please wait” یا “too many attempts”",a:"Telegram کوششوں کی تعداد محدود رکھتا ہے۔ دکھایا گیا وقت انتظار کریں، پھر ایک بار کوشش کریں۔ بار بار کوشش سے انتظار بڑھتا ہے۔"},
-{q:"میں اپنا Telegram پاس ورڈ بھول گیا",a:"TeleNest اسے نہ دیکھ سکتا ہے نہ ری سیٹ کر سکتا ہے۔ Telegram ایپ میں Settings › Privacy and Security › Two-Step Verification کھول کر “Forgot password” دبائیں۔ Telegram آپ کی ریکوری ای میل پر لنک بھیجے گا۔"}],
+{q:"میں اپنا Telegram پاس ورڈ بھول گیا",a:"TeleEndless اسے نہ دیکھ سکتا ہے نہ ری سیٹ کر سکتا ہے۔ Telegram ایپ میں Settings › Privacy and Security › Two-Step Verification کھول کر “Forgot password” دبائیں۔ Telegram آپ کی ریکوری ای میل پر لنک بھیجے گا۔"}],
 secTitle:"حفاظت تفصیل سے",secSub:"کیا محفوظ ہے، اور کیا صرف اپنے پاس رکھنا ہے۔",
 sec:[
 {t:"API ID اور Hash کیا ہیں",d:"یہ Telegram کو بتاتے ہیں کہ کون سی ایپ جڑ رہی ہے۔ یہ آپ کا پاس ورڈ نہیں، اور اکیلے ان سے اکاؤنٹ نہیں کھلتا: ہر لاگ اِن میں Telegram ایپ کا کوڈ بھی چاہیے۔"},
-{t:"API Hash نجی رکھیں",d:"اسے آن لائن پوسٹ نہ کریں، کسی کو نہ بھیجیں۔ صرف TeleNest میں کاپی کریں۔"},
-{t:"لاگ اِن کوڈ صرف آپ کے لیے",d:"Telegram یا TeleNest کبھی آپ سے لاگ اِن کوڈ نہیں مانگیں گے۔ جس کے پاس تازہ کوڈ ہو وہ آپ کے نام سے لاگ اِن کر سکتا ہے۔"},
-{t:"پاس ورڈ Telegram کے پاس رہتا ہے",d:"TeleNest آپ کا Two-Step Verification پاس ورڈ صرف لاگ اِن مکمل کرنے کے لیے Telegram کو بھیجتا ہے اور کہیں محفوظ نہیں کرتا۔"},
-{t:"سیشن دیکھیں اور بند کریں",d:"Telegram میں Settings › Devices میں ہر لاگ اِن نظر آتا ہے، TeleNest بھی۔ وہاں سے کسی بھی وقت کوئی بھی سیشن بند کر سکتے ہیں۔"},
-{t:"صرف سرکاری سائٹ سے ڈاؤن لوڈ کریں",d:"TeleNest صرف telenest.cloud سے لیں۔ جو اپ ڈیٹ انسٹال شدہ ایپ والی key سے سائن نہ ہو، Android اسے خود رد کر دیتا ہے۔"}],
-footNote:"TeleNest کو Telegram نے نہیں بنایا۔ Telegram اپنے مالکان کا ٹریڈ مارک ہے۔",top:"اوپر جائیں"};
+{t:"API Hash نجی رکھیں",d:"اسے آن لائن پوسٹ نہ کریں، کسی کو نہ بھیجیں۔ صرف TeleEndless میں کاپی کریں۔"},
+{t:"لاگ اِن کوڈ صرف آپ کے لیے",d:"Telegram یا TeleEndless کبھی آپ سے لاگ اِن کوڈ نہیں مانگیں گے۔ جس کے پاس تازہ کوڈ ہو وہ آپ کے نام سے لاگ اِن کر سکتا ہے۔"},
+{t:"پاس ورڈ Telegram کے پاس رہتا ہے",d:"TeleEndless آپ کا Two-Step Verification پاس ورڈ صرف لاگ اِن مکمل کرنے کے لیے Telegram کو بھیجتا ہے اور کہیں محفوظ نہیں کرتا۔"},
+{t:"سیشن دیکھیں اور بند کریں",d:"Telegram میں Settings › Devices میں ہر لاگ اِن نظر آتا ہے، TeleEndless بھی۔ وہاں سے کسی بھی وقت کوئی بھی سیشن بند کر سکتے ہیں۔"},
+{t:"صرف سرکاری سائٹ سے ڈاؤن لوڈ کریں",d:"TeleEndless صرف teleendless.com سے لیں۔ جو اپ ڈیٹ انسٹال شدہ ایپ والی key سے سائن نہ ہو، Android اسے خود رد کر دیتا ہے۔"}],
+footNote:"TeleEndless کو Telegram نے نہیں بنایا۔ Telegram اپنے مالکان کا ٹریڈ مارک ہے۔",top:"اوپر جائیں"};
 
 X.de={
-start:"Mit Schritt 1 beginnen",openTg:"my.telegram.org öffnen",download:"TeleNest herunterladen",
+start:"Mit Schritt 1 beginnen",openTg:"my.telegram.org öffnen",download:"TeleEndless herunterladen",
 pills:["Etwa 2 Minuten","Kostenlos","10 Schritte mit Bildern"],
-goalTitle:"Sie brauchen zwei Codes",goalText:"Diese zwei Werte kopieren Sie von der offiziellen Telegram-Website in TeleNest. Die Schritte unten zeigen genau, wo sie stehen.",idHint:"nur Ziffern",hashHint:"32 Buchstaben und Ziffern",
+goalTitle:"Sie brauchen zwei Codes",goalText:"Diese zwei Werte kopieren Sie von der offiziellen Telegram-Website in TeleEndless. Die Schritte unten zeigen genau, wo sie stehen.",idHint:"nur Ziffern",hashHint:"32 Buchstaben und Ziffern",
 prev:"Zurück",next:"Weiter",progress:"Schritt {n} von {total}",zoomHint:"Tippen Sie auf ein Bild, um es zu vergrößern",
 nav:["Schritte","Über","Hilfe","Sicherheit","FAQ"],
 themeTitle:"Darstellung",themes:["Auto","Hell","Dunkel"],langTitle:"Sprache",close:"Schließen",
-aboutTitle:"Was ist TeleNest?",aboutSub:"TeleNest macht Ihr Telegram-Konto zu einem Cloud-Speicher. Ihre Dateien gehen direkt in Ihr eigenes Telegram-Konto — nicht auf einen TeleNest-Server.",
+aboutTitle:"Was ist TeleEndless?",aboutSub:"TeleEndless macht Ihr Telegram-Konto zu einem Cloud-Speicher. Ihre Dateien gehen direkt in Ihr eigenes Telegram-Konto — nicht auf einen TeleEndless-Server.",
 features:[
 {t:"Drive mit Ordnern",d:"Hochladen, in Ordner sortieren, markieren, suchen und teilen — wie bei einem normalen Cloud-Speicher."},
 {t:"Galerie-Backup",d:"Sichert Fotos und Videos vom Handy in Originalqualität. Löscht nie etwas vom Handy."},
@@ -915,29 +918,29 @@ help:[
 {q:"Der Code von my.telegram.org kommt nicht an",a:"Er kommt als Nachricht in der Telegram-App (Chat „Telegram“), nicht per SMS. Prüfen Sie die Ländervorwahl der Nummer. Warten Sie eine Minute und tippen Sie auf „Resend“."},
 {q:"my.telegram.org meldet „too many tries“",a:"Telegram sperrt neue Versuche für eine Weile. Warten Sie ein paar Stunden (manchmal bis zum nächsten Tag) und versuchen Sie es dann einmal in Ruhe."},
 {q:"„ERROR“ beim Erstellen der App",a:"Ein bekanntes Problem von my.telegram.org. Schalten Sie VPN oder Werbeblocker aus, versuchen Sie einen anderen Browser oder mobile Daten statt WLAN, nehmen Sie einen kurzen App title und Short name nur mit lateinischen Buchstaben und versuchen Sie es später erneut."},
-{q:"TeleNest nimmt API ID oder API Hash nicht an",a:"Kopieren Sie beides erneut mit den Kopier-Buttons. Die API ID hat nur Ziffern, der API Hash 32 Buchstaben und Ziffern. Davor und danach darf kein Leerzeichen stehen."},
+{q:"TeleEndless nimmt API ID oder API Hash nicht an",a:"Kopieren Sie beides erneut mit den Kopier-Buttons. Die API ID hat nur Ziffern, der API Hash 32 Buchstaben und Ziffern. Davor und danach darf kein Leerzeichen stehen."},
 {q:"Die Telefonnummer wird nicht angenommen",a:"Wählen Sie Ihr Land in der Liste und geben Sie die Nummer ohne die führende 0 ein. Beispiel Deutschland: +49, dann 15XXXXXXXXX."},
-{q:"Der Anmeldecode für TeleNest kommt nicht an",a:"Schauen Sie in der Telegram-App auf Ihrem anderen Gerät im Chat „Telegram“. Sind Sie nirgends bei Telegram angemeldet, kann er per SMS kommen. Warten Sie, bevor Sie einen neuen Code anfordern."},
+{q:"Der Anmeldecode für TeleEndless kommt nicht an",a:"Schauen Sie in der Telegram-App auf Ihrem anderen Gerät im Chat „Telegram“. Sind Sie nirgends bei Telegram angemeldet, kann er per SMS kommen. Warten Sie, bevor Sie einen neuen Code anfordern."},
 {q:"„Please wait“ oder „too many attempts“",a:"Telegram begrenzt die Zahl der Versuche. Warten Sie die angezeigte Zeit und versuchen Sie es dann einmal. Häufiges Wiederholen verlängert die Wartezeit."},
-{q:"Ich habe mein Telegram-Passwort vergessen",a:"TeleNest kann es weder sehen noch zurücksetzen. Öffnen Sie in der Telegram-App Settings › Privacy and Security › Two-Step Verification und tippen Sie auf „Forgot password“. Telegram schickt einen Link an Ihre Wiederherstellungs-E-Mail."}],
+{q:"Ich habe mein Telegram-Passwort vergessen",a:"TeleEndless kann es weder sehen noch zurücksetzen. Öffnen Sie in der Telegram-App Settings › Privacy and Security › Two-Step Verification und tippen Sie auf „Forgot password“. Telegram schickt einen Link an Ihre Wiederherstellungs-E-Mail."}],
 secTitle:"Sicherheit im Detail",secSub:"Was sicher ist und was Sie für sich behalten müssen.",
 sec:[
 {t:"Was API ID und Hash sind",d:"Sie sagen Telegram, welche App sich verbindet. Sie sind nicht Ihr Passwort und öffnen allein nicht Ihr Konto: Jede Anmeldung braucht zusätzlich einen Code aus Ihrer Telegram-App."},
-{t:"API Hash geheim halten",d:"Nicht online posten und niemandem schicken. Nur in TeleNest kopieren."},
-{t:"Anmeldecodes nur für Sie",d:"Weder Telegram noch TeleNest fragen Sie je nach einem Anmeldecode. Wer einen frischen Code hat, kann sich als Sie anmelden."},
-{t:"Ihr Passwort bleibt bei Telegram",d:"TeleNest sendet Ihr Passwort der zweistufigen Bestätigung nur an Telegram, um die Anmeldung abzuschließen, und speichert es nie."},
-{t:"Sitzungen ansehen und beenden",d:"In Telegram zeigt Settings › Devices jede Anmeldung, auch TeleNest. Dort können Sie jede Sitzung jederzeit beenden."},
-{t:"Nur von der offiziellen Seite laden",d:"Laden Sie TeleNest nur von telenest.cloud. Android lehnt ein Update ab, das nicht mit demselben Schlüssel signiert ist wie die installierte App."}],
-footNote:"TeleNest stammt nicht von Telegram. Telegram ist eine Marke ihrer Inhaber.",top:"Nach oben"};
+{t:"API Hash geheim halten",d:"Nicht online posten und niemandem schicken. Nur in TeleEndless kopieren."},
+{t:"Anmeldecodes nur für Sie",d:"Weder Telegram noch TeleEndless fragen Sie je nach einem Anmeldecode. Wer einen frischen Code hat, kann sich als Sie anmelden."},
+{t:"Ihr Passwort bleibt bei Telegram",d:"TeleEndless sendet Ihr Passwort der zweistufigen Bestätigung nur an Telegram, um die Anmeldung abzuschließen, und speichert es nie."},
+{t:"Sitzungen ansehen und beenden",d:"In Telegram zeigt Settings › Devices jede Anmeldung, auch TeleEndless. Dort können Sie jede Sitzung jederzeit beenden."},
+{t:"Nur von der offiziellen Seite laden",d:"Laden Sie TeleEndless nur von teleendless.com. Android lehnt ein Update ab, das nicht mit demselben Schlüssel signiert ist wie die installierte App."}],
+footNote:"TeleEndless stammt nicht von Telegram. Telegram ist eine Marke ihrer Inhaber.",top:"Nach oben"};
 
 X.zh={
-start:"从第 1 步开始",openTg:"打开 my.telegram.org",download:"下载 TeleNest",
+start:"从第 1 步开始",openTg:"打开 my.telegram.org",download:"下载 TeleEndless",
 pills:["大约 2 分钟","免费","10 步图文教程"],
-goalTitle:"你需要两个代码",goalText:"你要把这两个值从 Telegram 官方网站复制到 TeleNest。下面的步骤会准确告诉你它们在哪里。",idHint:"只有数字",hashHint:"32 位字母和数字",
+goalTitle:"你需要两个代码",goalText:"你要把这两个值从 Telegram 官方网站复制到 TeleEndless。下面的步骤会准确告诉你它们在哪里。",idHint:"只有数字",hashHint:"32 位字母和数字",
 prev:"上一步",next:"下一步",progress:"第 {n} 步，共 {total} 步",zoomHint:"点图片可以放大查看",
 nav:["步骤","介绍","帮助","安全","问答"],
 themeTitle:"外观",themes:["自动","浅色","深色"],langTitle:"语言",close:"关闭",
-aboutTitle:"TeleNest 是什么？",aboutSub:"TeleNest 把你的 Telegram 账号变成云盘。你的文件直接存进你自己的 Telegram 账号，而不是 TeleNest 的服务器。",
+aboutTitle:"TeleEndless 是什么？",aboutSub:"TeleEndless 把你的 Telegram 账号变成云盘。你的文件直接存进你自己的 Telegram 账号，而不是 TeleEndless 的服务器。",
 features:[
 {t:"带文件夹的网盘",d:"上传、分文件夹、加星标、搜索和分享文件，和普通云盘一样。"},
 {t:"相册备份",d:"以原画质备份手机里的照片和视频，从不删除手机上的任何东西。"},
@@ -950,20 +953,20 @@ help:[
 {q:"收不到 my.telegram.org 的验证码",a:"验证码是以消息形式发到 Telegram 应用里（“Telegram” 对话），不是短信。检查号码的国家代码是否正确。等一分钟再点 “Resend”。"},
 {q:"my.telegram.org 提示 “too many tries”",a:"Telegram 暂时禁止了新的尝试。等几个小时（有时要到第二天），然后慢慢再试一次。"},
 {q:"创建应用时出现 “ERROR”",a:"这是 my.telegram.org 的常见问题。关掉 VPN 或广告拦截，换个浏览器或用移动数据代替 Wi-Fi，App title 和 Short name 用简短的纯英文字母，过一会儿再试。"},
-{q:"TeleNest 不接受 API ID 或 API Hash",a:"用复制按钮重新复制一次。API ID 只有数字，API Hash 是 32 位字母和数字。前后都不能有空格。"},
+{q:"TeleEndless 不接受 API ID 或 API Hash",a:"用复制按钮重新复制一次。API ID 只有数字，API Hash 是 32 位字母和数字。前后都不能有空格。"},
 {q:"手机号码不被接受",a:"在列表里选择你的国家，然后输入号码，不要带开头的 0。中国示例：+86，然后 13XXXXXXXXX。"},
-{q:"收不到 TeleNest 的登录码",a:"在你另一台设备的 Telegram 应用里查看 “Telegram” 对话。如果你哪里都没登录 Telegram，验证码可能会通过短信发来。重新获取之前先等一等。"},
+{q:"收不到 TeleEndless 的登录码",a:"在你另一台设备的 Telegram 应用里查看 “Telegram” 对话。如果你哪里都没登录 Telegram，验证码可能会通过短信发来。重新获取之前先等一等。"},
 {q:"提示 “Please wait” 或 “too many attempts”",a:"Telegram 会限制尝试次数。等提示的时间过去，再试一次。反复尝试只会让等待更久。"},
-{q:"我忘了 Telegram 密码",a:"TeleNest 看不到也无法重置它。在 Telegram 应用里打开 Settings › Privacy and Security › Two-Step Verification，点 “Forgot password”。Telegram 会把重置链接发到你的恢复邮箱。"}],
+{q:"我忘了 Telegram 密码",a:"TeleEndless 看不到也无法重置它。在 Telegram 应用里打开 Settings › Privacy and Security › Two-Step Verification，点 “Forgot password”。Telegram 会把重置链接发到你的恢复邮箱。"}],
 secTitle:"安全说明",secSub:"哪些是安全的，哪些只能自己保管。",
 sec:[
 {t:"API ID 和 Hash 是什么",d:"它们告诉 Telegram 是哪个应用在连接。它们不是你的密码，单靠它们打不开你的账号：每次登录还需要 Telegram 应用里收到的验证码。"},
-{t:"API Hash 要保密",d:"不要发到网上，也不要发给别人。只复制到 TeleNest 里。"},
-{t:"登录码只给你自己用",d:"Telegram 和 TeleNest 都不会向你索要登录码。谁拿到新的登录码，谁就能登录你的账号。"},
-{t:"密码留在 Telegram",d:"TeleNest 只把你的两步验证密码发给 Telegram 来完成登录，从不保存。"},
-{t:"查看并结束会话",d:"在 Telegram 的 Settings › Devices 里可以看到所有登录，包括 TeleNest，随时都能结束任意会话。"},
-{t:"只从官网下载",d:"只从 telenest.cloud 获取 TeleNest。如果更新不是用和已安装应用相同的密钥签名，Android 会直接拒绝安装。"}],
-footNote:"TeleNest 不是 Telegram 官方出品。Telegram 是其所有者的商标。",top:"回到顶部"};
+{t:"API Hash 要保密",d:"不要发到网上，也不要发给别人。只复制到 TeleEndless 里。"},
+{t:"登录码只给你自己用",d:"Telegram 和 TeleEndless 都不会向你索要登录码。谁拿到新的登录码，谁就能登录你的账号。"},
+{t:"密码留在 Telegram",d:"TeleEndless 只把你的两步验证密码发给 Telegram 来完成登录，从不保存。"},
+{t:"查看并结束会话",d:"在 Telegram 的 Settings › Devices 里可以看到所有登录，包括 TeleEndless，随时都能结束任意会话。"},
+{t:"只从官网下载",d:"只从 teleendless.com 获取 TeleEndless。如果更新不是用和已安装应用相同的密钥签名，Android 会直接拒绝安装。"}],
+footNote:"TeleEndless 不是 Telegram 官方出品。Telegram 是其所有者的商标。",top:"回到顶部"};
 var IMGS=[["step01"],["step02"],["step03"],["step04"],["step05"],["step06"],["step07a","step07b"],["step08"],["step09a","step09b"],["step10"]];
 var LANGS=[
 {code:"en",name:"English",dir:"ltr"},
@@ -1020,10 +1023,10 @@ function render(code){
   lang=meta.code;
   var t=Object.assign({},X.en,T.en,X[lang]||{},T[lang]||{});
   var h=document.documentElement;h.lang=lang;h.dir=meta.dir;
-  document.title=t.heroTitle+" — TeleNest";
+  document.title=t.heroTitle;
   $("brandTag").textContent=t.tag;
   $("langCode").textContent=lang.toUpperCase();
-  $("heroTitle").innerHTML=t.heroTitle.replace("TeleNest","<em>TeleNest</em>");
+  $("heroTitle").innerHTML=t.heroTitle.replace("TeleEndless","<em>TeleEndless</em>");
   $("heroSub").textContent=t.heroSub;
   $("pills").innerHTML=t.pills.map(function(p,i){return '<span class="pill">'+I(i===0?"clock":"check")+p+"</span>"}).join("");
   $("ctaStart").innerHTML=t.start+I("right","flip");
@@ -1065,7 +1068,7 @@ function render(code){
   $("faqTitle").textContent=t.faqTitle;
   $("faqList").innerHTML=t.faq.map(function(f){return '<details class="q"><summary><span class="ic">'+I("help")+"</span><span>"+f.q+"</span>"+I("chev","ch")+'</summary><div class="a">'+f.a+"</div></details>"}).join("");
 
-  $("footLinks").innerHTML='<a href="https://telenest.cloud" target="_blank" rel="noopener">'+I("download")+t.download+'</a><a href="https://my.telegram.org" target="_blank" rel="noopener">'+I("ext")+"my.telegram.org</a>";
+  $("footLinks").innerHTML='<a href="https://teleendless.com" target="_blank" rel="noopener">'+I("download")+t.download+'</a><a href="https://my.telegram.org" target="_blank" rel="noopener">'+I("ext")+"my.telegram.org</a>"+'<a href="mailto:contact@teleendless.com">'+I("ext")+"contact@teleendless.com</a>";
   $("foot").textContent=t.foot;$("footNote").textContent=t.footNote;
 
   $("barPrev").innerHTML=I("left","flip");$("barPrev").setAttribute("aria-label",t.prev);
