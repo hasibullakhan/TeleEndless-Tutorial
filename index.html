@@ -145,8 +145,10 @@ section.sec{padding:46px 0 10px}
 .step h3{font-size:clamp(20px,5.4vw,25px);font-weight:800;margin-bottom:8px}
 .step p{color:var(--muted);font-size:16px}
 .shots{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:18px}
-.shot{position:relative;width:min(100%,300px);border-radius:30px;padding:7px;background:var(--frame);box-shadow:var(--shadow-lg);cursor:zoom-in}
-.shot img{border-radius:24px;width:100%;height:auto;aspect-ratio:640/1458;background:#1a2130}
+.shot{position:relative;width:min(100%,300px);border-radius:38px;padding:8px;background:linear-gradient(145deg,#3a4458,#0b0f18 40%,#202a3c);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 2px 6px rgba(16,40,80,.12),0 30px 70px -10px rgba(10,80,220,.38),0 12px 30px rgba(0,0,0,.18);cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.shot::before{content:"";position:absolute;inset:-26px;z-index:-1;border-radius:60px;background:radial-gradient(60% 50% at 50% 50%,rgba(10,102,240,.20),transparent 70%)}
+.shot:hover{transform:translateY(-4px)}
+.shot img{border-radius:31px;width:100%;height:auto;aspect-ratio:1080/2460;background:#1a2130}
 .shot .zm{position:absolute;bottom:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:12px;background:rgba(10,15,25,.72);color:#fff;display:grid;place-items:center;opacity:.92}
 .shot .zm svg{width:18px;height:18px}
 
@@ -1047,7 +1049,7 @@ function render(code){
     var n=i+1,lbl=t.stepLabel.replace("{n}",n);
     var shots=IMGS[i].map(function(name,j){
       var k=lbList.length;lbList.push("images/"+name+".jpg");
-      return '<button class="shot" data-k="'+k+'" aria-label="'+lbl+'"><img src="images/sm/'+name+'.webp" width="640" height="1458" alt="'+lbl+'" loading="'+(i<1?"eager":"lazy")+'" decoding="async"><span class="zm">'+I("zoom")+"</span></button>";
+      return '<button class="shot" data-k="'+k+'" aria-label="'+lbl+'"><img src="images/m/'+name+'.webp" width="1080" height="2460" alt="'+lbl+'" loading="'+(i<1?"eager":"lazy")+'" decoding="async"><span class="zm">'+I("zoom")+"</span></button>";
     }).join("");
     html+='<article class="step" id="step-'+n+'" data-i="'+i+'"><div class="txt"><div class="st-top"><span class="num">'+n+'</span><span class="lbl">'+lbl+"</span>"+(s.cond?'<span class="badge">'+t.condBadge+"</span>":"")+"</div><h3>"+s.t+"</h3><p>"+s.d+'</p></div><div class="shots'+(IMGS[i].length===1?" one":"")+'">'+shots+"</div></article>";
     toc+='<a href="#step-'+n+'" data-i="'+i+'"><span>'+n+"</span>"+s.t+"</a>";
